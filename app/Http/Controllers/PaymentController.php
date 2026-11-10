@@ -73,12 +73,18 @@ class PaymentController extends Controller
     }
 
     /** A printable receipt (FR-06-04). */
-    public function receipt(Payment $payment)
+    public function receipt(Request $request, Payment $payment)
     {
         $payment->load(['booking.client', 'booking.court', 'booking.coach.staffMember']);
 
-        $pdf = Pdf::loadView('payments.receipt', ['payment' => $payment]);
+        $pdf  = Pdf::loadView('payments.receipt', ['payment' => $payment]);
+        $file = 'recu-'.$payment->receipt_reference.'.pdf';
 
-        return $pdf->download('recu-'.$payment->receipt_reference.'.pdf');
+        // ?inline=1 opens the receipt in the browser instead of downloading it,
+        // which is what the desk wants when it only needs to read a number back
+        // to a client on the telephone.
+        return $request->boolean('inline')
+            ? $pdf->stream($file)
+            : $pdf->download($file);
     }
 }
