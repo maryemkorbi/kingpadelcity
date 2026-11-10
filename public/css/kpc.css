@@ -108,6 +108,7 @@ h1, h2, h3, .kpc-display {
 .slot-booked     { background: var(--kpc-forest-mid); color: var(--kpc-cream); cursor: not-allowed; }
 .slot-blocked    { background: #d8d4cc; color: var(--kpc-muted); cursor: not-allowed; }
 .slot-closed     { background: #ece8e0; cursor: not-allowed; }
+.slot-past       { background: #e4e0d8; cursor: not-allowed; opacity: .6; }
 
 .table thead th { background: var(--kpc-forest); color: var(--kpc-cream); font-weight: 500; }
 

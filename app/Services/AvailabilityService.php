@@ -25,6 +25,9 @@ class AvailabilityService
     /** Durations a client may book. */
     public const DURATIONS = [60, 90, 120];
 
+    /** How far ahead the diary is open. */
+    public const HORIZON_DAYS = 30;
+
     public const STATE_FREE    = 'free';
     public const STATE_HELD    = 'held';
     public const STATE_BOOKED  = 'booked';
@@ -97,6 +100,16 @@ class AvailabilityService
         $closesAt = $startsAt->copy()->setTimeFromTimeString($hours->closes_at);
 
         if ($startsAt->lt($opensAt) || $endsAt->gt($closesAt) || $startsAt->isPast()) {
+            return false;
+        }
+
+        // Outside the booking horizon.
+        if ($startsAt->gt(now()->addDays(self::HORIZON_DAYS)->endOfDay())) {
+            return false;
+        }
+
+        // Slots start on the half hour; anything else did not come from the grid.
+        if ((int) $startsAt->format('i') % self::SLOT_MINUTES !== 0 || (int) $startsAt->format('s') !== 0) {
             return false;
         }
 

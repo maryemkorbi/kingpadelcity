@@ -13,7 +13,7 @@
             <input type="date" id="date" name="date" class="form-control"
                    value="{{ $date->toDateString() }}"
                    min="{{ now()->toDateString() }}"
-                   max="{{ now()->addDays(30)->toDateString() }}">
+                   max="{{ now()->addDays(\App\Services\AvailabilityService::HORIZON_DAYS)->toDateString() }}">
         </div>
         <div>
             <label for="duration" class="form-label small mb-1">Durée</label>

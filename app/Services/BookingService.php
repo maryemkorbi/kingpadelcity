@@ -38,7 +38,16 @@ class BookingService
         $endsAt = $startsAt->copy()->addMinutes($durationMinutes);
         $rate   = Rate::activeFor($startsAt);
 
-        $amount = $rate ? (float) $rate->amountFor($client) : 0.0;
+        if (! $rate) {
+            // Refuse rather than sell a court for nothing. A missing rate is a
+            // configuration fault, and silently pricing at zero would hide it
+            // until somebody read the revenue report.
+            throw new SlotTakenException(
+                "Aucun tarif n'est défini pour ce créneau. Contactez la réception."
+            );
+        }
+
+        $amount = (float) $rate->amountFor($client);
 
         if ($coach) {
             $amount += (float) $coach->session_fee;
@@ -75,21 +84,27 @@ class BookingService
     public function confirm(Booking $booking): Booking
     {
         try {
-            return DB::transaction(function () use ($booking) {
+            /*
+             * The outcome is returned, not thrown, from inside the
+             * transaction. Throwing would roll the transaction back — and the
+             * expiry written just above it would be rolled back with it,
+             * leaving the slot held by a booking the client was already told
+             * had expired.
+             */
+            $outcome = DB::transaction(function () use ($booking) {
                 $fresh = Booking::lockForUpdate()->findOrFail($booking->id);
 
                 if ($fresh->state !== Booking::STATE_HELD) {
-                    throw new SlotTakenException(
-                        "Cette réservation n'est plus en attente de confirmation."
-                    );
+                    return ['refused' => "Cette réservation n'est plus en attente de confirmation."];
                 }
 
                 if ($fresh->held_until !== null && $fresh->held_until->isPast()) {
-                    $fresh->update(['state' => Booking::STATE_EXPIRED]);
+                    $fresh->update([
+                        'state'      => Booking::STATE_EXPIRED,
+                        'held_until' => null,
+                    ]);
 
-                    throw new SlotTakenException(
-                        'Le délai de dix minutes est écoulé et le créneau a été libéré.'
-                    );
+                    return ['refused' => 'Le délai de dix minutes est écoulé et le créneau a été libéré.'];
                 }
 
                 $fresh->update([
@@ -97,8 +112,14 @@ class BookingService
                     'held_until' => null,
                 ]);
 
-                return $fresh;
+                return ['booking' => $fresh];
             });
+
+            if (isset($outcome['refused'])) {
+                throw new SlotTakenException($outcome['refused']);
+            }
+
+            return $outcome['booking'];
         } catch (QueryException $e) {
             throw $this->translate($e);
         }

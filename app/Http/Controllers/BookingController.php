@@ -61,7 +61,24 @@ class BookingController extends Controller
         }
 
         $startsAt = Carbon::parse($data['starts_at']);
-        $coach    = $data['coach_id'] ?? null ? Coach::find($data['coach_id']) : null;
+        $coach    = isset($data['coach_id']) ? Coach::find($data['coach_id']) : null;
+
+        /*
+         * NFR-04 — the grid is a convenience, not a gate. This request arrives
+         * as a plain POST and can be sent by anything, so the same conditions
+         * the grid used to decide what to draw are re-checked here, on the
+         * server, before anything is written. Without this, a hand-made
+         * request could book a court at four in the morning, or last Tuesday.
+         *
+         * Overlap is the one condition NOT re-checked here: checking it would
+         * prove nothing, because another request can take the slot immediately
+         * afterwards. That one belongs to the database constraint alone.
+         */
+        if (! $this->availability->isBookable($data['court_id'], $startsAt, $data['duration'])) {
+            return redirect()
+                ->route('availability', ['date' => $startsAt->toDateString(), 'duration' => $data['duration']])
+                ->with('error', "Ce créneau n'est pas réservable.");
+        }
 
         try {
             $booking = $this->bookings->hold(
