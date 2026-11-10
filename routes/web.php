@@ -7,6 +7,9 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PlanningController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -54,4 +57,28 @@ Route::middleware('auth')->group(function () {
     Route::post('/reservations/{booking}/confirmer', [BookingController::class, 'confirm'])->name('bookings.confirm.store');
     Route::get('/reservations/{booking}', [BookingController::class, 'show'])->name('bookings.show');
     Route::delete('/reservations/{booking}', [BookingController::class, 'cancel'])->name('bookings.cancel');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Behind the desk — receptionist and manager only
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'role:receptionniste|gerant'])->group(function () {
+
+    /* ---- Module 02 : planning de la réception -------------------------- */
+    Route::get('/planning', [PlanningController::class, 'index'])->name('planning');
+    Route::post('/planning/comptoir', [PlanningController::class, 'walkIn'])->name('planning.walkin');
+    Route::post('/planning/blocage', [PlanningController::class, 'block'])->name('planning.block');
+    Route::delete('/planning/blocage/{block}', [PlanningController::class, 'unblock'])->name('planning.unblock');
+    Route::post('/planning/reservation/{booking}/etat', [PlanningController::class, 'setState'])->name('planning.state');
+
+    /* ---- Module 06 : paiements ----------------------------------------- */
+    Route::get('/caisse', [PaymentController::class, 'index'])->name('payments.index');
+    Route::post('/caisse/reservation/{booking}', [PaymentController::class, 'store'])->name('payments.store');
+    Route::get('/caisse/recu/{payment}', [PaymentController::class, 'receipt'])->name('payments.receipt');
+
+    /* ---- Module 07 : rapports ------------------------------------------ */
+    Route::get('/rapports', ReportController::class)->name('reports');
 });

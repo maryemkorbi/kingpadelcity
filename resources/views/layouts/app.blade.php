@@ -30,6 +30,24 @@
                         </a>
                     </li>
                 @endif
+
+                @role('receptionniste|gerant')
+                    <li class="nav-item">
+                        <a class="nav-link @yield('nav-planning')" href="{{ route('planning') }}">
+                            {{ __('kpc.nav.planning') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @yield('nav-payments')" href="{{ route('payments.index') }}">
+                            Caisse
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @yield('nav-reports')" href="{{ route('reports') }}">
+                            {{ __('kpc.nav.reports') }}
+                        </a>
+                    </li>
+                @endrole
             </ul>
 
             <ul class="navbar-nav">
