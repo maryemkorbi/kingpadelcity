@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Pilates & Yoga — King Padel City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --cream: #f4f0e8;
+      --gold: #c8a84b;
+      --gold-light: #e2c878;
+      --forest: #1e3a2f;
+      --forest-light: #3d6e52;
+      --white: #ffffff;
+      --border: rgba(200, 168, 75, 0.25);
+      --dark: #06080a;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 113px;
+      background: rgba(13, 13, 13, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200, 168, 75, .12);
+      transition: background .3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: .12em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: .63rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links>a {
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color .2s, background .2s;
+      border-radius: 2px;
+    }
+
+    .nav-links>a:hover,
+    .nav-links>a.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-drop-trigger {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-drop-trigger svg {
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-trigger:hover,
+    .nav-drop-trigger.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: rgba(13, 13, 13, .98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 168, 75, .2);
+      min-width: 220px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 200;
+    }
+
+    .nav-dropdown:hover .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      color: rgba(255, 255, 255, .6);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200, 168, 75, .06);
+      transition: color .2s, background .2s, padding-left .2s;
+    }
+
+    .nav-drop-menu a::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-drop-menu a:hover {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .05);
+      padding-left: 24px;
+    }
+
+    /* CTA button */
+    .btn-nav {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 10px 22px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile overlay */
+    .nav-mobile {
+      position: fixed;
+      top: 78px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 10, .98);
+      backdrop-filter: blur(16px);
+      z-index: 99;
+      overflow-y: auto;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transform: translateX(100%);
+      transition: transform .35s ease;
+    }
+
+    .nav-mobile.open {
+      transform: translateX(0);
+    }
+
+    .nav-mobile>a {
+      display: block;
+      padding: 16px 0;
+      color: rgba(255, 255, 255, .75);
+      text-decoration: none;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+      transition: color .2s;
+    }
+
+    .nav-mobile>a:hover {
+      color: var(--gold);
+    }
+
+    .nm-group {
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+    }
+
+    .nm-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .75);
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nm-label:hover {
+      color: var(--gold);
+    }
+
+    .nm-label svg {
+      transition: transform .3s;
+    }
+
+    .nm-group.open .nm-label {
+      color: var(--gold);
+    }
+
+    .nm-group.open .nm-label svg {
+      transform: rotate(180deg);
+    }
+
+    .nm-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .nm-group.open .nm-sub {
+      max-height: 500px;
+    }
+
+    .nm-sub a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, .03);
+      transition: color .2s, padding-left .2s;
+    }
+
+    .nm-sub a::before {
+      content: '—';
+      color: rgba(200, 168, 75, .4);
+      font-size: .6rem;
+      flex-shrink: 0;
+    }
+
+    .nm-sub a:last-child {
+      border-bottom: none;
+    }
+
+    .nm-sub a:hover {
+      color: var(--gold);
+      padding-left: 22px;
+    }
+
+    .nm-cta {
+      display: block;
+      background: var(--gold);
+      color: var(--ink) !important;
+      text-align: center;
+      padding: 16px;
+      margin-top: 24px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    /* Hide hamburger on desktop, hide mobile menu on desktop */
+    @media (max-width: 1100px) {
+      nav {
+        padding: 0 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .btn-nav {
+        display: none;
+      }
+    }
+
+    /* HERO — full bleed with centred title */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    @media (max-height: 800px) {
+      #hero {
+        min-height: 114vh;
+      }
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('./assets/pil.png') center/cover no-repeat;
+      /* filter: saturate(.4) brightness(.25); */
+      animation: zoomBg 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomBg {
+      from {
+        transform: scale(1)
+      }
+
+      to {
+        transform: scale(1.07)
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 20%, rgba(6, 8, 10, .85) 100%), linear-gradient(to bottom, rgba(6, 8, 10, .5) 0%, transparent 35%, transparent 65%, rgba(6, 8, 10, .9) 100%);
+    }
+
+    /* Horizontal lines decoration */
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-lines::before {
+      content: '';
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200, 168, 75, .15), transparent);
+    }
+
+    .hero-lines::after {
+      content: '';
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: calc(50% + 120px);
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200, 168, 75, .08), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 40px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow span {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1.hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.5rem, 8vw, 8rem);
+      line-height: .95;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    h1.hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-p {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 15px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .btn-p:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(200, 168, 75, .35);
+    }
+
+    .btn-p svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-g {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, .25);
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .btn-g:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Hero disciplines strip */
+    .hero-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(200, 168, 75, .1);
+    }
+
+    .hs-item {
+      padding: 22px 36px;
+      background: rgba(6, 8, 10, .88);
+      backdrop-filter: blur(10px);
+      border-right: 1px solid rgba(200, 168, 75, .08);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hs-item:last-child {
+      border-right: none;
+    }
+
+    .hs-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hs-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .hs-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: .06em;
+      color: var(--white);
+    }
+
+    .hs-tag {
+      font-size: .68rem;
+      color: rgba(255, 255, 255, .35);
+      letter-spacing: .08em;
+    }
+
+    /* SL */
+    .sl {
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sl::before {
+      content: '';
+      flex: 0 0 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* DISCIPLINES */
+    #disciplines {
+      padding: 120px 80px;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #disciplines::before {
+      content: 'STUDIO';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(10rem, 18vw, 18rem);
+      color: rgba(255, 255, 255, .02);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .disc-header {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+    }
+
+    .disc-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: .95;
+    }
+
+    .disc-header h2 span {
+      color: var(--gold);
+    }
+
+    .disc-grid {
+      max-width: 1250px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .disc-card {
+      background: url('./assets/pil1.png') center/cover no-repeat;
+      padding: 56px 40px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background .3s;
+    }
+
+    .disc-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .disc-card:hover {
+      background: rgba(200, 168, 75, .04);
+    }
+
+    .disc-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .disc-card2 {
+      background: url('./assets/pil2.png') center/cover no-repeat;
+      padding: 56px 40px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background .3s;
+    }
+
+    .disc-card2::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .disc-card2:hover {
+      background: rgba(200, 168, 75, .04);
+    }
+
+    .disc-card2:hover::before {
+      transform: scaleX(1);
+    }
+
+    .disc-card3 {
+      background: url('./assets/pil3.png') center/cover no-repeat;
+      padding: 56px 40px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background .3s;
+    }
+
+    .disc-card3::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .disc-card3:hover {
+      background: rgba(200, 168, 75, .04);
+    }
+
+    .disc-card3:hover::before {
+      transform: scaleX(1);
+    }
+
+    .disc-num,
+    .disc-icon,
+    .disc-desc,
+    .disc-name {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.35s ease;
+    }
+
+    .disc-card:hover .disc-num,
+    .disc-card:hover .disc-name,
+    .disc-card:hover .disc-desc,
+    .disc-card:hover .disc-icon {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .disc-card2:hover .disc-num,
+    .disc-card2:hover .disc-name,
+    .disc-card2:hover .disc-desc,
+    .disc-card2:hover .disc-icon {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .disc-card3:hover .disc-num,
+    .disc-card3:hover .disc-name,
+    .disc-card3:hover .disc-desc,
+    .disc-card3:hover .disc-icon {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .disc-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: rgba(255, 255, 255, .04);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .disc-icon {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .disc-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.3;
+    }
+
+    .disc-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: .05em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .disc-desc {
+      font-size: .86rem;
+      color: rgba(255, 255, 255, .47);
+      line-height: 1.75;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    /* PLANNING */
+    #planning {
+      padding: 120px 80px;
+      background: #050507;
+    }
+
+    .plan-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .plan-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .plan-text h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .plan-text p {
+      color: rgba(255, 255, 255, .5);
+      font-size: .95rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    .plan-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Schedule table */
+    .schedule {
+      border: 1px solid rgba(200, 168, 75, .12);
+    }
+
+    .sch-head {
+      display: grid;
+      grid-template-columns: 100px 1fr 1fr 1fr;
+      background: rgba(200, 168, 75, .08);
+      border-bottom: 1px solid rgba(200, 168, 75, .12);
+    }
+
+    .sch-cell {
+      padding: 14px 18px;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sch-row {
+      display: grid;
+      grid-template-columns: 100px 1fr 1fr 1fr;
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+      transition: background .25s;
+    }
+
+    .sch-row:last-child {
+      border-bottom: none;
+    }
+
+    .sch-row:hover {
+      background: rgba(200, 168, 75, .03);
+    }
+
+    .sch-time {
+      padding: 16px 18px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: .08em;
+      border-right: 1px solid rgba(200, 168, 75, .08);
+    }
+
+    .sch-class {
+      padding: 16px 18px;
+      font-size: .8rem;
+      border-right: 1px solid rgba(200, 168, 75, .04);
+    }
+
+    .sch-class:last-child {
+      border-right: none;
+    }
+
+    .sc-name {
+      color: var(--white);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .sc-coach {
+      color: rgba(255, 255, 255, .3);
+      font-size: .7rem;
+    }
+
+    .sc-spots {
+      display: inline-block;
+      margin-top: 4px;
+      background: rgba(200, 168, 75, .1);
+      color: var(--gold);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: 2px 8px;
+      text-transform: uppercase;
+    }
+
+    /* COACHING PRIVÉ */
+    #coaching {
+      padding: 100px 80px;
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #coaching::after {
+      content: '1:1';
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(10rem, 20vw, 18rem);
+      color: rgba(0, 0, 0, .12);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .coaching-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .coaching-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .coaching-text h2 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .coaching-text p {
+      color: rgba(255, 255, 255, .52);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 0;
+    }
+
+    .coaching-cta {
+      flex-shrink: 0;
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal-l {
+      opacity: 0;
+      transform: translateX(-34px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal-r {
+      opacity: 0;
+      transform: translateX(34px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.on,
+    .reveal-l.on,
+    .reveal-r.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    .d1 {
+      transition-delay: .1s
+    }
+
+    .d2 {
+      transition-delay: .2s
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 72px 80px 40px;
+      border-top: 1px solid rgba(200, 168, 75, .1);
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      margin-bottom: 32px;
+    }
+
+    .fn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: .12em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .fs {
+      font-size: .6rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .fp {
+      color: rgba(255, 255, 255, .4);
+      font-size: .84rem;
+      line-height: 1.7;
+    }
+
+    .fc h4 {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .fc ul {
+      list-style: none;
+    }
+
+    .fc ul li {
+      margin-bottom: 10px;
+    }
+
+    .fc ul li a {
+      color: rgba(255, 255, 255, .45);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: color .2s;
+    }
+
+    .fc ul li a:hover {
+      color: var(--gold);
+    }
+
+    .fci {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: rgba(255, 255, 255, .45);
+      font-size: .83rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .fci svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, .2);
+      font-size: .78rem;
+    }
+
+    .sl-f {
+      display: flex;
+      gap: 14px;
+    }
+
+    .sl-f a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .4);
+      text-decoration: none;
+      font-size: .72rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    .sl-f a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    @media(max-width:1100px) {
+      nav {
+        padding: 16px 32px;
+      }
+
+      #disciplines,
+      #planning,
+      #coaching,
+      footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero-strip {
+        position: relative;
+        grid-template-columns: 1fr;
+      }
+
+      .hs-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(200, 168, 75, .08);
+      }
+
+      .disc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .coaching-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width:680px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #disciplines,
+      #planning,
+      #coaching,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .hero-content {
+        padding: 0 20px;
+        left: 30px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .sch-head,
+      .sch-row {
+        grid-template-columns: 80px 1fr 1fr;
+      }
+
+      #coaching::after {
+        display: none;
+      }
+    }
+
+    .nav-logo-img {
+      height: 95px;
+      /* ajuste selon ton design */
+      width: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo-FNL_Plan-de-travail-1.png" alt="King Padel City" class="nav-logo-img">
+      <div class="nav-logo-text">King Padel City<span>Sousse · Premium</span></div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+
+
+      <a href="king-padel-academy.html">Academy</a>
+
+
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Club Experience
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+          <a href="king-padel-kids.html">Kids Club</a>
+          <a href="king-padel-recovery.html">Recovery & Wellness</a>
+          <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+          <a href="king-padel-carcare.html">Car Care Studio</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Events
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-tournois.html">Tournois</a>
+          <a href="king-padel-evenements-prives.html">Événements Privés</a>
+          <a href="king-padel-corporate.html">Corporate / Team Building</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Partnerships
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-sponsoring.html">Sponsoring</a>
+          <a href="king-padel-collaborations.html">Collaborations</a>
+          <a href="king-padel-branding.html">Branding</a>
+        </div>
+      </div>
+
+      <a href="king-padel-contact.html">Contact</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="http://localhost:8000/disponibilites" target="_blank" class="btn-nav">Réserver un terrain</a>
+      <!-- Hamburger -->
+      <button class="nav-burger" id="navBurger" aria-label="Menu" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Accueil</a>
+    <a href="king-padel-academy.html">Academy</a>
+
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Club Experience <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+        <a href="king-padel-kids.html">Kids Club</a>
+        <a href="king-padel-recovery.html">Recovery & Wellness</a>
+        <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+        <a href="king-padel-carcare.html">Car Care Studio</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Events <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-tournois.html">Tournois</a>
+        <a href="king-padel-evenements-prives.html">Événements Privés</a>
+        <a href="king-padel-corporate.html">Corporate / Team Building</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Partnerships <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-sponsoring.html">Sponsoring</a>
+        <a href="king-padel-collaborations.html">Collaborations</a>
+        <a href="king-padel-branding.html">Branding</a>
+      </div>
+    </div>
+    <a href="king-padel-contact.html">Contact</a>
+    <a href="http://localhost:8000/disponibilites" target="_blank" class="nm-cta">Réserver un terrain →</a>
+  </div>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div><span>Studio Pilates &amp; Yoga · King Padel City</span>
+        <div class="hero-eyebrow-line"></div>
+      </div>
+      <h1 class="hero-title">La force. La souplesse.<br><em>L'équilibre.</em></h1>
+      <p class="hero-sub">Le Studio King Padel City propose une approche complète du mouvement : Pilates classique,
+        méthode Lagree, Yoga et stretching actif. Des disciplines complémentaires au padel.</p>
+      <div class="hero-ctas">
+        <a href="#disciplines" class="btn-p">Nos disciplines <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div class="hs-item">
+        <div class="hs-icon"><svg viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z" />
+            <path d="M12 6v6l4 2" />
+          </svg></div>
+        <div>
+          <div class="hs-name">Pilates Reformer</div>
+          <div class="hs-tag">Renforcement profond</div>
+        </div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-icon"><svg viewBox="0 0 24 24">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg></div>
+        <div>
+          <div class="hs-name">Lagree Method</div>
+          <div class="hs-tag">Haute intensité</div>
+        </div>
+      </div>
+      <div class="hs-item">
+        <div class="hs-icon"><svg viewBox="0 0 24 24">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg></div>
+        <div>
+          <div class="hs-name">Yoga &amp; Mobilité</div>
+          <div class="hs-tag">Récupération active</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="disciplines">
+    <div class="disc-header reveal">
+      <div class="sl">Nos disciplines</div>
+      <h2>Trois méthodes.<br><span>Un seul objectif.</span></h2>
+    </div>
+    <div class="disc-grid">
+      <div class="disc-card reveal">
+        <div class="disc-num">01</div>
+        <div class="disc-icon"><svg viewBox="0 0 24 24">
+            <rect x="3" y="8" width="18" height="8" rx="1" />
+            <line x1="8" y1="8" x2="8" y2="16" />
+            <line x1="16" y1="8" x2="16" y2="16" />
+          </svg></div>
+        <div class="disc-name">Pilates Reformer</div>
+        <div class="disc-desc">La méthode Pilates sur machines Reformer renforce en profondeur les muscles posturaux,
+          améliore la mobilité articulaire et corrige les déséquilibres. Idéal pour les joueurs de padel qui souhaitent
+          optimiser leur posture et réduire le risque de blessures.</div>
+      </div>
+      <div class="disc-card2 reveal d1">
+        <div class="disc-num">02</div>
+        <div class="disc-icon"><svg viewBox="0 0 24 24">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg></div>
+        <div class="disc-name">Lagree Method</div>
+        <div class="disc-desc">Le Lagree est une méthode de conditionnement physique à haute intensité sur Megaformer.
+          En sollicitant les fibres musculaires lentes sur des mouvements longs et contrôlés, il transforme profondément
+          la silhouette tout en épargnant les articulations.</div>
+      </div>
+      <div class="disc-card3 reveal d2">
+        <div class="disc-num">03</div>
+        <div class="disc-icon"><svg viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z" />
+            <path
+              d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32" />
+          </svg></div>
+        <div class="disc-name">Yoga &amp; Mobilité</div>
+        <div class="disc-desc">Des sessions orientées vers la récupération active, la mobilité et la pleine conscience.
+          Idéales en complément d'une pratique sportive intense ou pour réduire le stress et améliorer la qualité du
+          sommeil.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- <section id="planning">
+    <div class="plan-inner">
+      <div class="reveal-l">
+        <div class="sl">Planning des cours</div>
+        <h2>Du lundi au samedi,<br><em>matin & soir.</em></h2>
+        <p>Retrouvez le planning complet et réservez votre place directement en ligne. Cours collectifs et sessions de
+          coaching privé disponibles.</p>
+        <div class="plan-ctas" style="margin-bottom:0">
+          <a href="#" class="btn-p">Réserver un cours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" width="15" height="15">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></a>
+          <a href="#" class="btn-g">Voir tout le planning</a>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="schedule">
+          <div class="sch-head">
+            <div class="sch-cell">Horaire</div>
+            <div class="sch-cell">Lundi–Merc.</div>
+            <div class="sch-cell">Jeudi–Vend.</div>
+            <div class="sch-cell">Samedi</div>
+          </div>
+          <div class="sch-row">
+            <div class="sch-time">07:00</div>
+            <div class="sch-class">
+              <div class="sc-name">Yoga Matinal</div>
+              <div class="sc-coach">Coach Yasmine</div><span class="sc-spots">3 places</span>
+            </div>
+            <div class="sch-class">
+              <div class="sc-name">Pilates Reformer</div>
+              <div class="sc-coach">Coach Sara</div><span class="sc-spots">5 places</span>
+            </div>
+            <div class="sch-class">
+              <div class="sc-name">Lagree Débutant</div>
+              <div class="sc-coach">Coach Nadia</div>
+            </div>
+          </div>
+          <div class="sch-row">
+            <div class="sch-time">09:00</div>
+            <div class="sch-class">
+              <div class="sc-name">Lagree Avancé</div>
+              <div class="sc-coach">Coach Nadia</div><span class="sc-spots">2 places</span>
+            </div>
+            <div class="sch-class">
+              <div class="sc-name">Yoga Vinyasa</div>
+              <div class="sc-coach">Coach Yasmine</div>
+            </div>
+            <div class="sch-class">
+              <div class="sc-name">Pilates Mat</div>
+              <div class="sc-coach">Coach Sara</div><span class="sc-spots">4 places</span>
+            </div>
+          </div>
+          <div class="sch-row">
+            <div class="sch-time">18:30</div>
+            <div class="sch-class">
+              <div class="sc-name">Pilates Reformer</div>
+              <div class="sc-coach">Coach Sara</div><span class="sc-spots">Complet</span>
+            </div>
+            <div class="sch-class">
+              <div class="sc-name">Lagree Intensif</div>
+              <div class="sc-coach">Coach Nadia</div><span class="sc-spots">3 places</span>
+            </div>
+            <div class="sch-class">
+              <div class="sc-name">Yoga Yin</div>
+              <div class="sc-coach">Coach Yasmine</div>
+            </div>
+          </div>
+          <div class="sch-row">
+            <div class="sch-time">20:00</div>
+            <div class="sch-class">
+              <div class="sc-name">Mobilité Padel</div>
+              <div class="sc-coach">Coach Sara</div>
+            </div>
+            <div class="sch-class">
+              <div class="sc-name">Lagree Débutant</div>
+              <div class="sc-coach">Coach Nadia</div><span class="sc-spots">6 places</span>
+            </div>
+            <div class="sch-class">
+              <div class="sc-name">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section id="coaching">
+    <div class="coaching-inner">
+      <div class="reveal">
+        <div class="sl" style="color:rgba(200,168,75,.85)">Coaching privé</div>
+        <h2>Un accompagnement<br><em>100% PERSONNALISÉ.</em></h2>
+        <p>Pour un accompagnement totalement adapté, nos coachs proposent des sessions individuelles en fonction de vos
+          objectifs spécifiques — préparation à la compétition, rééducation ou bien-être général.</p>
+      </div>
+      <div class="coaching-cta reveal">
+        <a href="king-padel-contact.html" class="btn-p" style="white-space:nowrap">Réserver un coaching privé <svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="fn">King Padel City</div>
+        <div class="fs">Sousse · Premium</div>
+        <p class="fp">Le complexe lifestyle premium de Sousse.</p>
+      </div>
+      <div class="fc">
+        <h4>Liens</h4>
+        <ul>
+          <li><a href="king-padel-tournois.html">Tournois</a></li>
+          <li><a href="king-padel-evenements-prives.html">Événements Privés</a></li>
+          <li><a href="king-padel-corporate.html">Corporate</a></li>
+
+          <li><a href="king-padel-sponsoring.html">Sponsoring</a></li>
+          <li><a href="king-padel-collaborations.html">Collaborations</a></li>
+          <li><a href="king-padel-branding.html">Branding</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="#">Pilates Reformer</a></li>
+          <li><a href="#">Lagree Method</a></li>
+          <li><a href="#">Yoga & Mobilité</a></li>
+          <li><a href="#">Planning</a></li>
+          <li><a href="#">Coaching privé</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Contact</h4>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>Avenue Taïeb M'hiri, Sousse 4001</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.08 2.44 1 3.54 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 15l.18 1.92z" />
+          </svg>+216 51 87 87 87</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>contact@kingpadelcity.com</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 King Padel City. Tous droits réservés.</p>
+      <div class="sl-f">
+        <a href="https://www.facebook.com/Kingpadelcity">f</a>
+        <a href="https://www.instagram.com/kingpadelcity/">ig</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const els = document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+    const obs = new IntersectionObserver(e => e.forEach(x => {if (x.isIntersecting) x.target.classList.add('on')}), {threshold: .09});
+    els.forEach(el => obs.observe(el));
+    /* Paste just before </body> on every page */
+    function toggleMobileNav() {
+      const burger = document.getElementById('navBurger');
+      const menu = document.getElementById('navMobile');
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function toggleMobileGroup(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(13,13,13,0.98)'
+        : 'rgba(13,13,13,0.92)';
+    });
+  </script>
+</body>
+
+</html>

@@ -25,3 +25,10 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Club public site — working copy used for the integration.
+# The images are large and belong to the club's hosting, and the mailer folder
+# holds live SMTP credentials, so neither is tracked here.
+/site-vitrine/assets
+/site-vitrine/files
+/site-vitrine/mailer

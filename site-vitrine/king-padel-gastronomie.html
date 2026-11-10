@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gastronomie & Lounge — King Padel City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --cream: #f4f0e8;
+      --gold: #c8a84b;
+      --gold-light: #e2c878;
+      --forest: #1e3a2f;
+      --forest-light: #3d6e52;
+      --white: #ffffff;
+      --muted: #888;
+      --border: rgba(200, 168, 75, 0.25);
+      --warm: #110d06;
+      --warm-mid: #1a1208;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--warm);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 113px;
+      background: rgba(13, 13, 13, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200, 168, 75, .12);
+      transition: background .3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: .12em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: .63rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links>a {
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color .2s, background .2s;
+      border-radius: 2px;
+    }
+
+    .nav-links>a:hover,
+    .nav-links>a.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-drop-trigger {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-drop-trigger svg {
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-trigger:hover,
+    .nav-drop-trigger.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: rgba(13, 13, 13, .98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 168, 75, .2);
+      min-width: 220px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 200;
+    }
+
+    .nav-dropdown:hover .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      color: rgba(255, 255, 255, .6);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200, 168, 75, .06);
+      transition: color .2s, background .2s, padding-left .2s;
+    }
+
+    .nav-drop-menu a::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-drop-menu a:hover {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .05);
+      padding-left: 24px;
+    }
+
+    /* CTA button */
+    .btn-nav {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 10px 22px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile overlay */
+    .nav-mobile {
+      position: fixed;
+      top: 78px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 10, .98);
+      backdrop-filter: blur(16px);
+      z-index: 99;
+      overflow-y: auto;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transform: translateX(100%);
+      transition: transform .35s ease;
+    }
+
+    .nav-mobile.open {
+      transform: translateX(0);
+    }
+
+    .nav-mobile>a {
+      display: block;
+      padding: 16px 0;
+      color: rgba(255, 255, 255, .75);
+      text-decoration: none;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+      transition: color .2s;
+    }
+
+    .nav-mobile>a:hover {
+      color: var(--gold);
+    }
+
+    .nm-group {
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+    }
+
+    .nm-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .75);
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nm-label:hover {
+      color: var(--gold);
+    }
+
+    .nm-label svg {
+      transition: transform .3s;
+    }
+
+    .nm-group.open .nm-label {
+      color: var(--gold);
+    }
+
+    .nm-group.open .nm-label svg {
+      transform: rotate(180deg);
+    }
+
+    .nm-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .nm-group.open .nm-sub {
+      max-height: 500px;
+    }
+
+    .nm-sub a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, .03);
+      transition: color .2s, padding-left .2s;
+    }
+
+    .nm-sub a::before {
+      content: '—';
+      color: rgba(200, 168, 75, .4);
+      font-size: .6rem;
+      flex-shrink: 0;
+    }
+
+    .nm-sub a:last-child {
+      border-bottom: none;
+    }
+
+    .nm-sub a:hover {
+      color: var(--gold);
+      padding-left: 22px;
+    }
+
+    .nm-cta {
+      display: block;
+      background: var(--gold);
+      color: var(--ink) !important;
+      text-align: center;
+      padding: 16px;
+      margin-top: 24px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    /* Hide hamburger on desktop, hide mobile menu on desktop */
+    @media (max-width: 1100px) {
+      nav {
+        padding: 0 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .btn-nav {
+        display: none;
+      }
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      background: var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* Laptop screens */
+    @media (max-height: 800px) {
+      #hero {
+        min-height: 120vh;
+      }
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('./assets/gas1.png') center/cover no-repeat;
+      filter: saturate(0.5) brightness(0.28);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from {
+        transform: scale(1.0);
+      }
+
+      to {
+        transform: scale(1.08);
+      }
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 20%, rgba(17, 13, 6, 0.8) 100%), linear-gradient(to top, var(--warm) 0%, rgba(17, 13, 6, 0.4) 40%, transparent 70%), linear-gradient(to right, rgba(17, 13, 6, 0.65) 0%, transparent 60%);
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-orb-a {
+      width: 440px;
+      height: 440px;
+      top: 8%;
+      right: 4%;
+      background: radial-gradient(circle, rgba(200, 168, 75, 0.07) 0%, transparent 65%);
+      animation: orbFloat 9s ease-in-out infinite;
+    }
+
+    .hero-orb-b {
+      width: 300px;
+      height: 300px;
+      top: 55%;
+      right: 22%;
+      background: radial-gradient(circle, rgba(30, 58, 47, 0.35) 0%, transparent 65%);
+      animation: orbFloat 7s ease-in-out infinite 2s;
+    }
+
+    @keyframes orbFloat {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-22px)
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 100px 80px 160px;
+      max-width: 840px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      padding: 7px 18px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(1.5)
+      }
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 7vw, 7rem);
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.58);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 560px;
+      margin-bottom: 44px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 15px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(200, 168, 75, 0.35);
+    }
+
+    .btn-primary svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 150px;
+      right: 80px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-track {
+      width: 1px;
+      height: 60px;
+      background: rgba(200, 168, 75, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-thumb {
+      position: absolute;
+      top: -30%;
+      left: 0;
+      right: 0;
+      height: 30%;
+      background: var(--gold);
+      animation: scrollDown 2.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollDown {
+      0% {
+        top: -30%
+      }
+
+      100% {
+        top: 130%
+      }
+    }
+
+    /* Stats bar */
+    .hero-stats {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(200, 168, 75, 0.1);
+    }
+
+    .hero-stat {
+      padding: 22px 32px;
+      background: rgba(17, 13, 6, 0.88);
+      backdrop-filter: blur(10px);
+      border-right: 1px solid rgba(200, 168, 75, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-stat:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .stat-sub {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.3);
+      margin-top: 2px;
+    }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      flex: 0 0 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* EXPERIENCE */
+    #experience {
+      padding: 130px 80px;
+      background: var(--warm-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .exp-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .exp-text h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .exp-text p {
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 1rem;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    /* Photo collage */
+    .exp-collage {
+      position: relative;
+      height: 480px;
+    }
+
+    .ci {
+      position: absolute;
+      object-fit: cover;
+      /* filter: saturate(0.55) brightness(0.5); */
+      transition: filter 0.4s;
+    }
+
+    /* .ci:hover {
+      filter: saturate(0.8) brightness(0.65);
+    } */
+
+    .ci-1 {
+      top: 0;
+      left: 0;
+      width: 63%;
+      height: 58%;
+    }
+
+    .ci-2 {
+      bottom: 0;
+      left: 0;
+      width: 44%;
+      height: 44%;
+    }
+
+    .ci-3 {
+      top: 10%;
+      right: 0;
+      width: 34%;
+      height: 78%;
+    }
+
+    .ci-mark {
+      position: absolute;
+      top: 52%;
+      left: 57%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .ci-mark svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* CARTE */
+    #carte {
+      padding: 120px 80px;
+      background: #0d0904;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #carte::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(200, 168, 75, 0.02) 60px), repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(200, 168, 75, 0.02) 60px);
+    }
+
+    .carte-top {
+      max-width: 1200px;
+      margin: 0 auto 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .carte-top h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+    }
+
+    .carte-top h2 span {
+      color: var(--gold);
+    }
+
+    .carte-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .ctab {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.45);
+      padding: 10px 20px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .ctab:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .ctab.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .carte-panels {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cpanel {
+      display: none;
+    }
+
+    .cpanel.active {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      animation: panelIn 0.4s ease;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .mitem {
+      padding: 36px 32px;
+      background: rgba(255, 255, 255, 0.018);
+      border-bottom: 1px solid rgba(200, 168, 75, 0.05);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .mitem:hover {
+      background: rgba(200, 168, 75, 0.035);
+    }
+
+    .mitem::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.35s;
+    }
+
+    .mitem:hover::before {
+      transform: scaleY(1);
+    }
+
+    .mitem-emoji {
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .mitem-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .mitem-desc {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.42);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .carte-ctas {
+      max-width: 1200px;
+      margin: 36px auto 0;
+      display: flex;
+      gap: 14px;
+    }
+
+    /* BROADCAST */
+    #broadcast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 540px;
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bc-left {
+      padding: 88px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bc-left h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-bottom: 22px;
+    }
+
+    .bc-left h2 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .bc-left p {
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 38px;
+      max-width: 400px;
+    }
+
+    .bc-events {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bc-event {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(0, 0, 0, 0.2);
+      border-left: 2px solid var(--gold);
+      transition: background 0.25s;
+    }
+
+    .bc-event:hover {
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .bc-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(200, 168, 75, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bc-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .bc-ename {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .bc-edesc {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.38);
+      margin-top: 2px;
+    }
+
+    .bc-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bc-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* filter: saturate(0.45) brightness(0.35); */
+    }
+
+    .bc-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--forest) 0%, transparent 40%);
+    }
+
+    .bc-screens {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      z-index: 2;
+    }
+
+    .screens-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .screen {
+      aspect-ratio: 16/9;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(200, 168, 75, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen::after {
+      content: 'LIVE';
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      background: #c0392b;
+      color: white;
+      font-size: 0.52rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 2px 6px;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.25
+      }
+    }
+
+    .screen-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.35);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .screen-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    /* PRIVATISATION */
+    #privatisation {
+      padding: 130px 80px;
+      background: var(--warm-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #privatisation::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 42%;
+      height: 100%;
+      background: rgba(200, 168, 75, 0.02);
+      clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+    }
+
+    .priv-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .priv-content h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .priv-content h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .priv-content p {
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 1rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    .priv-features {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .priv-feat {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 17px 0;
+      border-bottom: 1px solid rgba(200, 168, 75, 0.07);
+      transition: padding-left 0.3s;
+    }
+
+    .priv-feat:hover {
+      padding-left: 8px;
+    }
+
+    .priv-feat-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .priv-feat:hover .priv-feat-icon {
+      background: rgba(200, 168, 75, 0.08);
+      border-color: var(--gold);
+    }
+
+    .priv-feat-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .priv-feat strong {
+      display: block;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .priv-feat span {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.38);
+    }
+
+    .priv-img-wrap {
+      position: relative;
+    }
+
+    .priv-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      /* filter: saturate(0.5) brightness(0.45); */
+      display: block;
+    }
+
+    .priv-badge {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      background: var(--gold);
+      padding: 18px 26px;
+    }
+
+    .priv-badge strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .priv-badge span {
+      font-size: 0.68rem;
+      color: rgba(13, 13, 13, 0.6);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 72px 80px 40px;
+      border-top: 1px solid rgba(200, 168, 75, 0.1);
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 32px;
+    }
+
+    .fbrand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .fbrand-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .fbrand-p {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.84rem;
+      line-height: 1.7;
+    }
+
+    .fcol h4 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .fcol ul {
+      list-style: none;
+    }
+
+    .fcol ul li {
+      margin-bottom: 10px;
+    }
+
+    .fcol ul li a {
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .fcol ul li a:hover {
+      color: var(--gold);
+    }
+
+    .fci {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.83rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .fci svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.78rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-l {
+      opacity: 0;
+      transform: translateX(-34px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-r {
+      opacity: 0;
+      transform: translateX(34px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.on,
+    .reveal-l.on,
+    .reveal-r.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      nav {
+        padding: 16px 32px;
+      }
+
+      .hero-content {
+        padding: 120px 32px 220px;
+      }
+
+      .hero-stats {
+        position: relative;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #experience,
+      #carte,
+      #broadcast,
+      #privatisation,
+      footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .exp-inner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+
+      .exp-collage {
+        height: 340px;
+      }
+
+      .cpanel.active {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #broadcast {
+        grid-template-columns: 1fr;
+      }
+
+      .bc-right {
+        display: none;
+      }
+
+      .priv-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 100px 20px 250px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-stat {
+        padding: 16px 18px;
+      }
+
+      #experience,
+      #carte,
+      #broadcast,
+      #privatisation,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .carte-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .cpanel.active {
+        grid-template-columns: 1fr;
+      }
+
+      .bc-left {
+        padding: 56px 20px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+
+      #privatisation::before {
+        display: none;
+      }
+    }
+
+    .nav-logo-img {
+      height: 95px;
+      /* ajuste selon ton design */
+      width: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo-FNL_Plan-de-travail-1.png" alt="King Padel City" class="nav-logo-img">
+      <div class="nav-logo-text">King Padel City<span>Sousse · Premium</span></div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+
+
+      <a href="king-padel-academy.html">Academy</a>
+
+
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Club Experience
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+          <a href="king-padel-kids.html">Kids Club</a>
+          <a href="king-padel-recovery.html">Recovery & Wellness</a>
+          <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+          <a href="king-padel-carcare.html">Car Care Studio</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Events
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-tournois.html">Tournois</a>
+          <a href="king-padel-evenements-prives.html">Événements Privés</a>
+          <a href="king-padel-corporate.html">Corporate / Team Building</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Partnerships
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-sponsoring.html">Sponsoring</a>
+          <a href="king-padel-collaborations.html">Collaborations</a>
+          <a href="king-padel-branding.html">Branding</a>
+        </div>
+      </div>
+
+      <a href="king-padel-contact.html">Contact</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="http://localhost:8000/disponibilites" target="_blank" class="btn-nav">Réserver un terrain</a>
+      <!-- Hamburger -->
+      <button class="nav-burger" id="navBurger" aria-label="Menu" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Accueil</a>
+    <a href="king-padel-academy.html">Academy</a>
+
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Club Experience <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+        <a href="king-padel-kids.html">Kids Club</a>
+        <a href="king-padel-recovery.html">Recovery & Wellness</a>
+        <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+        <a href="king-padel-carcare.html">Car Care Studio</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Events <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-tournois.html">Tournois</a>
+        <a href="king-padel-evenements-prives.html">Événements Privés</a>
+        <a href="king-padel-corporate.html">Corporate / Team Building</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Partnerships <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-sponsoring.html">Sponsoring</a>
+        <a href="king-padel-collaborations.html">Collaborations</a>
+        <a href="king-padel-branding.html">Branding</a>
+      </div>
+    </div>
+    <a href="king-padel-contact.html">Contact</a>
+    <a href="http://localhost:8000/disponibilites" target="_blank" class="nm-cta">Réserver un terrain →</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-orb hero-orb-a"></div>
+    <div class="hero-orb hero-orb-b"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">Gastronomie &amp; Lounge · King Padel City</div>
+      <h1 class="hero-title">
+        Bien manger.<br>
+        Bien vivre.<br>
+        <em>Bien partager.</em>
+      </h1>
+      <p class="hero-sub">Le restaurant King Padel City est un espace à part entière — une adresse qui mérite le
+        déplacement, même sans raquette. Terrasse moderne, cuisine lifestyle, ambiance unique.</p>
+      <div class="hero-ctas">
+        <a href="#carte" class="btn-primary">Voir notre carte <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-track">
+        <div class="scroll-thumb"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num">250</div>
+        <div>
+          <div class="stat-label">Couverts</div>
+          <div class="stat-sub">Terrasse &amp; intérieur</div>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">4</div>
+        <div>
+          <div class="stat-label">Écrans LED</div>
+          <div class="stat-sub">Diffusion live</div>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">7J/7</div>
+        <div>
+          <div class="stat-label">Ouvert</div>
+          <div class="stat-sub">Dès 7h du matin</div>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">∞</div>
+        <div>
+          <div class="stat-label">Moments</div>
+          <div class="stat-sub">Brunch, match, soirée</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPÉRIENCE -->
+  <section id="experience">
+    <div class="exp-inner">
+      <div class="reveal-l">
+        <div class="section-label">L'expérience</div>
+        <h2>Un espace pensé pour <em>tous les moments.</em></h2>
+        <p>Avec une capacité de 250 personnes, notre espace restauration accompagne tous les instants de la journée :
+          petit-déjeuner sportif avant un match, déjeuner d'affaires, brunch du dimanche en famille, ou afterwork entre
+          amis. La terrasse offre une vue sur les terrains et une atmosphère animée, parfaite pour les grandes occasions
+          comme pour les instants quotidiens.</p>
+      </div>
+      <div class="reveal-r">
+        <div class="exp-collage">
+          <img src="assets/gas2.png" alt="Cuisine" class="ci ci-1" loading="lazy">
+          <img src="assets/gas3.png" alt="Restaurant" class="ci ci-2" loading="lazy">
+          <img src="assets/gas4.png" alt="Terrasse" class="ci ci-3" loading="lazy">
+          <div class="ci-mark"><svg viewBox="0 0 24 24">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+              <line x1="6" y1="1" x2="6" y2="4" />
+              <line x1="10" y1="1" x2="10" y2="4" />
+              <line x1="14" y1="1" x2="14" y2="4" />
+            </svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section id="carte">
+    <div class="carte-top reveal">
+      <div>
+        <div class="section-label">Notre carte</div>
+        <h2>À chaque heure,<br><span>son menu.</span></h2>
+      </div>
+      <!-- <div class="carte-tabs">
+        <button class="ctab active" onclick="switchTab('pdej',this)">Petit-déj &amp; Brunch</button>
+        <button class="ctab" onclick="switchTab('dej',this)">Déjeuner</button>
+        <button class="ctab" onclick="switchTab('match',this)">Après le match</button>
+        <button class="ctab" onclick="switchTab('bois',this)">Boissons</button>
+      </div> -->
+    </div>
+
+    <div class="carte-panels">
+      <div class="cpanel active" id="panel-pdej">
+        <div class="mitem"><span class="mitem-emoji">🥣</span>
+          <div class="mitem-name">Bowl Protéiné du Matin</div>
+          <div class="mitem-desc">Yaourt grec, granola maison, fruits frais, miel local et graines de chia. Le carburant
+            idéal avant le court.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🥐</span>
+          <div class="mitem-name">Formule Viennoiserie Premium</div>
+          <div class="mitem-desc">Croissants au beurre, pain au chocolat, orange pressée et café de spécialité.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🍳</span>
+          <div class="mitem-name">Eggs Bénédictine KPC</div>
+          <div class="mitem-desc">Œufs pochés, saumon fumé, sauce hollandaise maison sur brioche toastée. Le brunch
+            signature.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🥤</span>
+          <div class="mitem-name">Jus Pressé du Jour</div>
+          <div class="mitem-desc">Orange-gingembre, carotte-pomme-citron, betterave-grenade — pressés à la commande.
+          </div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🏃</span>
+          <div class="mitem-name">Formule Sportive</div>
+          <div class="mitem-desc">Omelette protéinée, toast avocat, fruit de saison et boisson isotonique.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">☕</span>
+          <div class="mitem-name">Café de Spécialité</div>
+          <div class="mitem-desc">Espresso, flat white, cold brew ou cappuccino. Torréfaction sélectionnée, extraction
+            soignée.</div>
+        </div>
+      </div>
+      <div class="cpanel" id="panel-dej">
+        <div class="mitem"><span class="mitem-emoji">🥗</span>
+          <div class="mitem-name">Salade Composée Premium</div>
+          <div class="mitem-desc">Quinoa, poulet grillé, avocat, tomates cerises, feta, vinaigrette citron confit.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🌯</span>
+          <div class="mitem-name">Wrap Gastronomique</div>
+          <div class="mitem-desc">Thon mi-cuit, légumes croquants, sauce tahini, herbes fraîches dans une tortilla
+            grillée.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🍔</span>
+          <div class="mitem-name">Burger Signature KPC</div>
+          <div class="mitem-desc">Steak haché artisanal, cheddar affiné, oignons confits, sauce maison, pain brioché.
+          </div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🍝</span>
+          <div class="mitem-name">Plat Chaud du Moment</div>
+          <div class="mitem-desc">Cuisine du marché, renouvelée chaque semaine selon les saisons et les arrivages.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🥙</span>
+          <div class="mitem-name">Bowl Méditerranéen</div>
+          <div class="mitem-desc">Houmous maison, falafels croustillants, légumes rôtis, taboulé frais, pain pita chaud.
+          </div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🍰</span>
+          <div class="mitem-name">Desserts du Jour</div>
+          <div class="mitem-desc">Créations maison renouvelées quotidiennement : tiramisu, cheesecake citron, mousse
+            chocolat.</div>
+        </div>
+      </div>
+      <div class="cpanel" id="panel-match">
+        <div class="mitem"><span class="mitem-emoji">🥤</span>
+          <div class="mitem-name">Smoothie Récupération</div>
+          <div class="mitem-desc">Banane, beurre d'amande, lait végétal, protéine whey vanille, miel. Reconstruction
+            musculaire.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">💪</span>
+          <div class="mitem-name">Shake Protéiné Maison</div>
+          <div class="mitem-desc">Base lait d'amande, whey premium, fruits surgelés, graines de lin. Formulé avec notre
+            nutritionniste.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🧀</span>
+          <div class="mitem-name">Planche à Partager</div>
+          <div class="mitem-desc">Fromages affinés, charcuteries fines, confitures artisanales, pain de campagne grillé.
+          </div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🫒</span>
+          <div class="mitem-name">Tapas &amp; Petites Assiettes</div>
+          <div class="mitem-desc">Croquetas, gambas al ajillo, bruschetta tomate-basilic, mini-burgers. Idéal en équipe.
+          </div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🍕</span>
+          <div class="mitem-name">Pizza Fine du Four</div>
+          <div class="mitem-desc">Pâte fine croustillante, ingrédients de qualité, sortie du four en 8 minutes.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🌱</span>
+          <div class="mitem-name">Bowl Végétarien Énergie</div>
+          <div class="mitem-desc">Riz complet, légumineuses, légumes de saison rôtis, sauce tahini citron.</div>
+        </div>
+      </div>
+      <div class="cpanel" id="panel-bois">
+        <div class="mitem"><span class="mitem-emoji">🍹</span>
+          <div class="mitem-name">Mocktails Signature</div>
+          <div class="mitem-desc">Créations exclusives sans alcool : Hibiscus Fizz, Ginger Mango Splash, Mint Lemonade
+            Royale.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🫖</span>
+          <div class="mitem-name">Infusions Maison</div>
+          <div class="mitem-desc">Mélanges artisanaux : citron-gingembre-miel, menthe-jasmin, camomille-lavande.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">☕</span>
+          <div class="mitem-name">Cafés Spéciaux</div>
+          <div class="mitem-desc">Espresso, americano, flat white, matcha latte. Grains sélectionnés, mouture à la
+            commande.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🍊</span>
+          <div class="mitem-name">Jus de Fruits Frais</div>
+          <div class="mitem-desc">Orange, pamplemousse, grenade, pastèque — pressés à la minute, sans sucre ajouté.
+          </div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">💧</span>
+          <div class="mitem-name">Eaux Aromatisées &amp; Sodas</div>
+          <div class="mitem-desc">Eaux infusées aux fruits et herbes, limonades artisanales, kombucha maison.</div>
+        </div>
+        <div class="mitem"><span class="mitem-emoji">🧃</span>
+          <div class="mitem-name">Boissons Isotoniques</div>
+          <div class="mitem-desc">Hydratation sportive : électrolytes, boissons de récupération et suppléments.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="carte-ctas reveal">
+      <a href="#" class="btn-primary">Voir la carte complète <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" width="15" height="15">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg></a>
+      <a href="#privatisation" class="btn-ghost">Réserver une table</a>
+    </div> -->
+  </section>
+
+  <!-- BROADCAST -->
+  <section id="broadcast">
+    <div class="bc-left reveal-l">
+      <div class="section-label">Événements sportifs</div>
+      <h2>Vivez les grands <em>MATCHES</em> autrement.</h2>
+      <p>Les 4 écrans géants LED du complexe diffusent en direct les plus grands événements sportifs internationaux. Une
+        atmosphère électrique, entouré de passionnés.</p>
+      <div class="bc-events">
+        <div class="bc-event">
+          <div class="bc-icon"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10 8 16 12 10 16 10 8" />
+            </svg></div>
+          <div>
+            <div class="bc-ename">Champions League</div>
+            <div class="bc-edesc">Diffusion intégrale des phases finales</div>
+          </div>
+        </div>
+        <div class="bc-event">
+          <div class="bc-icon"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10 8 16 12 10 16 10 8" />
+            </svg></div>
+          <div>
+            <div class="bc-ename">World Padel Tour</div>
+            <div class="bc-edesc">Tous les tournois, en direct et replay</div>
+          </div>
+        </div>
+        <div class="bc-event">
+          <div class="bc-icon"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10 8 16 12 10 16 10 8" />
+            </svg></div>
+          <div>
+            <div class="bc-ename">Roland-Garros</div>
+            <div class="bc-edesc">Atmosphère terre battue garantie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bc-right">
+      <img src="assets/gas5.png" alt="Écrans LED sportifs" class="bc-img" loading="lazy">
+      <div class="bc-overlay"></div>
+      <div class="bc-screens">
+        <div class="screens-grid">
+          <div class="screen">
+            <div class="screen-label"><span class="screen-num">4</span>ÉCRANS LED</div>
+          </div>
+          <div class="screen">
+            <div class="screen-label" style="color:rgba(255,255,255,0.3)">HD · DOLBY<br>AUDIO</div>
+          </div>
+          <div class="screen">
+            <div class="screen-label" style="color:rgba(255,255,255,0.3)">LIVE<br>STREAM</div>
+          </div>
+          <div class="screen">
+            <div class="screen-label" style="color:rgba(200,168,75,0.55)">REPLAY<br>ON<br>DEMAND</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVATISATION -->
+  <section id="privatisation">
+    <div class="priv-inner">
+      <div class="reveal-l">
+        <div class="section-label">Privatisation</div>
+        <h2>Votre événement,<br><em>notre scène.</em></h2>
+        <p>Vous souhaitez privatiser le restaurant pour un événement professionnel, un anniversaire ou une soirée
+          exclusive ? Notre équipe est à votre disposition pour organiser un événement sur mesure.</p>
+        <div class="priv-features">
+          <div class="priv-feat">
+            <div class="priv-feat-icon"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg></div>
+            <div><strong>Événements Corporate</strong><span>Séminaires, team building, dîners d'affaires — jusqu'à 250
+                personnes</span></div>
+          </div>
+          <div class="priv-feat">
+            <div class="priv-feat-icon"><svg viewBox="0 0 24 24">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg></div>
+            <div><strong>Anniversaires &amp; Célébrations</strong><span>Décorations personnalisées, menu sur mesure,
+                animation incluse</span></div>
+          </div>
+          <div class="priv-feat">
+            <div class="priv-feat-icon"><svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg></div>
+            <div><strong>Soirées Exclusives &amp; Lancements</strong><span>Événements de marque, soirées VIP, premières
+                et lancements produit</span></div>
+          </div>
+          <div class="priv-feat">
+            <div class="priv-feat-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg></div>
+            <div><strong>Tournois &amp; Événements Padel</strong><span>Restauration et réception intégrées à votre
+                compétition</span></div>
+          </div>
+        </div>
+        <div style="margin-top:36px"><a href="king-padel-contact.html" class="btn-primary">Demander un devis <svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></a></div>
+      </div>
+      <div class="reveal-r">
+        <div class="priv-img-wrap">
+          <img src="assets/gas6.png" alt="Privatisation" class="priv-img" loading="lazy">
+          <div class="priv-badge"><strong>250</strong><span>Personnes max.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="fbrand-name">King Padel City</div>
+        <div class="fbrand-sub">Sousse · Premium</div>
+        <p class="fbrand-p">Le complexe lifestyle premium de Sousse. Sport, gastronomie, bien-être et événements réunis
+          dans un lieu d'exception.</p>
+      </div>
+      <div class="fcol">
+        <h4>Liens</h4>
+        <ul>
+          <li><a href="king-padel-tournois.html">Tournois</a></li>
+          <li><a href="king-padel-evenements-prives.html">Événements Privés</a></li>
+          <li><a href="king-padel-corporate.html">Corporate</a></li>
+
+          <li><a href="king-padel-sponsoring.html">Sponsoring</a></li>
+          <li><a href="king-padel-collaborations.html">Collaborations</a></li>
+          <li><a href="king-padel-branding.html">Branding</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Restaurant</h4>
+        <ul>
+          <li><a href="#">Notre carte</a></li>
+          <li><a href="#">Brunch du dimanche</a></li>
+          <li><a href="#">Événements sportifs</a></li>
+          <li><a href="#">Privatisation</a></li>
+          <li><a href="#">Réserver une table</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Contact</h4>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>Avenue Taïeb M'hiri, Sousse 4001</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.08 2.44 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 15l.18 1.92z" />
+          </svg>+216 51 87 87 87</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>contact@kingpadelcity.com</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 King Padel City. Tous droits réservés.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/Kingpadelcity">f</a>
+        <a href="https://www.instagram.com/kingpadelcity/">ig</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const els = document.querySelectorAll('.reveal, .reveal-l, .reveal-r');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {if (e.isIntersecting) e.target.classList.add('on');});
+    }, {threshold: 0.09});
+    els.forEach(el => obs.observe(el));
+
+    // Nav darken on scroll
+    // const nav = document.getElementById('navbar');
+    // window.addEventListener('scroll', () => {
+    //   nav.style.background = window.scrollY > 60 ? 'rgba(13,13,13,0.98)' : 'rgba(13,13,13,0.92)';
+    // });
+
+    // Menu tabs
+    function switchTab(id, btn) {
+      document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.cpanel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + id).classList.add('active');
+    }
+    /* Paste just before </body> on every page */
+    function toggleMobileNav() {
+      const burger = document.getElementById('navBurger');
+      const menu = document.getElementById('navMobile');
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function toggleMobileGroup(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(13,13,13,0.98)'
+        : 'rgba(13,13,13,0.92)';
+    });
+  </script>
+</body>
+
+</html>

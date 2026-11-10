@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Branding — King Padel City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --cream: #f4f0e8;
+      --gold: #c8a84b;
+      --gold-light: #e2c878;
+      --forest: #1e3a2f;
+      --forest-mid: #2d5240;
+      --forest-light: #3d6e52;
+      --white: #fff;
+      --border: rgba(200, 168, 75, .25);
+      --pitch: #050508;
+      /* near-black with warm undertone */
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--pitch);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 113px;
+      background: rgba(13, 13, 13, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200, 168, 75, .12);
+      transition: background .3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: .12em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: .63rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links>a {
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color .2s, background .2s;
+      border-radius: 2px;
+    }
+
+    .nav-links>a:hover,
+    .nav-links>a.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-drop-trigger {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-drop-trigger svg {
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-trigger:hover,
+    .nav-drop-trigger.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: rgba(13, 13, 13, .98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 168, 75, .2);
+      min-width: 220px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 200;
+    }
+
+    .nav-dropdown:hover .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      color: rgba(255, 255, 255, .6);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200, 168, 75, .06);
+      transition: color .2s, background .2s, padding-left .2s;
+    }
+
+    .nav-drop-menu a::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-drop-menu a:hover {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .05);
+      padding-left: 24px;
+    }
+
+    /* CTA button */
+    .btn-nav {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 10px 22px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile overlay */
+    .nav-mobile {
+      position: fixed;
+      top: 78px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 10, .98);
+      backdrop-filter: blur(16px);
+      z-index: 99;
+      overflow-y: auto;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transform: translateX(100%);
+      transition: transform .35s ease;
+    }
+
+    .nav-mobile.open {
+      transform: translateX(0);
+    }
+
+    .nav-mobile>a {
+      display: block;
+      padding: 16px 0;
+      color: rgba(255, 255, 255, .75);
+      text-decoration: none;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+      transition: color .2s;
+    }
+
+    .nav-mobile>a:hover {
+      color: var(--gold);
+    }
+
+    .nm-group {
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+    }
+
+    .nm-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .75);
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nm-label:hover {
+      color: var(--gold);
+    }
+
+    .nm-label svg {
+      transition: transform .3s;
+    }
+
+    .nm-group.open .nm-label {
+      color: var(--gold);
+    }
+
+    .nm-group.open .nm-label svg {
+      transform: rotate(180deg);
+    }
+
+    .nm-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .nm-group.open .nm-sub {
+      max-height: 500px;
+    }
+
+    .nm-sub a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, .03);
+      transition: color .2s, padding-left .2s;
+    }
+
+    .nm-sub a::before {
+      content: '—';
+      color: rgba(200, 168, 75, .4);
+      font-size: .6rem;
+      flex-shrink: 0;
+    }
+
+    .nm-sub a:last-child {
+      border-bottom: none;
+    }
+
+    .nm-sub a:hover {
+      color: var(--gold);
+      padding-left: 22px;
+    }
+
+    .nm-cta {
+      display: block;
+      background: var(--gold);
+      color: var(--ink) !important;
+      text-align: center;
+      padding: 16px;
+      margin-top: 24px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    /* Hide hamburger on desktop, hide mobile menu on desktop */
+    @media (max-width: 1100px) {
+      nav {
+        padding: 0 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .btn-nav {
+        display: none;
+      }
+    }
+
+    /* ── HERO — typography-led, full dark canvas ── */
+    #hero {
+      min-height: 110vh;
+      background: var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* Laptop screens */
+    @media (max-height: 800px) {
+      #hero {
+        min-height: 140vh;
+      }
+    }
+
+    /* Animated background word */
+    .hero-word {
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(14rem, 28vw, 28rem);
+      color: rgba(255, 255, 255, .025);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      pointer-events: none;
+      user-select: none;
+      animation: wordDrift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes wordDrift {
+      from {
+        transform: translateY(-50%) translateX(0)
+      }
+
+      to {
+        transform: translateY(-52%) translateX(-20px)
+      }
+    }
+
+    /* Gold ink drip — vertical accent */
+    .hero-ink {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+      opacity: .5;
+    }
+
+    /* Grid */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background: url('./assets/br.png') center/cover no-repeat;
+      /* background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(200, 168, 75, .02) 80px),
+        repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(200, 168, 75, .02) 80px); */
+    }
+
+    /* Glowing orb */
+    .hero-orb {
+      position: absolute;
+      top: 20%;
+      right: 15%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(200, 168, 75, .06) 0%, transparent 65%);
+      pointer-events: none;
+      animation: orbPulse 5s ease-in-out infinite;
+    }
+
+    @keyframes orbPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: .8
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 100px 80px;
+      max-width: 900px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .3);
+    }
+
+    .breadcrumb a {
+      color: rgba(255, 255, 255, .3);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .breadcrumb a:hover,
+    .breadcrumb span {
+      color: var(--gold);
+    }
+
+    .breadcrumb::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .3;
+        transform: scale(1.6)
+      }
+    }
+
+    /* Big typographic title — each word on own line, staggered size */
+    h1.hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      line-height: .88;
+      letter-spacing: .03em;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+
+    .ht-line-1 {
+      display: block;
+      font-size: clamp(4rem, 10vw, 10rem);
+    }
+
+    .ht-line-2 {
+      display: block;
+      font-size: clamp(2rem, 5vw, 5rem);
+      color: rgba(255, 255, 255, .35);
+      margin-left: 4px;
+    }
+
+    .ht-line-3 {
+      display: block;
+      font-size: clamp(4rem, 10vw, 10rem);
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, .52);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    .bp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 15px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .bp:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(200, 168, 75, .38);
+    }
+
+    .bp svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* SL */
+    .sl {
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sl::before {
+      content: '';
+      flex: 0 0 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── MANIFESTO STRIP ── */
+    #manifesto {
+      padding: 72px 0;
+      background: var(--gold);
+      overflow: hidden;
+      border-top: 1px solid rgba(0, 0, 0, .1);
+    }
+
+    .manifesto-track {
+      display: flex;
+      animation: mTrack 25s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes mTrack {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .manifesto-item {
+      flex-shrink: 0;
+      padding: 0 52px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: .08em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .manifesto-sep {
+      width: 8px;
+      height: 8px;
+      background: rgba(13, 13, 13, .25);
+      border-radius: 50%;
+    }
+
+    /* ── BRANDING OPPS — fullscreen alternating ── */
+    #opps {
+      padding: 0;
+      background: var(--pitch);
+    }
+
+    .opp-section {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Image half */
+    .opp-img-half {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .opp-img-half img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* filter: saturate(.4) brightness(.35); */
+      transition: transform 1s ease, filter .5s;
+    }
+
+    .opp-section:hover .opp-img-half img {
+      transform: scale(1.04);
+      filter: saturate(.6) brightness(.46);
+    }
+
+    .opp-img-frame {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Content half */
+    .opp-content-half {
+      background: rgba(255, 255, 255, .022);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 72px;
+      position: relative;
+    }
+
+    /* Alternating layout */
+    .opp-section:nth-child(even) .opp-img-half {
+      order: 2;
+    }
+
+    .opp-section:nth-child(even) .opp-content-half {
+      order: 1;
+      background: rgba(30, 58, 47, .2);
+    }
+
+    /* Connector line */
+    .opp-content-half::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(200, 168, 75, .2), transparent);
+    }
+
+    .opp-section:nth-child(even) .opp-content-half::before {
+      right: auto;
+      left: 0;
+    }
+
+    .opp-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      color: rgba(255, 255, 255, .04);
+      line-height: 1;
+      margin-bottom: 24px;
+      transition: color .3s;
+    }
+
+    .opp-section:hover .opp-num {
+      color: rgba(200, 168, 75, .08);
+    }
+
+    .opp-tag {
+      display: inline-block;
+      background: rgba(200, 168, 75, .08);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 5px 14px;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+
+    .opp-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .opp-name em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .opp-desc {
+      font-size: .95rem;
+      color: rgba(255, 255, 255, .5);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+
+    /* Example badge */
+    .opp-example {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(200, 168, 75, .06);
+      border: 1px solid rgba(200, 168, 75, .15);
+      padding: 12px 18px;
+      margin-bottom: 28px;
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .55);
+      font-style: italic;
+    }
+
+    .opp-example strong {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .opp-example svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+    }
+
+    .opp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200, 168, 75, .25);
+      padding-bottom: 4px;
+      align-self: flex-start;
+      transition: gap .2s, border-color .2s;
+    }
+
+    .opp-link:hover {
+      gap: 14px;
+      border-color: var(--gold);
+    }
+
+    .opp-link svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Overlaid stat on image */
+    .opp-stat {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      background: rgba(5, 5, 8, .8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(200, 168, 75, .15);
+      padding: 16px 24px;
+      z-index: 2;
+    }
+
+    .opp-stat strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: .06em;
+      line-height: 1;
+    }
+
+    .opp-stat span {
+      font-size: .65rem;
+      color: rgba(255, 255, 255, .35);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* ── STRATEGY CTA ── */
+    #strategy {
+      padding: 120px 80px;
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #strategy::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-45deg, transparent, transparent 28px, rgba(0, 0, 0, .04) 28px, rgba(0, 0, 0, .04) 29px);
+    }
+
+    /* Large typographic accent */
+    #strategy::after {
+      content: 'KPC';
+      position: absolute;
+      right: -20px;
+      bottom: -40px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(16rem, 28vw, 26rem);
+      color: rgba(0, 0, 0, .1);
+      line-height: 1;
+      pointer-events: none;
+      letter-spacing: -.02em;
+    }
+
+    .strat-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .strat-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+
+    .strat-text h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .strat-text p {
+      color: rgba(255, 255, 255, .52);
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    /* Process steps — horizontal */
+    .strat-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .sstep {
+      padding: 24px 22px;
+      background: rgba(0, 0, 0, .2);
+      text-align: center;
+      transition: background .25s;
+    }
+
+    .sstep:hover {
+      background: rgba(0, 0, 0, .35);
+    }
+
+    .sstep-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: .06em;
+      margin-bottom: 8px;
+    }
+
+    .sstep-name {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .sstep-desc {
+      font-size: .7rem;
+      color: rgba(255, 255, 255, .38);
+      line-height: 1.4;
+    }
+
+    /* Right visual */
+    .strat-visual {
+      position: relative;
+    }
+
+    .strat-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      /* filter: saturate(.45) brightness(.4); */
+      display: block;
+    }
+
+    .strat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30, 58, 47, .8) 0%, transparent 60%);
+    }
+
+    .strat-img-tag {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 32px;
+    }
+
+    .strat-img-tag strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .1em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .strat-img-tag span {
+      font-size: .72rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .strat-cta {
+      margin-top: 32px;
+    }
+
+    /* ── REVEAL ── */
+    .rv {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .rv-l {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .rv-r {
+      opacity: 0;
+      transform: translateX(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .rv.on,
+    .rv-l.on,
+    .rv-r.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 72px 80px 40px;
+      border-top: 1px solid rgba(200, 168, 75, .1);
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      margin-bottom: 32px;
+    }
+
+    .fn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: .12em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .fs {
+      font-size: .6rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .fp {
+      color: rgba(255, 255, 255, .4);
+      font-size: .84rem;
+      line-height: 1.7;
+    }
+
+    .fc h4 {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .fc ul {
+      list-style: none;
+    }
+
+    .fc ul li {
+      margin-bottom: 10px;
+    }
+
+    .fc ul li a {
+      color: rgba(255, 255, 255, .45);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: color .2s;
+    }
+
+    .fc ul li a:hover {
+      color: var(--gold);
+    }
+
+    .fci {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: rgba(255, 255, 255, .45);
+      font-size: .83rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .fci svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, .2);
+      font-size: .78rem;
+    }
+
+    .slinks {
+      display: flex;
+      gap: 14px;
+    }
+
+    .slinks a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .4);
+      text-decoration: none;
+      font-size: .72rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    .slinks a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px) {
+      nav {
+        padding: 16px 32px;
+      }
+
+      .hero-content {
+        padding: 120px 32px 80px;
+      }
+
+      .hero-word {
+        display: none;
+      }
+
+      .opp-section {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .opp-section:nth-child(even) .opp-img-half,
+      .opp-section:nth-child(odd) .opp-img-half {
+        order: 1;
+        min-height: 280px;
+        position: relative;
+      }
+
+      .opp-section:nth-child(even) .opp-content-half,
+      .opp-section:nth-child(odd) .opp-content-half {
+        order: 2;
+      }
+
+      .opp-img-half img {
+        position: absolute;
+      }
+
+      #strategy,
+      footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .strat-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .strat-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #strategy::after {
+        display: none;
+      }
+    }
+
+    @media(max-width:680px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 100px 20px 60px;
+      }
+
+      #strategy,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .strat-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .opp-content-half {
+        padding: 48px 24px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .nav-logo-img {
+      height: 95px;
+      /* ajuste selon ton design */
+      width: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo-FNL_Plan-de-travail-1.png" alt="King Padel City" class="nav-logo-img">
+      <div class="nav-logo-text">King Padel City<span>Sousse · Premium</span></div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+
+
+      <a href="king-padel-academy.html">Academy</a>
+
+
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Club Experience
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+          <a href="king-padel-kids.html">Kids Club</a>
+          <a href="king-padel-recovery.html">Recovery & Wellness</a>
+          <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+          <a href="king-padel-carcare.html">Car Care Studio</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Events
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-tournois.html">Tournois</a>
+          <a href="king-padel-evenements-prives.html">Événements Privés</a>
+          <a href="king-padel-corporate.html">Corporate / Team Building</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Partnerships
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-sponsoring.html">Sponsoring</a>
+          <a href="king-padel-collaborations.html">Collaborations</a>
+          <a href="king-padel-branding.html">Branding</a>
+        </div>
+      </div>
+
+      <a href="king-padel-contact.html">Contact</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="http://localhost:8000/disponibilites" target="_blank" class="btn-nav">Réserver un terrain</a>
+      <!-- Hamburger -->
+      <button class="nav-burger" id="navBurger" aria-label="Menu" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Accueil</a>
+    <a href="king-padel-academy.html">Academy</a>
+
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Club Experience <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+        <a href="king-padel-kids.html">Kids Club</a>
+        <a href="king-padel-recovery.html">Recovery & Wellness</a>
+        <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+        <a href="king-padel-carcare.html">Car Care Studio</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Events <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-tournois.html">Tournois</a>
+        <a href="king-padel-evenements-prives.html">Événements Privés</a>
+        <a href="king-padel-corporate.html">Corporate / Team Building</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Partnerships <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-sponsoring.html">Sponsoring</a>
+        <a href="king-padel-collaborations.html">Collaborations</a>
+        <a href="king-padel-branding.html">Branding</a>
+      </div>
+    </div>
+    <a href="king-padel-contact.html">Contact</a>
+    <a href="http://localhost:8000/disponibilites" target="_blank" class="nm-cta">Réserver un terrain →</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-ink"></div>
+    <div class="hero-word">BRAND</div>
+
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+        <a href="#">Partnerships</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+        <span>Branding</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="ht-line-1">Votre marque.</span>
+        <span class="ht-line-2">Notre</span>
+        <span class="ht-line-3">Scène.</span>
+      </h1>
+      <p class="hero-sub">King Padel City offre des opportunités de branding physique et digital uniques pour les
+        marques qui souhaitent s'inscrire dans la durée au cœur d'une destination premium.</p>
+      <a href="#opps" class="bp">
+        Découvrir les opportunités
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── MANIFESTO STRIP ── -->
+  <div id="manifesto">
+    <div class="manifesto-track">
+      <span class="manifesto-item">Naming d'Espaces <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Branding des Terrains <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Contenu Co-Brandé <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Uniformes & Merchandise <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Visibilité Permanente <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Audience CSP+ <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Naming d'Espaces <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Branding des Terrains <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Contenu Co-Brandé <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Uniformes & Merchandise <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Visibilité Permanente <span class="manifesto-sep"></span></span>
+      <span class="manifesto-item">Audience CSP+ <span class="manifesto-sep"></span></span>
+    </div>
+  </div>
+
+  <!-- ── OPPORTUNITÉS BRANDING ── -->
+  <section id="opps">
+
+    <!-- 01 — NAMING D'ESPACES -->
+    <div class="opp-section rv">
+      <div class="opp-img-half">
+        <img src="assets/br1.png" alt="Naming espaces" loading="lazy">
+        <div class="opp-stat"><strong>5+</strong><span>Espaces namables</span></div>
+      </div>
+      <div class="opp-content-half">
+        <div class="opp-num">01</div>
+        <span class="opp-tag">Naming d'Espaces</span>
+        <h2 class="opp-name">Votre nom sur<br><em>notre lieu.</em></h2>
+        <div class="opp-desc">Associez votre marque à un espace spécifique du complexe. Une présence permanente,
+          mémorable et valorisante — perçue à chaque visite par une clientèle premium.</div>
+        <div class="opp-example">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          Ex : <strong>"La Terrasse by [Marque]"</strong> · <strong>"Le Studio [Marque]"</strong> · <strong>"L'Espace
+            Recovery [Marque]"</strong>
+        </div>
+        <a href="king-padel-contact.html" class="opp-link">Discuter du naming <svg viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+      </div>
+    </div>
+
+    <!-- 02 — BRANDING DES TERRAINS -->
+    <div class="opp-section rv">
+      <div class="opp-content-half">
+        <div class="opp-num">02</div>
+        <span class="opp-tag">Branding des Terrains</span>
+        <h2 class="opp-name">Vu par des milliers<br><em>chaque mois.</em></h2>
+        <div class="opp-desc">Sol brandé, filets personnalisés, vitrophanie sur les parois en verre — les terrains de
+          King Padel City sont vus par des milliers de joueurs et spectateurs chaque mois. La visibilité la plus directe
+          et la plus répétée qui soit.</div>
+        <div class="opp-example">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <strong>Visibilité terrain continue</strong> · Sol, filets, parois vitrées · 4 courts · 7J/7
+        </div>
+        <a href="king-padel-contact.html" class="opp-link">Voir les options terrain <svg viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+      </div>
+      <div class="opp-img-half">
+        <img src="assets/br2.png" alt="Branding terrains padel" loading="lazy">
+        <div class="opp-stat"><strong>4</strong><span>Terrains premium</span></div>
+      </div>
+    </div>
+
+    <!-- 03 — CONTENU CO-BRANDÉ -->
+    <div class="opp-section rv">
+      <div class="opp-img-half">
+        <img src="assets/br3.png" alt="Contenu co-brandé" loading="lazy">
+        <div class="opp-stat"><strong>×4</strong><span>Reach par contenu vidéo</span></div>
+      </div>
+      <div class="opp-content-half">
+        <div class="opp-num">03</div>
+        <span class="opp-tag">Contenu Co-Brandé</span>
+        <h2 class="opp-name">Votre marque dans<br>notre <em>ligne éditoriale.</em></h2>
+        <div class="opp-desc">Notre équipe de création de contenu produit régulièrement des vidéos, des reportages et
+          des publications. Intégrez votre marque dans notre ligne éditoriale et touchez une audience qualifiée, engagée
+          et en croissance — de manière naturelle et authentique.</div>
+        <div class="opp-example">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+          Vidéos événementielles · Reels Instagram · Stories · Aftermovies · <strong>Branding intégré</strong>
+        </div>
+        <a href="king-padel-contact.html" class="opp-link">Parler contenu <svg viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+      </div>
+    </div>
+
+    <!-- 04 — UNIFORMES & MERCHANDISE -->
+    <div class="opp-section rv">
+      <div class="opp-content-half">
+        <div class="opp-num">04</div>
+        <span class="opp-tag">Uniformes & Merchandise</span>
+        <h2 class="opp-name">Une visibilité<br><em>humaine & authentique.</em></h2>
+        <div class="opp-desc">Votre logo sur les uniformes de notre staff, sur nos tee-shirts événementiels ou sur notre
+          merchandise officiel. Une visibilité quotidienne, portée par des ambassadeurs naturels — chaque jour, à chaque
+          interaction, à chaque événement.</div>
+        <div class="opp-example">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z" />
+          </svg>
+          Uniformes staff · <strong>Tee-shirts événementiels</strong> · Merchandise officiel · Caps & accessoires
+        </div>
+        <a href="king-padel-contact.html" class="opp-link">Explorer les options <svg viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+      </div>
+      <div class="opp-img-half">
+        <img src="assets/br4.png" alt="Uniformes merchandise" loading="lazy">
+        <div class="opp-stat"><strong>365</strong><span>Jours de visibilité</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── STRATEGY CTA ── -->
+  <section id="strategy">
+    <div class="strat-inner">
+      <div class="rv-l">
+        <div class="sl">Votre stratégie branding</div>
+        <h2>Construisons votre<br>présence <em>ensemble.</em></h2>
+        <p>Chaque opportunité de branding est personnalisable. Nous construisons avec vous une stratégie cohérente,
+          adaptée à votre budget et à vos objectifs de visibilité — sur le court, moyen ou long terme.</p>
+        <div class="strat-steps">
+          <div class="sstep">
+            <div class="sstep-num">01</div>
+            <div class="sstep-name">Brief</div>
+            <div class="sstep-desc">Vous partagez vos objectifs, votre budget et votre horizon</div>
+          </div>
+          <div class="sstep">
+            <div class="sstep-num">02</div>
+            <div class="sstep-name">Proposition</div>
+            <div class="sstep-desc">On vous présente un plan branding sur mesure</div>
+          </div>
+          <div class="sstep">
+            <div class="sstep-num">03</div>
+            <div class="sstep-name">Activation</div>
+            <div class="sstep-desc">Déploiement, contenu et mesure de l'impact</div>
+          </div>
+        </div>
+        <div class="strat-cta">
+          <a href="king-padel-contact.html" class="bp">
+            Discuter de ma stratégie branding
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="rv-r">
+        <div class="strat-visual">
+          <img src="assets/br5.png" alt="Stratégie branding" class="strat-img" loading="lazy">
+          <div class="strat-overlay"></div>
+          <div class="strat-img-tag">
+            <strong>Branding sur mesure</strong>
+            <span>De l'idée à l'activation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="fn">King Padel City</div>
+        <div class="fs">Sousse · Premium</div>
+        <p class="fp">Le complexe lifestyle premium de Sousse. Sport, gastronomie, bien-être et événements réunis dans
+          un lieu d'exception.</p>
+      </div>
+      <div class="fc">
+        <h4>Liens</h4>
+        <ul>
+          <li><a href="king-padel-tournois.html">Tournois</a></li>
+          <li><a href="king-padel-evenements-prives.html">Événements Privés</a></li>
+          <li><a href="king-padel-corporate.html">Corporate</a></li>
+
+          <li><a href="king-padel-sponsoring.html">Sponsoring</a></li>
+          <li><a href="king-padel-collaborations.html">Collaborations</a></li>
+          <li><a href="king-padel-branding.html">Branding</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Branding</h4>
+        <ul>
+          <li><a href="#">Naming d'espaces</a></li>
+          <li><a href="#">Branding terrains</a></li>
+          <li><a href="#">Contenu co-brandé</a></li>
+          <li><a href="#">Uniformes & Merch</a></li>
+          <li><a href="#">Stratégie branding</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Contact</h4>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>Avenue Taïeb M'hiri, Sousse 4001</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.08 2.44 1 3.54 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 15l.18 1.92z" />
+          </svg>+216 51 87 87 87</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>contact@kingpadelcity.com</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 King Padel City. Tous droits réservés.</p>
+      <div class="slinks">
+        <a href="https://www.facebook.com/Kingpadelcity">f</a>
+        <a href="https://www.instagram.com/kingpadelcity/">ig</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll('.rv,.rv-l,.rv-r');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {if (e.isIntersecting) e.target.classList.add('on');});
+    }, {threshold: 0.08});
+    els.forEach(el => obs.observe(el));
+    // const nav = document.getElementById('nb');
+    // window.addEventListener('scroll', () => {
+    //   nav.style.background = window.scrollY > 60 ? 'rgba(5,5,8,0.99)' : 'rgba(5,5,8,0.93)';
+    // });
+    /* Paste just before </body> on every page */
+    function toggleMobileNav() {
+      const burger = document.getElementById('navBurger');
+      const menu = document.getElementById('navMobile');
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function toggleMobileGroup(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(13,13,13,0.98)'
+        : 'rgba(13,13,13,0.92)';
+    });
+  </script>
+</body>
+
+</html>

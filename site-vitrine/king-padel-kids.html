@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Club — King Padel City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --cream: #f4f0e8;
+      --gold: #c8a84b;
+      --gold-light: #e2c878;
+      --forest: #1e3a2f;
+      --forest-light: #3d6e52;
+      --white: #ffffff;
+      --muted: #888;
+      --border: rgba(200, 168, 75, 0.25);
+      /* Kids-specific accents — warm but still on-brand */
+      --kids-green: #2e5e3a;
+      --kids-sand: #f0e6c8;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--ink);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 113px;
+      background: rgba(13, 13, 13, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200, 168, 75, .12);
+      transition: background .3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: .12em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: .63rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links>a {
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color .2s, background .2s;
+      border-radius: 2px;
+    }
+
+    .nav-links>a:hover,
+    .nav-links>a.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-drop-trigger {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-drop-trigger svg {
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-trigger:hover,
+    .nav-drop-trigger.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: rgba(13, 13, 13, .98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 168, 75, .2);
+      min-width: 220px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 200;
+    }
+
+    .nav-dropdown:hover .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      color: rgba(255, 255, 255, .6);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200, 168, 75, .06);
+      transition: color .2s, background .2s, padding-left .2s;
+    }
+
+    .nav-drop-menu a::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-drop-menu a:hover {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .05);
+      padding-left: 24px;
+    }
+
+    /* CTA button */
+    .btn-nav {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 10px 22px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile overlay */
+    .nav-mobile {
+      position: fixed;
+      top: 78px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 10, .98);
+      backdrop-filter: blur(16px);
+      z-index: 99;
+      overflow-y: auto;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transform: translateX(100%);
+      transition: transform .35s ease;
+    }
+
+    .nav-mobile.open {
+      transform: translateX(0);
+    }
+
+    .nav-mobile>a {
+      display: block;
+      padding: 16px 0;
+      color: rgba(255, 255, 255, .75);
+      text-decoration: none;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+      transition: color .2s;
+    }
+
+    .nav-mobile>a:hover {
+      color: var(--gold);
+    }
+
+    .nm-group {
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+    }
+
+    .nm-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .75);
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nm-label:hover {
+      color: var(--gold);
+    }
+
+    .nm-label svg {
+      transition: transform .3s;
+    }
+
+    .nm-group.open .nm-label {
+      color: var(--gold);
+    }
+
+    .nm-group.open .nm-label svg {
+      transform: rotate(180deg);
+    }
+
+    .nm-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .nm-group.open .nm-sub {
+      max-height: 500px;
+    }
+
+    .nm-sub a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, .03);
+      transition: color .2s, padding-left .2s;
+    }
+
+    .nm-sub a::before {
+      content: '—';
+      color: rgba(200, 168, 75, .4);
+      font-size: .6rem;
+      flex-shrink: 0;
+    }
+
+    .nm-sub a:last-child {
+      border-bottom: none;
+    }
+
+    .nm-sub a:hover {
+      color: var(--gold);
+      padding-left: 22px;
+    }
+
+    .nm-cta {
+      display: block;
+      background: var(--gold);
+      color: var(--ink) !important;
+      text-align: center;
+      padding: 16px;
+      margin-top: 24px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    /* Hide hamburger on desktop, hide mobile menu on desktop */
+    @media (max-width: 1100px) {
+      nav {
+        padding: 0 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .btn-nav {
+        display: none;
+      }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* Laptop screens */
+    @media (max-height: 800px) {
+      #hero {
+        min-height: 120vh;
+      }
+    }
+
+    /* Geometric background — playful yet premium */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--forest);
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('./assets/kid.png') center/cover no-repeat;
+      filter: saturate(0.5) brightness(0.28);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+
+    /* Rotating large circle */
+    .hero-circle-deco {
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 780px;
+      height: 780px;
+      border: 1px solid rgba(200, 168, 75, 0.1);
+      border-radius: 50%;
+      animation: rotateSlow 60s linear infinite;
+    }
+
+    .hero-circle-deco::before {
+      content: '';
+      position: absolute;
+      inset: 60px;
+      border: 1px solid rgba(200, 168, 75, 0.06);
+      border-radius: 50%;
+    }
+
+    .hero-circle-deco::after {
+      content: '';
+      position: absolute;
+      inset: 130px;
+      border: 1px solid rgba(200, 168, 75, 0.04);
+      border-radius: 50%;
+    }
+
+    @keyframes rotateSlow {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Floating dots */
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.12;
+      animation: floatDot linear infinite;
+    }
+
+    .dot-1 {
+      width: 12px;
+      height: 12px;
+      top: 20%;
+      left: 15%;
+      animation-duration: 7s;
+      animation-delay: 0s;
+    }
+
+    .dot-2 {
+      width: 8px;
+      height: 8px;
+      top: 60%;
+      left: 8%;
+      animation-duration: 9s;
+      animation-delay: 1s;
+    }
+
+    .dot-3 {
+      width: 16px;
+      height: 16px;
+      top: 35%;
+      left: 45%;
+      animation-duration: 11s;
+      animation-delay: 2s;
+    }
+
+    .dot-4 {
+      width: 6px;
+      height: 6px;
+      top: 75%;
+      left: 55%;
+      animation-duration: 8s;
+      animation-delay: 0.5s;
+    }
+
+    .dot-5 {
+      width: 10px;
+      height: 10px;
+      top: 15%;
+      right: 30%;
+      animation-duration: 10s;
+      animation-delay: 3s;
+    }
+
+    @keyframes floatDot {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.12;
+      }
+
+      50% {
+        transform: translateY(-30px) scale(1.2);
+        opacity: 0.2;
+      }
+
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.12;
+      }
+    }
+
+    /* Grid overlay */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(200, 168, 75, 0.03) 60px), repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(200, 168, 75, 0.03) 60px);
+    }
+
+    /* Content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 80px 100px;
+      max-width: 860px;
+      padding-top: 120px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(200, 168, 75, 0.1);
+      border: 1px solid var(--border);
+      padding: 8px 20px;
+      margin-bottom: 32px;
+      align-self: flex-start;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(1.5)
+      }
+    }
+
+    .hero-badge span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.5rem, 7.5vw, 7.5rem);
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 560px;
+      margin-bottom: 44px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 15px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(200, 168, 75, 0.35);
+    }
+
+    .btn-primary svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Hero right — big illustrated number */
+    .hero-visual {
+      position: absolute;
+      right: 80px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      text-align: center;
+    }
+
+    .hero-big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(10rem, 22vw, 22rem);
+      color: rgba(255, 255, 255, 0.04);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      user-select: none;
+    }
+
+    .hero-tag-float {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--gold);
+      padding: 18px 24px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .hero-tag-float strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .hero-tag-float span {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(13, 13, 13, 0.6);
+      font-weight: 600;
+    }
+
+    /* Scroll hint */
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      right: 80px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-track {
+      width: 1px;
+      height: 60px;
+      background: rgba(200, 168, 75, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-thumb {
+      position: absolute;
+      top: -30%;
+      left: 0;
+      right: 0;
+      height: 30%;
+      background: var(--gold);
+      animation: scrollDown 2.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollDown {
+      0% {
+        top: -30%
+      }
+
+      100% {
+        top: 130%
+      }
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      flex: 0 0 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── L'ESPACE ── */
+    #espace {
+      padding: 130px 80px;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Large decorative text behind */
+    #espace::before {
+      content: 'KIDS';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(12rem, 22vw, 22rem);
+      color: rgba(255, 255, 255, 0.025);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .espace-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    /* Photo stack */
+    .photo-stack {
+      position: relative;
+      height: 520px;
+    }
+
+    .ps-img {
+      position: absolute;
+      object-fit: cover;
+      /* filter: saturate(0.55) brightness(0.5); */
+      transition: filter 0.4s;
+    }
+
+    .ps-img:hover {
+      /* filter: saturate(0.8) brightness(0.65); */
+    }
+
+    .ps-1 {
+      top: 0;
+      left: 0;
+      width: 68%;
+      height: 56%;
+    }
+
+    .ps-2 {
+      bottom: 0;
+      left: 0;
+      width: 50%;
+      height: 46%;
+    }
+
+    .ps-3 {
+      top: 8%;
+      right: 0;
+      width: 30%;
+      height: 84%;
+    }
+
+    /* Bouncing element */
+    .ps-bounce {
+      position: absolute;
+      top: 48%;
+      left: 60%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 113px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      animation: bounce 3s ease-in-out infinite;
+      box-shadow: 0 12px 36px rgba(200, 168, 75, 0.4);
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1)
+      }
+
+      50% {
+        transform: translate(-50%, -60%) scale(1.06)
+      }
+    }
+
+    .ps-bounce svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .espace-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .espace-text h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .espace-text p {
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 1rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    /* Feature checklist */
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 40px;
+    }
+
+    .feat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(200, 168, 75, 0.07);
+      transition: padding-left 0.3s;
+    }
+
+    .feat-item:last-child {
+      border-bottom: none;
+    }
+
+    .feat-item:hover {
+      padding-left: 6px;
+    }
+
+    .feat-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: background 0.25s;
+    }
+
+    .feat-item:hover .feat-check {
+      background: rgba(200, 168, 75, 0.1);
+    }
+
+    .feat-check svg {
+      width: 11px;
+      height: 11px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .feat-text {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.5;
+    }
+
+    /* ── AGES GRID ── */
+    #ages {
+      padding: 120px 80px;
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #ages::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-45deg, transparent, transparent 28px, rgba(0, 0, 0, 0.04) 28px, rgba(0, 0, 0, 0.04) 29px);
+    }
+
+    .ages-header {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+    }
+
+    .ages-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+    }
+
+    .ages-header h2 span {
+      color: var(--gold);
+    }
+
+    .ages-header p {
+      max-width: 300px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .ages-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .age-card {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 48px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .age-card:hover {
+      background: rgba(0, 0, 0, 0.42);
+    }
+
+    .age-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .age-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .age-range {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .age-unit {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 20px;
+    }
+
+    .age-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .age-desc {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .age-emoji {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    /* ── PROGRAMME STRIP ── */
+    #programme {
+      padding: 120px 80px;
+      background: #0a0a0a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prog-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .prog-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .prog-text h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .prog-text p {
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 1rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 24px;
+      padding: 0 0 32px;
+      position: relative;
+    }
+
+    .tl-item:not(:last-child) .tl-line {
+      position: absolute;
+      left: 23px;
+      top: 24px;
+      bottom: 0;
+      width: 1px;
+      background: rgba(200, 168, 75, 0.15);
+    }
+
+    .tl-dot {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s;
+    }
+
+    .tl-item:hover .tl-dot {
+      background: var(--gold);
+    }
+
+    .tl-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      transition: background 0.3s;
+    }
+
+    .tl-item:hover .tl-dot::after {
+      background: var(--ink);
+    }
+
+    .tl-content {}
+
+    .tl-time {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .tl-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .tl-desc {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.42);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* Programme image side */
+    .prog-visual {
+      position: relative;
+    }
+
+    .prog-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      /* filter: saturate(0.5) brightness(0.45); */
+      display: block;
+    }
+
+    .prog-img-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(13, 13, 13, 0.95) 0%, transparent 100%);
+      padding: 48px 32px 32px;
+    }
+
+    .prog-img-caption strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .prog-img-caption span {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── PARENTS CTA ── */
+    #parents {
+      padding: 100px 80px;
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #parents::after {
+      content: '♥';
+      position: absolute;
+      right: 80px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(12rem, 22vw, 20rem);
+      color: rgba(0, 0, 0, 0.1);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .parents-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .parents-content h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .parents-content h2 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .parents-content p {
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    /* Duo cards */
+    .parents-cards {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .pcard {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(200, 168, 75, 0.15);
+      padding: 28px 24px;
+      width: 160px;
+      text-align: center;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .pcard:hover {
+      background: rgba(0, 0, 0, 0.4);
+      border-color: var(--gold);
+    }
+
+    .pcard-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(200, 168, 75, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .pcard-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .pcard strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .pcard span {
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 72px 80px 40px;
+      border-top: 1px solid rgba(200, 168, 75, 0.1);
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 32px;
+    }
+
+    .fbrand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .fbrand-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .fbrand-p {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.84rem;
+      line-height: 1.7;
+    }
+
+    .fcol h4 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .fcol ul {
+      list-style: none;
+    }
+
+    .fcol ul li {
+      margin-bottom: 10px;
+    }
+
+    .fcol ul li a {
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .fcol ul li a:hover {
+      color: var(--gold);
+    }
+
+    .fci {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.83rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .fci svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.78rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-l {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-r {
+      opacity: 0;
+      transform: translateX(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.on,
+    .reveal-l.on,
+    .reveal-r.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    .stagger-1 {
+      transition-delay: 0.1s;
+    }
+
+    .stagger-2 {
+      transition-delay: 0.2s;
+    }
+
+    .stagger-3 {
+      transition-delay: 0.3s;
+    }
+
+    .stagger-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      nav {
+        padding: 16px 32px;
+      }
+
+      #espace,
+      #ages,
+      #programme,
+      #parents,
+      footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero-content {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .espace-inner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+
+      .photo-stack {
+        height: 340px;
+      }
+
+      .ages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ages-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .prog-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .parents-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .parents-cards {
+        flex-wrap: wrap;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #parents::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 100px 20px 80px;
+      }
+
+      #espace,
+      #ages,
+      #programme,
+      #parents,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .ages-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-scroll {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .nav-logo-img {
+      height: 95px;
+      /* ajuste selon ton design */
+      width: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo-FNL_Plan-de-travail-1.png" alt="King Padel City" class="nav-logo-img">
+      <div class="nav-logo-text">King Padel City<span>Sousse · Premium</span></div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+
+
+      <a href="king-padel-academy.html">Academy</a>
+
+
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Club Experience
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+          <a href="king-padel-kids.html">Kids Club</a>
+          <a href="king-padel-recovery.html">Recovery & Wellness</a>
+          <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+          <a href="king-padel-carcare.html">Car Care Studio</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Events
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-tournois.html">Tournois</a>
+          <a href="king-padel-evenements-prives.html">Événements Privés</a>
+          <a href="king-padel-corporate.html">Corporate / Team Building</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Partnerships
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-sponsoring.html">Sponsoring</a>
+          <a href="king-padel-collaborations.html">Collaborations</a>
+          <a href="king-padel-branding.html">Branding</a>
+        </div>
+      </div>
+
+      <a href="king-padel-contact.html">Contact</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="http://localhost:8000/disponibilites" target="_blank" class="btn-nav">Réserver un terrain</a>
+      <!-- Hamburger -->
+      <button class="nav-burger" id="navBurger" aria-label="Menu" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Accueil</a>
+    <a href="king-padel-academy.html">Academy</a>
+
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Club Experience <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+        <a href="king-padel-kids.html">Kids Club</a>
+        <a href="king-padel-recovery.html">Recovery & Wellness</a>
+        <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+        <a href="king-padel-carcare.html">Car Care Studio</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Events <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-tournois.html">Tournois</a>
+        <a href="king-padel-evenements-prives.html">Événements Privés</a>
+        <a href="king-padel-corporate.html">Corporate / Team Building</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Partnerships <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-sponsoring.html">Sponsoring</a>
+        <a href="king-padel-collaborations.html">Collaborations</a>
+        <a href="king-padel-branding.html">Branding</a>
+      </div>
+    </div>
+    <a href="king-padel-contact.html">Contact</a>
+    <a href="http://localhost:8000/disponibilites" target="_blank" class="nm-cta">Réserver un terrain →</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-circle-deco"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-dots">
+      <div class="dot dot-1"></div>
+      <div class="dot dot-2"></div>
+      <div class="dot dot-3"></div>
+      <div class="dot dot-4"></div>
+      <div class="dot dot-5"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Kids Club · King Padel City · Dès 4 ans</span>
+      </div>
+      <h1 class="hero-title">
+        Un espace<br>
+        rien que<br>
+        <em>pour eux.</em>
+      </h1>
+      <p class="hero-sub">Parce que vos enfants méritent autant que vous, King Padel City a conçu un espace dédié aux
+        plus jeunes : sécurisé, animé et pensé pour le plaisir.</p>
+      <div class="hero-ctas">
+        <a href="king-padel-contact.html" class="btn-primary">
+          Découvrir le programme
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#ages" class="btn-ghost">Voir les activités</a>
+      </div>
+    </div>
+
+    <!-- Decorative visual -->
+    <div class="hero-visual">
+      <div class="hero-big-num">KIDS</div>
+      <div class="hero-tag-float">
+        <strong>4+</strong>
+        <span>Ans · Mini Padel</span>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-track">
+        <div class="scroll-thumb"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- L'ESPACE KIDS -->
+  <section id="espace">
+    <div class="espace-inner">
+      <div class="reveal-l">
+        <div class="photo-stack">
+          <img src="assets/kid1.png" alt="Enfants jouant" class="ps-img ps-1" loading="lazy">
+          <img src="assets/kid2.png" alt="Jeux enfants" class="ps-img ps-2" loading="lazy">
+          <img src="assets/kid3.png" alt="Kids zone" class="ps-img ps-3" loading="lazy">
+          <!-- <div class="ps-bounce">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              <line x1="9" y1="9" x2="9.01" y2="9" />
+              <line x1="15" y1="9" x2="15.01" y2="9" />
+            </svg>
+          </div> -->
+        </div>
+      </div>
+      <div class="espace-text reveal-r">
+        <div class="section-label">La Kids Zone</div>
+        <h2>Sécurisé, animé,<br><em>inoubliable.</em></h2>
+        <p>La Kids Zone King Padel City est un espace de jeux encadré, conçu pour accueillir les enfants pendant que les
+          parents profitent du complexe. Jeux de motricité, activités créatives, espaces de détente — tout est pensé
+          pour que chaque visite soit mémorable, pour les grands comme pour les petits.</p>
+        <div class="features-list">
+          <div class="feat-item">
+            <div class="feat-check"><svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg></div>
+            <span class="feat-text">Salle de jeux sécurisée et supervisée en permanence</span>
+          </div>
+          <div class="feat-item">
+            <div class="feat-check"><svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg></div>
+            <span class="feat-text">Activités ludiques adaptées par tranches d'âge</span>
+          </div>
+          <div class="feat-item">
+            <div class="feat-check"><svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg></div>
+            <span class="feat-text">Espace détente familiale attenant</span>
+          </div>
+          <div class="feat-item">
+            <div class="feat-check"><svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg></div>
+            <span class="feat-text">Animations spéciales weekends et vacances scolaires</span>
+          </div>
+          <div class="feat-item">
+            <div class="feat-check"><svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12" />
+              </svg></div>
+            <span class="feat-text">Intégration au programme Mini Padel dès 4 ans</span>
+          </div>
+        </div>
+        <a href="king-padel-contact.html" class="btn-primary">
+          Découvrir le programme kids
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANCHES D'ÂGE -->
+  <section id="ages">
+    <div class="ages-header reveal">
+      <div>
+        <div class="section-label" style="color:rgba(200,168,75,0.85)">Activités par âge</div>
+        <h2>Chaque enfant<br><span>à sa place.</span></h2>
+      </div>
+      <p>Des programmes conçus pour respecter le rythme et les capacités de chaque tranche d'âge.</p>
+    </div>
+    <div class="ages-grid">
+      <div class="age-card reveal">
+        <span class="age-emoji">🎈</span>
+        <div class="age-range">4–6</div>
+        <div class="age-unit">ans · Éveil</div>
+        <div class="age-name">Toute Petite Enfance</div>
+        <div class="age-desc">Jeux de motricité, équilibre, coordination. Des activités douces et stimulantes pour les
+          tout-petits dans un cadre totalement sécurisé.</div>
+      </div>
+      <div class="age-card reveal stagger-1">
+        <span class="age-emoji">⚡</span>
+        <div class="age-range">7–9</div>
+        <div class="age-unit">ans · Découverte</div>
+        <div class="age-name">Premiers Défis</div>
+        <div class="age-desc">Introduction au padel, jeux collectifs, créativité et mini-tournois amicaux. L'âge où tout
+          devient une aventure.</div>
+      </div>
+      <div class="age-card reveal stagger-2">
+        <span class="age-emoji">🏆</span>
+        <div class="age-range">10–13</div>
+        <div class="age-unit">ans · Compétition</div>
+        <div class="age-name">Jeune Compétiteur</div>
+        <div class="age-desc">Entraînements structurés, matchs inter-clubs, stages intensifs. Pour ceux qui veulent
+          aller plus loin et se mesurer aux autres.</div>
+      </div>
+      <div class="age-card reveal stagger-3">
+        <span class="age-emoji">🌟</span>
+        <div class="age-range">14–17</div>
+        <div class="age-unit">ans · Excellence</div>
+        <div class="age-name">Pre-Academy</div>
+        <div class="age-desc">Programme semi-professionnel, analyse vidéo, préparation physique et mentale. La
+          passerelle vers l'Academy adultes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMME & TIMELINE -->
+  <!-- <section id="programme">
+    <div class="prog-inner">
+      <div class="reveal-l">
+        <div class="section-label">Une journée au Kids Club</div>
+        <h2>Chaque heure,<br><em>une aventure.</em></h2>
+        <p>La Kids Zone fonctionne en sessions structurées avec des animateurs certifiés. Voici à quoi ressemble une
+          journée type pour votre enfant.</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-line"></div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-time">09 h 00 – 10 h 00</div>
+              <div class="tl-title">Accueil & Éveil Moteur</div>
+              <div class="tl-desc">Exercices d'échauffement ludiques, introduction aux activités du jour, mise en
+                confiance dans l'espace.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line"></div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-time">10 h 00 – 12 h 00</div>
+              <div class="tl-title">Mini Padel & Activités Sportives</div>
+              <div class="tl-desc">Sessions adaptées par groupe d'âge sur les terrains. Apprentissage technique, jeux
+                collectifs, mini-matchs.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line"></div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-time">12 h 00 – 13 h 30</div>
+              <div class="tl-title">Déjeuner & Temps Libre</div>
+              <div class="tl-desc">Repas équilibré au restaurant, jeux libres en Kids Zone, espace détente et activités
+                créatives.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-time">13 h 30 – 17 h 00</div>
+              <div class="tl-title">Ateliers Créatifs & Fin de Session</div>
+              <div class="tl-desc">Activités manuelles, storytelling, bilan de la journée avec les animateurs. Remise
+                aux parents en toute sécurité.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="prog-visual">
+          <img src="assets/kid4.png" alt="Enfants Academy" class="prog-img" loading="lazy">
+          <div class="prog-img-caption">
+            <strong>Encadrement certifié</strong>
+            <span>Animateurs formés &amp; diplômés</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- PARENTS SECTION -->
+  <section id="parents">
+    <div class="parents-inner">
+      <div class="reveal">
+        <div class="section-label">Pour les parents</div>
+        <h2>Profitez du club<br>en toute <em>SÉRÉNITÉ.</em></h2>
+        <p>Pendant que vos enfants s'épanouissent à la Kids Zone, réservez votre court, profitez de la terrasse ou
+          prenez soin de vous au studio wellness. King Padel City a pensé à toute la famille.</p>
+        <div style="margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="http://localhost:8000/disponibilites" target="_blank" class="btn-primary">
+            Réserver un court
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="king-padel-contact.html" class="btn-ghost">Contacter la Kids Zone</a>
+        </div>
+      </div>
+      <div class="parents-cards reveal">
+        <div class="pcard">
+          <div class="pcard-icon"><svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+            </svg></div>
+          <strong>Supervisé</strong>
+          <span>Animateurs présents en permanence</span>
+        </div>
+        <div class="pcard">
+          <div class="pcard-icon"><svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg></div>
+          <strong>Sécurisé</strong>
+          <span>Espace certifié &amp; équipement adapté</span>
+        </div>
+        <div class="pcard">
+          <div class="pcard-icon"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg></div>
+          <strong>Dès 4 ans</strong>
+          <span>Jusqu'à 17 ans, tous niveaux</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="fbrand-name">King Padel City</div>
+        <div class="fbrand-sub">Sousse · Premium</div>
+        <p class="fbrand-p">Le complexe lifestyle premium de Sousse. Sport, gastronomie, bien-être et événements réunis
+          dans un lieu d'exception.</p>
+      </div>
+      <div class="fcol">
+        <h4>Liens</h4>
+        <ul>
+          <li><a href="king-padel-tournois.html">Tournois</a></li>
+          <li><a href="king-padel-evenements-prives.html">Événements Privés</a></li>
+          <li><a href="king-padel-corporate.html">Corporate</a></li>
+
+          <li><a href="king-padel-sponsoring.html">Sponsoring</a></li>
+          <li><a href="king-padel-collaborations.html">Collaborations</a></li>
+          <li><a href="king-padel-branding.html">Branding</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Kids Club</h4>
+        <ul>
+          <li><a href="#">La Kids Zone</a></li>
+          <li><a href="#">Mini Padel (4 ans+)</a></li>
+          <li><a href="#">Programmes par âge</a></li>
+          <li><a href="#">Stages vacances</a></li>
+          <li><a href="#">Inscription</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Contact</h4>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>Avenue Taïeb M'hiri, Sousse 4001</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.08 2.44 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 15l.18 1.92z" />
+          </svg>+216 51 87 87 87</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>contact@kingpadelcity.com</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 King Padel City. Tous droits réservés.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/Kingpadelcity">f</a>
+        <a href="https://www.instagram.com/kingpadelcity/">ig</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const els = document.querySelectorAll('.reveal, .reveal-l, .reveal-r');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {if (e.isIntersecting) e.target.classList.add('on');});
+    }, {threshold: 0.09});
+    els.forEach(el => obs.observe(el));
+
+    // Nav
+    // const nav = document.getElementById('navbar');
+    // window.addEventListener('scroll', () => {
+    //   nav.style.background = window.scrollY > 60 ? 'rgba(13,13,13,0.98)' : 'rgba(13,13,13,0.92)';
+    // });
+    /* Paste just before </body> on every page */
+    function toggleMobileNav() {
+      const burger = document.getElementById('navBurger');
+      const menu = document.getElementById('navMobile');
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function toggleMobileGroup(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(13,13,13,0.98)'
+        : 'rgba(13,13,13,0.92)';
+    });
+  </script>
+</body>
+
+</html>

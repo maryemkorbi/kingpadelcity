@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sponsoring & Partenariats — King Padel City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --cream: #f4f0e8;
+      --gold: #c8a84b;
+      --gold-light: #e2c878;
+      --forest: #1e3a2f;
+      --forest-mid: #2d5240;
+      --forest-light: #3d6e52;
+      --white: #fff;
+      --border: rgba(200, 168, 75, .25);
+      --obsidian: #06060a;
+      /* ultra-dark for luxury brand feel */
+      --title-gold: #c8a84b;
+      --silver: #a8a8b3;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--obsidian);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 113px;
+      background: rgba(13, 13, 13, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200, 168, 75, .12);
+      transition: background .3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: .12em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: .63rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links>a {
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color .2s, background .2s;
+      border-radius: 2px;
+    }
+
+    .nav-links>a:hover,
+    .nav-links>a.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-drop-trigger {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-drop-trigger svg {
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-trigger:hover,
+    .nav-drop-trigger.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: rgba(13, 13, 13, .98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 168, 75, .2);
+      min-width: 220px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 200;
+    }
+
+    .nav-dropdown:hover .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      color: rgba(255, 255, 255, .6);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200, 168, 75, .06);
+      transition: color .2s, background .2s, padding-left .2s;
+    }
+
+    .nav-drop-menu a::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-drop-menu a:hover {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .05);
+      padding-left: 24px;
+    }
+
+    /* CTA button */
+    .btn-nav {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 10px 22px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile overlay */
+    .nav-mobile {
+      position: fixed;
+      top: 78px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 10, .98);
+      backdrop-filter: blur(16px);
+      z-index: 99;
+      overflow-y: auto;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transform: translateX(100%);
+      transition: transform .35s ease;
+    }
+
+    .nav-mobile.open {
+      transform: translateX(0);
+    }
+
+    .nav-mobile>a {
+      display: block;
+      padding: 16px 0;
+      color: rgba(255, 255, 255, .75);
+      text-decoration: none;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+      transition: color .2s;
+    }
+
+    .nav-mobile>a:hover {
+      color: var(--gold);
+    }
+
+    .nm-group {
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+    }
+
+    .nm-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .75);
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nm-label:hover {
+      color: var(--gold);
+    }
+
+    .nm-label svg {
+      transition: transform .3s;
+    }
+
+    .nm-group.open .nm-label {
+      color: var(--gold);
+    }
+
+    .nm-group.open .nm-label svg {
+      transform: rotate(180deg);
+    }
+
+    .nm-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .nm-group.open .nm-sub {
+      max-height: 500px;
+    }
+
+    .nm-sub a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, .03);
+      transition: color .2s, padding-left .2s;
+    }
+
+    .nm-sub a::before {
+      content: '—';
+      color: rgba(200, 168, 75, .4);
+      font-size: .6rem;
+      flex-shrink: 0;
+    }
+
+    .nm-sub a:last-child {
+      border-bottom: none;
+    }
+
+    .nm-sub a:hover {
+      color: var(--gold);
+      padding-left: 22px;
+    }
+
+    .nm-cta {
+      display: block;
+      background: var(--gold);
+      color: var(--ink) !important;
+      text-align: center;
+      padding: 16px;
+      margin-top: 24px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    /* Hide hamburger on desktop, hide mobile menu on desktop */
+    @media (max-width: 1100px) {
+      nav {
+        padding: 0 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .btn-nav {
+        display: none;
+      }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* Laptop screens */
+    @media (max-height: 800px) {
+      #hero {
+        min-height: 120vh;
+      }
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('./assets/sp.png') center/cover no-repeat;
+      /* filter: saturate(.3) brightness(.18); */
+      animation: hZ 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes hZ {
+      from {
+        transform: scale(1)
+      }
+
+      to {
+        transform: scale(1.07)
+      }
+    }
+
+    /* Multi-gradient luxury overlay */
+    .hero-ov {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(6, 6, 10, .98) 0%, rgba(6, 6, 10, .65) 50%, rgba(6, 6, 10, .88) 100%),
+        linear-gradient(to bottom, rgba(6, 6, 10, .4) 0%, transparent 40%, rgba(6, 6, 10, .7) 100%);
+    }
+
+    /* Gold beam — dramatic accent */
+    .hero-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 58%;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(200, 168, 75, .4) 35%, rgba(200, 168, 75, .6) 55%, rgba(200, 168, 75, .3) 80%, transparent 100%);
+      transform: rotate(6deg);
+      pointer-events: none;
+      animation: beamPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes beamPulse {
+
+      0%,
+      100% {
+        opacity: .6
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    .hero-beam-2 {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 62%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(200, 168, 75, .15), transparent);
+      transform: rotate(6deg);
+      pointer-events: none;
+    }
+
+    /* Crown/star ornament top center */
+    .hero-ornament {
+      position: absolute;
+      top: 100px;
+      right: 10%;
+      z-index: 2;
+      text-align: center;
+      animation: ornamentFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes ornamentFloat {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    .hero-ornament-ring {
+      width: 140px;
+      height: 140px;
+      border: 1px solid rgba(200, 168, 75, .2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-ornament-ring::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border: 1px solid rgba(200, 168, 75, .08);
+      border-radius: 50%;
+    }
+
+    .hero-ornament-ring::after {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border: 1px solid rgba(200, 168, 75, .04);
+      border-radius: 50%;
+    }
+
+    .hero-ornament-inner {
+      text-align: center;
+    }
+
+    .hero-ornament-inner svg {
+      width: 40px;
+      height: 40px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1;
+    }
+
+    .hero-ornament-label {
+      display: block;
+      font-size: .55rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(200, 168, 75, .6);
+      margin-top: 6px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 120px 80px;
+      max-width: 820px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .3);
+    }
+
+    .breadcrumb a {
+      color: rgba(255, 255, 255, .3);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .breadcrumb a:hover,
+    .breadcrumb span {
+      color: var(--gold);
+    }
+
+    .breadcrumb::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .3;
+        transform: scale(1.6)
+      }
+    }
+
+    h1.hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 6.5vw, 6.8rem);
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    h1.hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 580px;
+      margin-bottom: 48px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .bp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 15px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .bp:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(200, 168, 75, .4);
+    }
+
+    .bp svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .bg {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, .25);
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .bg:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* SL */
+    .sl {
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sl::before {
+      content: '';
+      flex: 0 0 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── POURQUOI PARTENAIRE ── */
+    #pourquoi {
+      padding: 130px 80px;
+      background: var(--obsidian);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #pourquoi::after {
+      content: 'KPC';
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(12rem, 20vw, 20rem);
+      color: rgba(255, 255, 255, .02);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pq-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .pq-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .pq-text h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .pq-text p {
+      color: rgba(255, 255, 255, .5);
+      font-size: 1rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    /* Benefits grid */
+    .benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+      transition: padding-left .3s;
+    }
+
+    .benefit:last-child {
+      border-bottom: none;
+    }
+
+    .benefit:hover {
+      padding-left: 8px;
+    }
+
+    .benefit-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .25s;
+    }
+
+    .benefit:hover .benefit-icon {
+      background: rgba(200, 168, 75, .08);
+    }
+
+    .benefit-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .benefit-text strong {
+      display: block;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .benefit-text span {
+      font-size: .76rem;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    /* Audience stats */
+    .audience-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .astat {
+      padding: 32px 28px;
+      background: rgba(255, 255, 255, .025);
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+
+    .astat:hover {
+      background: rgba(200, 168, 75, .04);
+    }
+
+    .astat::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .astat:hover::before {
+      transform: scaleX(1);
+    }
+
+    .astat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      letter-spacing: .04em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .astat-label {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--white);
+    }
+
+    .astat-desc {
+      font-size: .7rem;
+      color: rgba(255, 255, 255, .35);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* ── PACKS SPONSORING ── */
+    #packs {
+      padding: 0 80px 120px;
+      background: var(--obsidian);
+      position: relative;
+    }
+
+    .packs-title {
+      max-width: 1200px;
+      margin: 0 auto 56px;
+      padding-top: 100px;
+    }
+
+    .packs-title h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: .95;
+    }
+
+    .packs-title h2 span {
+      color: var(--gold);
+    }
+
+    /* ── TITLE PACK — special hero card ── */
+    .pack-title-card {
+      max-width: 1200px;
+      margin: 0 auto 3px;
+      background: linear-gradient(135deg, #0e0b04 0%, #1a1508 50%, #0e0b04 100%);
+      border: 1px solid rgba(200, 168, 75, .3);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0;
+    }
+
+    /* Animated border glow */
+    .pack-title-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(200, 168, 75, .04) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .pack-title-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+
+      0%,
+      100% {
+        opacity: .6
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    .ptc-body {
+      padding: 56px 56px;
+    }
+
+    .ptc-crown {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 6px 16px;
+      margin-bottom: 20px;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .ptc-crown svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .ptc-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .ptc-price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .ptc-price strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      letter-spacing: .04em;
+      line-height: 1;
+    }
+
+    .ptc-price span {
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .4);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .ptc-desc {
+      font-size: .9rem;
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .ptc-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .ptc-col-title {
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(200, 168, 75, .7);
+      padding: 10px 0 8px;
+      border-bottom: 1px solid rgba(200, 168, 75, .12);
+      margin-bottom: 8px;
+    }
+
+    .ptc-feat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .6);
+    }
+
+    .ptc-feat::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ptc-col {
+      padding-right: 32px;
+    }
+
+    .ptc-col:last-child {
+      padding-right: 0;
+      padding-left: 32px;
+      border-left: 1px solid rgba(200, 168, 75, .08);
+    }
+
+    .ptc-price-side {
+      min-width: 280px;
+      background: rgba(200, 168, 75, .06);
+      border-left: 1px solid rgba(200, 168, 75, .15);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 40px;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .ptc-side-label {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(200, 168, 75, .6);
+      margin-bottom: 4px;
+    }
+
+    .ptc-side-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.5rem;
+      color: var(--gold);
+      letter-spacing: .02em;
+      line-height: .9;
+    }
+
+    .ptc-side-unit {
+      font-size: .75rem;
+      color: rgba(255, 255, 255, .35);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .ptc-side-exclusif {
+      display: block;
+      background: rgba(200, 168, 75, .15);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 8px 18px;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── STANDARD PACKS ── */
+    .packs-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .pack-card {
+      background: rgba(255, 255, 255, .025);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background .3s;
+    }
+
+    .pack-card:hover {
+      background: rgba(200, 168, 75, .04);
+    }
+
+    .pack-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .pack-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .pack-tier {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+
+    .pack-tier.gold {
+      background: rgba(200, 168, 75, .12);
+      border: 1px solid rgba(200, 168, 75, .3);
+      color: var(--gold);
+    }
+
+    .pack-tier.silver {
+      background: rgba(168, 168, 179, .08);
+      border: 1px solid rgba(168, 168, 179, .2);
+      color: var(--silver);
+    }
+
+    .pack-tier.media {
+      background: rgba(30, 58, 47, .3);
+      border: 1px solid rgba(61, 110, 82, .3);
+      color: var(--forest-light);
+    }
+
+    .pack-tier.event {
+      background: rgba(13, 13, 13, .5);
+      border: 1px solid rgba(255, 255, 255, .1);
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .pack-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .05em;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .pack-price {
+      margin-bottom: 16px;
+    }
+
+    .pack-price strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      letter-spacing: .04em;
+      line-height: 1;
+    }
+
+    .pack-price span {
+      font-size: .7rem;
+      color: rgba(255, 255, 255, .35);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .pack-desc {
+      font-size: .8rem;
+      color: rgba(255, 255, 255, .44);
+      line-height: 1.65;
+      font-weight: 300;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+
+    .pack-feats {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pack-feats li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: .76rem;
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .pack-feats li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ── SUPPORTS COM ── */
+    #supports {
+      padding: 120px 80px;
+      background: #080808;
+    }
+
+    .sup-header {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .sup-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: .95;
+    }
+
+    .sup-header h2 span {
+      color: var(--gold);
+    }
+
+    .sup-header p {
+      max-width: 280px;
+      color: rgba(255, 255, 255, .45);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .sup-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .sup-col {
+      background: rgba(255, 255, 255, .022);
+      padding: 48px 44px;
+    }
+
+    .sup-col-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(200, 168, 75, .1);
+    }
+
+    .sup-col-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sup-col-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .sup-col-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .08em;
+      color: var(--white);
+    }
+
+    .sup-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .sup-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+      transition: padding-left .25s;
+    }
+
+    .sup-item:last-child {
+      border-bottom: none;
+    }
+
+    .sup-item:hover {
+      padding-left: 6px;
+    }
+
+    .sup-bullet {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .sup-item-text strong {
+      display: block;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .sup-item-text span {
+      font-size: .74rem;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      padding: 110px 80px;
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-45deg, transparent, transparent 28px, rgba(0, 0, 0, .04) 28px, rgba(0, 0, 0, .04) 29px);
+    }
+
+    #cta-final::after {
+      content: '★';
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(14rem, 24vw, 22rem);
+      color: rgba(0, 0, 0, .1);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .cta-text h2 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .cta-text p {
+      color: rgba(255, 255, 255, .5);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 500px;
+    }
+
+    .cta-btns {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    /* Download button */
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid rgba(200, 168, 75, .2);
+      color: var(--white);
+      padding: 14px 22px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all .25s;
+      justify-content: center;
+    }
+
+    .btn-download:hover {
+      background: rgba(0, 0, 0, .4);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-download svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ── REVEAL ── */
+    .rv {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .rv-l {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .rv-r {
+      opacity: 0;
+      transform: translateX(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .rv.on,
+    .rv-l.on,
+    .rv-r.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    .d1 {
+      transition-delay: .1s
+    }
+
+    .d2 {
+      transition-delay: .15s
+    }
+
+    .d3 {
+      transition-delay: .25s
+    }
+
+    .d4 {
+      transition-delay: .35s
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 72px 80px 40px;
+      border-top: 1px solid rgba(200, 168, 75, .1);
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      margin-bottom: 32px;
+    }
+
+    .fn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: .12em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .fs {
+      font-size: .6rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .fp {
+      color: rgba(255, 255, 255, .4);
+      font-size: .84rem;
+      line-height: 1.7;
+    }
+
+    .fc h4 {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .fc ul {
+      list-style: none;
+    }
+
+    .fc ul li {
+      margin-bottom: 10px;
+    }
+
+    .fc ul li a {
+      color: rgba(255, 255, 255, .45);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: color .2s;
+    }
+
+    .fc ul li a:hover {
+      color: var(--gold);
+    }
+
+    .fci {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: rgba(255, 255, 255, .45);
+      font-size: .83rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .fci svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, .2);
+      font-size: .78rem;
+    }
+
+    .slinks {
+      display: flex;
+      gap: 14px;
+    }
+
+    .slinks a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .4);
+      text-decoration: none;
+      font-size: .72rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    .slinks a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px) {
+      nav {
+        padding: 16px 32px;
+      }
+
+      #pourquoi,
+      #packs,
+      #supports,
+      #cta-final,
+      footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero-content {
+        padding: 120px 32px 80px;
+      }
+
+      .hero-ornament {
+        display: none;
+      }
+
+      .pq-inner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+
+      .audience-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pack-title-card {
+        grid-template-columns: 1fr;
+      }
+
+      .ptc-price-side {
+        border-left: none;
+        border-top: 1px solid rgba(200, 168, 75, .15);
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .packs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .sup-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #cta-final::after {
+        display: none;
+      }
+    }
+
+    @media(max-width:680px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 100px 20px 60px;
+      }
+
+      #pourquoi,
+      #packs,
+      #supports,
+      #cta-final,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .ptc-features {
+        grid-template-columns: 1fr;
+      }
+
+      .ptc-col {
+        padding: 0;
+        border: none;
+      }
+
+      .ptc-col:last-child {
+        padding: 0;
+        border: none;
+      }
+
+      .packs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sup-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .audience-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .nav-logo-img {
+      height: 95px;
+      /* ajuste selon ton design */
+      width: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo-FNL_Plan-de-travail-1.png" alt="King Padel City" class="nav-logo-img">
+      <div class="nav-logo-text">King Padel City<span>Sousse · Premium</span></div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+
+
+      <a href="king-padel-academy.html">Academy</a>
+
+
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Club Experience
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+          <a href="king-padel-kids.html">Kids Club</a>
+          <a href="king-padel-recovery.html">Recovery & Wellness</a>
+          <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+          <a href="king-padel-carcare.html">Car Care Studio</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Events
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-tournois.html">Tournois</a>
+          <a href="king-padel-evenements-prives.html">Événements Privés</a>
+          <a href="king-padel-corporate.html">Corporate / Team Building</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Partnerships
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-sponsoring.html">Sponsoring</a>
+          <a href="king-padel-collaborations.html">Collaborations</a>
+          <a href="king-padel-branding.html">Branding</a>
+        </div>
+      </div>
+
+      <a href="king-padel-contact.html">Contact</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="http://localhost:8000/disponibilites" target="_blank" class="btn-nav">Réserver un terrain</a>
+      <!-- Hamburger -->
+      <button class="nav-burger" id="navBurger" aria-label="Menu" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Accueil</a>
+    <a href="king-padel-academy.html">Academy</a>
+
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Club Experience <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+        <a href="king-padel-kids.html">Kids Club</a>
+        <a href="king-padel-recovery.html">Recovery & Wellness</a>
+        <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+        <a href="king-padel-carcare.html">Car Care Studio</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Events <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-tournois.html">Tournois</a>
+        <a href="king-padel-evenements-prives.html">Événements Privés</a>
+        <a href="king-padel-corporate.html">Corporate / Team Building</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Partnerships <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-sponsoring.html">Sponsoring</a>
+        <a href="king-padel-collaborations.html">Collaborations</a>
+        <a href="king-padel-branding.html">Branding</a>
+      </div>
+    </div>
+    <a href="king-padel-contact.html">Contact</a>
+    <a href="http://localhost:8000/disponibilites" target="_blank" class="nm-cta">Réserver un terrain →</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-beam"></div>
+    <div class="hero-beam-2"></div>
+
+    <div class="hero-ornament">
+      <div class="hero-ornament-ring">
+        <div class="hero-ornament-inner">
+          <svg viewBox="0 0 24 24">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span class="hero-ornament-label">Partenaire Premium</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+        <span>Sponsoring & Partenariats</span>
+      </div>
+      <h1 class="hero-title">
+        Votre marque à la<br>hauteur de<br>
+        <em>vos ambitions.</em>
+      </h1>
+      <p class="hero-sub">King Padel City est une plateforme de visibilité permanente, au cœur d'une audience CSP+
+        exigeante et engagée. Associez votre marque à la référence premium du padel en Tunisie.</p>
+      <div class="hero-ctas">
+        <a href="#packs" class="bp">
+          Voir les packs
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="king-padel-contact.html" class="bg">Contacter les partenariats</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── POURQUOI PARTENAIRE ── -->
+  <section id="pourquoi">
+    <div class="pq-inner">
+      <div class="rv-l">
+        <div class="sl">Pourquoi devenir partenaire ?</div>
+        <h2>Votre investissement<br>devient une <em>expérience.</em></h2>
+        <p>Votre marque n'est pas un logo sur un panneau — elle est intégrée dans la vie du complexe, visible chaque
+          jour, lors de chaque événement, sur chaque support. Un retour sur investissement tangible, mesurable et
+          mémorable.</p>
+        <div class="benefits">
+          <div class="benefit">
+            <div class="benefit-icon"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg></div>
+            <div class="benefit-text"><strong>Clientèle CSP+ à fort pouvoir d'achat</strong><span>Entrepreneurs,
+                décideurs, personnalités</span></div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10 8 16 12 10 16 10 8" />
+              </svg></div>
+            <div class="benefit-text"><strong>Visibilité permanente physique & digitale</strong><span>365 jours par an,
+                chaque session</span></div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon"><svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg></div>
+            <div class="benefit-text"><strong>Présence à forte couverture médiatique</strong><span>Tournois, Corporate
+                Cup, événements majeurs</span></div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg></div>
+            <div class="benefit-text"><strong>Image premium par association</strong><span>Complexe de référence premium
+                en Tunisie</span></div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg></div>
+            <div class="benefit-text"><strong>Activations marketing sur mesure</strong><span>Opérations ciblées, stands,
+                contenus co-brandés</span></div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg></div>
+            <div class="benefit-text"><strong>Réseau d'entrepreneurs & décideurs</strong><span>Networking exclusif
+                autour du padel</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="rv-r">
+        <div class="audience-stats">
+          <div class="astat">
+            <div class="astat-num">CSP+</div>
+            <div class="astat-label">Profil audience</div>
+            <div class="astat-desc">Entrepreneurs, cadres, professionnels libéraux</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">365</div>
+            <div class="astat-label">Jours / an</div>
+            <div class="astat-desc">Visibilité permanente, 7 jours sur 7</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">52+</div>
+            <div class="astat-label">Événements</div>
+            <div class="astat-desc">Tournois, soirées, corporate — chaque semaine</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">4</div>
+            <div class="astat-label">Écrans LED</div>
+            <div class="astat-desc">Diffusion haute définition en continu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PACKS ── -->
+  ```html
+  <section id="packs">
+    <div class="packs-title rv">
+      <div class="sl">Nos packs sponsoring</div>
+      <h2>Cinq niveaux.<br><span>Une marque magnifiée.</span></h2>
+    </div>
+
+    <!-- PACK 01 — PARTENARIA -->
+    <div class="pack-title-card rv">
+      <div class="ptc-body">
+        <div class="ptc-crown">
+          <svg viewBox="0 0 24 24">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          Pack 01 · Partenariat officiel
+        </div>
+
+        <div class="ptc-name">Pack Partenaria</div>
+
+        <div class="ptc-price">
+          <strong>25 000 DT HT</strong>
+          <span>/ partenariat</span>
+        </div>
+
+        <div class="ptc-desc">
+          Un partenariat officiel pour associer votre marque à l'image
+          de King Padel City, renforcer votre visibilité digitale et physique
+          et participer aux événements du club.
+        </div>
+
+        <div class="ptc-features">
+          <div class="ptc-col">
+            <div class="ptc-col-title">Visibilité & présence</div>
+            <div class="ptc-feat">Statut de partenaire officiel du club</div>
+            <div class="ptc-feat">Logo sur les publications, stories, reels et vidéos</div>
+            <div class="ptc-feat">Présence sur les terrains, panneaux et backdrops</div>
+            <div class="ptc-feat">Visibilité pendant les événements concernés</div>
+            <div class="ptc-feat">Association de la marque aux tournois et compétitions</div>
+          </div>
+
+          <div class="ptc-col">
+            <div class="ptc-col-title">Activation & communication</div>
+            <div class="ptc-feat">Activations de marque : sampling, food activation et jeux-concours</div>
+            <div class="ptc-feat">Présentation ou vente de produits/services sous validation</div>
+            <div class="ptc-feat">Création de contenus sponsorisés et interviews</div>
+            <div class="ptc-feat">Intégration de la marque aux contenus officiels du club</div>
+            <div class="ptc-feat">Bilan de partenariat : portée, impressions, engagement et photos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ptc-price-side">
+        <div>
+          <div class="ptc-side-label">Investissement</div>
+          <div class="ptc-side-num">25K</div>
+          <div class="ptc-side-unit">DT HT</div>
+        </div>
+
+        <span class="ptc-side-exclusif">Partenaire officiel</span>
+
+        <a href="king-padel-contact.html" class="bp" style="white-space:nowrap">
+          Nous contacter
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- FOUR ADDITIONAL SPONSORSHIP FORMATS -->
+    <div class="packs-grid" style="max-width:1200px;margin:3px auto 0;">
+
+      <!-- PACK 02 — FOOD / BEVERAGE -->
+      <div class="pack-card rv">
+        <span class="pack-tier gold">Food & Beverage</span>
+        <div class="pack-name">Stand Food / Beverage</div>
+
+        <div class="pack-price">
+          <strong>500 DT</strong>
+          <span>/ jour · HT</span>
+        </div>
+
+        <div class="pack-desc">
+          Un espace dédié pour présenter votre marque, faire découvrir
+          vos produits et échanger directement avec les visiteurs du club.
+        </div>
+
+        <ul class="pack-feats">
+          <li>Espace dédié sur le site</li>
+          <li>Présence de la marque</li>
+          <li>Signalétique simple</li>
+          <li>Possibilité de faire déguster ou vendre les produits</li>
+        </ul>
+      </div>
+
+      <!-- PACK 03 — COMMERCIAL / PRODUCT -->
+      <div class="pack-card rv d1">
+        <span class="pack-tier silver">Commercial & Produit</span>
+        <div class="pack-name">Stand Commercial / Produit</div>
+
+        <div class="pack-price">
+          <strong>500 DT</strong>
+          <span>/ jour · HT</span>
+        </div>
+
+        <div class="pack-desc">
+          Un espace de présentation pour promouvoir votre entreprise,
+          mettre en avant vos produits et développer votre visibilité.
+        </div>
+
+        <ul class="pack-feats">
+          <li>Espace dédié sur le site</li>
+          <li>Présentation et test des produits</li>
+          <li>Signalétique simple</li>
+          <li>Mention digitale de présence</li>
+        </ul>
+      </div>
+
+      <!-- PACK 04 — VEHICLE / PRODUCT EXHIBITION -->
+      <div class="pack-card rv d2">
+        <span class="pack-tier media">Exposition</span>
+        <div class="pack-name">Exposition Véhicule / Produit</div>
+
+        <div class="pack-price">
+          <strong>5 000 DT</strong>
+          <span>/ 3 jours · 2 modèles · HT</span>
+        </div>
+
+        <div class="pack-desc">
+          Une mise en avant premium pour exposer un véhicule ou un produit
+          volumineux dans une zone dédiée du club.
+        </div>
+
+        <ul class="pack-feats">
+          <li>Exposition d'un véhicule ou d'un produit volumineux</li>
+          <li>Zone d'exposition dédiée</li>
+          <li>Visibilité auprès des visiteurs du club</li>
+          <li>Installation dans une zone validée</li>
+        </ul>
+      </div>
+
+      <!-- PACK 05 — PARTNER TOMBOla -->
+      <div class="pack-card rv d3">
+        <span class="pack-tier event">Activation événementielle</span>
+        <div class="pack-name">Tombola Partenaire</div>
+
+        <div class="pack-price">
+          <strong>À partir de 1 000 DT</strong>
+          <span>/ HT</span>
+        </div>
+
+        <div class="pack-desc">
+          Associez votre marque à une tombola pour engager la communauté
+          du club et renforcer votre visibilité sur place et en ligne.
+        </div>
+
+        <ul class="pack-feats">
+          <li>Dotation de lots par le partenaire</li>
+          <li>Présence de la marque pendant l'activation</li>
+          <li>Visibilité sur le site</li>
+          <li>Visibilité sur les supports digitaux</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+  ```
+
+  <!-- ── SUPPORTS COM ── -->
+  <section id="supports">
+    <div class="sup-header rv">
+      <div>
+        <div class="sl">Supports de communication</div>
+        <h2>Partout.<br><span>Tout le temps.</span></h2>
+      </div>
+      <p>Chaque support a été pensé pour maximiser l'impact de votre marque auprès d'une audience premium.</p>
+    </div>
+    <div class="sup-grid">
+      <div class="sup-col rv-l">
+        <div class="sup-col-title">
+          <div class="sup-col-icon"><svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg></div>
+          <div class="sup-col-name">Supports Physiques</div>
+        </div>
+        <div class="sup-items">
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Terrains — sol, filets, vitrophanie</strong><span>4 courts premium,
+                visible à chaque session</span></div>
+          </div>
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Écrans LED — 4 écrans géants haute définition</strong><span>Diffusion en
+                continu et lors des événements</span></div>
+          </div>
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Totems & kakémonos</strong><span>Espaces de circulation premium</span>
+            </div>
+          </div>
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Backdrops interviews & podiums</strong><span>Chaque prise de parole
+                officielle</span></div>
+          </div>
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Uniformes staff brandés</strong><span>Ambassadeurs de votre marque au
+                quotidien</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sup-col rv-r">
+        <div class="sup-col-title">
+          <div class="sup-col-icon"><svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg></div>
+          <div class="sup-col-name">Supports Digitaux</div>
+        </div>
+        <div class="sup-items">
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Publications sponsorisées Instagram & Facebook</strong><span>Reach ciblé
+                CSP+ région Sousse et au-delà</span></div>
+          </div>
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Lives & stories sponsorisées lors des événements</strong><span>Couverture
+                en temps réel à forte audience</span></div>
+          </div>
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Vidéos événementielles avec branding intégré</strong><span>Aftermovies,
+                teasers, contenus premium</span></div>
+          </div>
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Campagnes digitales ciblées</strong><span>Meta Ads, retargeting,
+                lookalike audience</span></div>
+          </div>
+          <div class="sup-item">
+            <div class="sup-bullet"></div>
+            <div class="sup-item-text"><strong>Newsletter partenaires</strong><span>Base qualifiée de membres et
+                abonnés</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ── -->
+  <section id="cta-final">
+    <div class="cta-inner">
+      <div class="rv">
+        <div class="sl" style="color:rgba(200,168,75,.85)">Passons à l'action</div>
+        <h2>Votre marque mérite<br>cette <em>SCÈNE.</em></h2>
+        <p>Téléchargez notre dossier de sponsoring ou contactez directement notre équipe partenariats. Nous construisons
+          des partenariats sur mesure, durables et mesurables.</p>
+      </div>
+      <div class="cta-btns rv">
+        <a href="king-padel-contact.html" class="bp" style="white-space:nowrap">
+          Contacter les partenariats
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="fn">King Padel City</div>
+        <div class="fs">Sousse · Premium</div>
+        <p class="fp">Le complexe lifestyle premium de Sousse. Sport, gastronomie, bien-être et événements réunis dans
+          un lieu d'exception.</p>
+      </div>
+      <div class="fc">
+        <h4>Liens</h4>
+        <ul>
+          <li><a href="king-padel-tournois.html">Tournois</a></li>
+          <li><a href="king-padel-evenements-prives.html">Événements Privés</a></li>
+          <li><a href="king-padel-corporate.html">Corporate</a></li>
+
+          <li><a href="king-padel-sponsoring.html">Sponsoring</a></li>
+          <li><a href="king-padel-collaborations.html">Collaborations</a></li>
+          <li><a href="king-padel-branding.html">Branding</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Partenariats</h4>
+        <ul>
+          <li><a href="#">Title Sponsor</a></li>
+          <li><a href="#">Gold Partner</a></li>
+          <li><a href="#">Silver Partner</a></li>
+          <li><a href="#">Media & Screen</a></li>
+          <li><a href="#">Event Sponsor</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Contact</h4>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>Avenue Taïeb M'hiri, Sousse 4001</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.08 2.44 1 3.54 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 15l.18 1.92z" />
+          </svg>+216 51 87 87 87</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>contact@kingpadelcity.com</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 King Padel City. Tous droits réservés.</p>
+      <div class="slinks">
+        <a href="https://www.facebook.com/Kingpadelcity">f</a>
+        <a href="https://www.instagram.com/kingpadelcity/">ig</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll('.rv,.rv-l,.rv-r');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {if (e.isIntersecting) e.target.classList.add('on');});
+    }, {threshold: 0.08});
+    els.forEach(el => obs.observe(el));
+    /* Paste just before </body> on every page */
+    function toggleMobileNav() {
+      const burger = document.getElementById('navBurger');
+      const menu = document.getElementById('navMobile');
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function toggleMobileGroup(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(13,13,13,0.98)'
+        : 'rgba(13,13,13,0.92)';
+    });
+    // const nav = document.getElementById('nb');
+    // window.addEventListener('scroll', () => {
+    //   nav.style.background = window.scrollY > 60 ? 'rgba(6,6,10,0.99)' : 'rgba(6,6,10,0.93)';
+    // });
+  </script>
+</body>
+
+</html>

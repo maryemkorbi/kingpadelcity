@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Care Studio — King Padel City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --cream: #f4f0e8;
+      --gold: #c8a84b;
+      --gold-light: #e2c878;
+      --forest: #1e3a2f;
+      --forest-light: #3d6e52;
+      --white: #ffffff;
+      --border: rgba(200, 168, 75, 0.25);
+      --carbon: #0a0a0c;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--carbon);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 113px;
+      background: rgba(13, 13, 13, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200, 168, 75, .12);
+      transition: background .3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: .12em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: .63rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links>a {
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color .2s, background .2s;
+      border-radius: 2px;
+    }
+
+    .nav-links>a:hover,
+    .nav-links>a.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-drop-trigger {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, .7);
+      text-decoration: none;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-drop-trigger svg {
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-trigger:hover,
+    .nav-drop-trigger.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .07);
+    }
+
+    .nav-dropdown:hover .nav-drop-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: rgba(13, 13, 13, .98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 168, 75, .2);
+      min-width: 220px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 200;
+    }
+
+    .nav-dropdown:hover .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-drop-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      color: rgba(255, 255, 255, .6);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200, 168, 75, .06);
+      transition: color .2s, background .2s, padding-left .2s;
+    }
+
+    .nav-drop-menu a::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-drop-menu a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-drop-menu a:hover {
+      color: var(--gold);
+      background: rgba(200, 168, 75, .05);
+      padding-left: 24px;
+    }
+
+    /* CTA button */
+    .btn-nav {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 10px 22px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile overlay */
+    .nav-mobile {
+      position: fixed;
+      top: 78px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 10, .98);
+      backdrop-filter: blur(16px);
+      z-index: 99;
+      overflow-y: auto;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transform: translateX(100%);
+      transition: transform .35s ease;
+    }
+
+    .nav-mobile.open {
+      transform: translateX(0);
+    }
+
+    .nav-mobile>a {
+      display: block;
+      padding: 16px 0;
+      color: rgba(255, 255, 255, .75);
+      text-decoration: none;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+      transition: color .2s;
+    }
+
+    .nav-mobile>a:hover {
+      color: var(--gold);
+    }
+
+    .nm-group {
+      border-bottom: 1px solid rgba(200, 168, 75, .07);
+    }
+
+    .nm-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .75);
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nm-label:hover {
+      color: var(--gold);
+    }
+
+    .nm-label svg {
+      transition: transform .3s;
+    }
+
+    .nm-group.open .nm-label {
+      color: var(--gold);
+    }
+
+    .nm-group.open .nm-label svg {
+      transform: rotate(180deg);
+    }
+
+    .nm-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .nm-group.open .nm-sub {
+      max-height: 500px;
+    }
+
+    .nm-sub a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .45);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, .03);
+      transition: color .2s, padding-left .2s;
+    }
+
+    .nm-sub a::before {
+      content: '—';
+      color: rgba(200, 168, 75, .4);
+      font-size: .6rem;
+      flex-shrink: 0;
+    }
+
+    .nm-sub a:last-child {
+      border-bottom: none;
+    }
+
+    .nm-sub a:hover {
+      color: var(--gold);
+      padding-left: 22px;
+    }
+
+    .nm-cta {
+      display: block;
+      background: var(--gold);
+      color: var(--ink) !important;
+      text-align: center;
+      padding: 16px;
+      margin-top: 24px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    /* Hide hamburger on desktop, hide mobile menu on desktop */
+    @media (max-width: 1100px) {
+      nav {
+        padding: 0 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .btn-nav {
+        display: none;
+      }
+    }
+
+    /* HERO — dark carbon + diagonal accent */
+    #hero {
+      min-height: 100vh;
+      background: var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* Laptop screens */
+    @media (max-height: 800px) {
+      #hero {
+        min-height: 125vh;
+      }
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('./assets/car.png') center/cover no-repeat;
+      /* filter: saturate(.4) brightness(.22); */
+      transition: transform 16s ease;
+    }
+
+    #hero:hover .hero-bg {
+      transform: scale(1.04);
+    }
+
+    .hero-ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(130deg, rgba(10, 10, 12, .95) 0%, rgba(10, 10, 12, .6) 50%, transparent 100%), linear-gradient(to top, var(--carbon) 0%, transparent 50%);
+    }
+
+    /* Diagonal gold stripe */
+    .hero-stripe {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: .3;
+    }
+
+    /* Carbon fibre texture simulation */
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(200, 168, 75, .01) 2px, rgba(200, 168, 75, .01) 4px);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 80px 120px;
+      max-width: 820px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .3);
+    }
+
+    .breadcrumb a {
+      color: rgba(255, 255, 255, .3);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--gold);
+    }
+
+    .breadcrumb span {
+      color: var(--gold);
+    }
+
+    .breadcrumb::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .4;
+        transform: scale(1.5)
+      }
+    }
+
+    h1.hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 7vw, 7rem);
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    h1.hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 560px;
+      margin-bottom: 44px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-p {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 15px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .btn-p:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(200, 168, 75, .35);
+    }
+
+    .btn-p svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-g {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 30px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, .25);
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .btn-g:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Key numbers strip */
+    .hero-nums {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+    }
+
+    .hnum {
+      padding: 24px 36px;
+      background: rgba(10, 10, 12, .9);
+      backdrop-filter: blur(10px);
+      border-left: 1px solid rgba(200, 168, 75, .1);
+      text-align: center;
+    }
+
+    .hnum strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: .06em;
+      line-height: 1;
+    }
+
+    .hnum span {
+      font-size: .65rem;
+      color: rgba(255, 255, 255, .35);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* SL */
+    .sl {
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sl::before {
+      content: '';
+      flex: 0 0 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* SERVICES GRID */
+    #services {
+      padding: 120px 80px;
+      background: var(--carbon);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #services::after {
+      content: 'CLEAN';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(8rem, 16vw, 16rem);
+      color: rgba(255, 255, 255, .02);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .svc-header {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+    }
+
+    .svc-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: .95;
+    }
+
+    .svc-header h2 span {
+      color: var(--gold);
+    }
+
+    .svc-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .svc-card {
+      background: rgba(255, 255, 255, .022);
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .svc-card:hover {
+      background: rgba(200, 168, 75, .04);
+    }
+
+    .svc-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .svc-icon {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .svc-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.4;
+    }
+
+    .svc-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .06em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .svc-desc {
+      font-size: .83rem;
+      color: rgba(255, 255, 255, .45);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .svc-tag {
+      display: inline-block;
+      margin-top: 16px;
+      background: rgba(200, 168, 75, .1);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 4px 12px;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* HOW IT WORKS */
+    #how {
+      padding: 120px 80px;
+      background: #08080a;
+    }
+
+    .how-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .how-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .how-text h2 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .how-text p {
+      color: rgba(255, 255, 255, .5);
+      font-size: .95rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 24px;
+      padding-bottom: 32px;
+      position: relative;
+    }
+
+    .step:not(:last-child) .step-line {
+      position: absolute;
+      left: 27px;
+      top: 28px;
+      bottom: 0;
+      width: 1px;
+      background: rgba(200, 168, 75, .12);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: .08em;
+      position: relative;
+      z-index: 1;
+      background: var(--carbon);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background .3s;
+    }
+
+    .step:hover .step-num {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .step-content {}
+
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: .06em;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: .82rem;
+      color: rgba(255, 255, 255, .42);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* Car image right */
+    .how-img-wrap {
+      position: relative;
+    }
+
+    .how-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      /* filter: saturate(.45) brightness(.4); */
+      display: block;
+    }
+
+    .how-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 10, .8) 0%, transparent 50%);
+    }
+
+    .how-img-tag {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+    }
+
+    .how-img-tag strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: .12em;
+      color: var(--white);
+    }
+
+    .how-img-tag span {
+      font-size: .7rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    /* FORFAITS */
+    #forfaits {
+      padding: 100px 80px;
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #forfaits::after {
+      content: '★';
+      position: absolute;
+      right: 80px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(12rem, 20vw, 18rem);
+      color: rgba(0, 0, 0, .1);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .forfaits-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .forfaits-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .forfaits-text h2 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .forfaits-text p {
+      color: rgba(255, 255, 255, .52);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 480px;
+    }
+
+    .forfaits-cta {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal-l {
+      opacity: 0;
+      transform: translateX(-34px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal-r {
+      opacity: 0;
+      transform: translateX(34px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.on,
+    .reveal-l.on,
+    .reveal-r.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    .d1 {
+      transition-delay: .1s
+    }
+
+    .d2 {
+      transition-delay: .2s
+    }
+
+    .d3 {
+      transition-delay: .3s
+    }
+
+    .d4 {
+      transition-delay: .4s
+    }
+
+    .d5 {
+      transition-delay: .5s
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 72px 80px 40px;
+      border-top: 1px solid rgba(200, 168, 75, .1);
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      margin-bottom: 32px;
+    }
+
+    .fn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: .12em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .fs {
+      font-size: .6rem;
+      letter-spacing: .22em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .fp {
+      color: rgba(255, 255, 255, .4);
+      font-size: .84rem;
+      line-height: 1.7;
+    }
+
+    .fc h4 {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .fc ul {
+      list-style: none;
+    }
+
+    .fc ul li {
+      margin-bottom: 10px;
+    }
+
+    .fc ul li a {
+      color: rgba(255, 255, 255, .45);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: color .2s;
+    }
+
+    .fc ul li a:hover {
+      color: var(--gold);
+    }
+
+    .fci {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: rgba(255, 255, 255, .45);
+      font-size: .83rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .fci svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, .2);
+      font-size: .78rem;
+    }
+
+    .sl-f {
+      display: flex;
+      gap: 14px;
+    }
+
+    .sl-f a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .4);
+      text-decoration: none;
+      font-size: .72rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    .sl-f a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    @media(max-width:1100px) {
+      nav {
+        padding: 16px 32px;
+      }
+
+      #services,
+      #how,
+      #forfaits,
+      footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero-content {
+        padding: 120px 32px 150px;
+      }
+
+      .hero-nums {
+        display: none;
+      }
+
+      .svc-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .how-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .forfaits-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #forfaits::after {
+        display: none;
+      }
+    }
+
+    @media(max-width:680px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 100px 20px 80px;
+      }
+
+      #services,
+      #how,
+      #forfaits,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .svc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .nav-logo-img {
+      height: 95px;
+      /* ajuste selon ton design */
+      width: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo-FNL_Plan-de-travail-1.png" alt="King Padel City" class="nav-logo-img">
+      <div class="nav-logo-text">King Padel City<span>Sousse · Premium</span></div>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Accueil</a>
+
+
+      <a href="king-padel-academy.html">Academy</a>
+
+
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Club Experience
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+          <a href="king-padel-kids.html">Kids Club</a>
+          <a href="king-padel-recovery.html">Recovery & Wellness</a>
+          <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+          <a href="king-padel-carcare.html">Car Care Studio</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Events
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-tournois.html">Tournois</a>
+          <a href="king-padel-evenements-prives.html">Événements Privés</a>
+          <a href="king-padel-corporate.html">Corporate / Team Building</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <a href="#" class="nav-drop-trigger">
+          Partnerships
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="10" height="10">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+        <div class="nav-drop-menu">
+          <a href="king-padel-sponsoring.html">Sponsoring</a>
+          <a href="king-padel-collaborations.html">Collaborations</a>
+          <a href="king-padel-branding.html">Branding</a>
+        </div>
+      </div>
+
+      <a href="king-padel-contact.html">Contact</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="http://localhost:8000/disponibilites" target="_blank" class="btn-nav">Réserver un terrain</a>
+      <!-- Hamburger -->
+      <button class="nav-burger" id="navBurger" aria-label="Menu" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Accueil</a>
+    <a href="king-padel-academy.html">Academy</a>
+
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Club Experience <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-gastronomie.html">Gastronomie & Lounge</a>
+        <a href="king-padel-kids.html">Kids Club</a>
+        <a href="king-padel-recovery.html">Recovery & Wellness</a>
+        <a href="king-padel-studio.html">Studio Pilates & Yoga</a>
+        <a href="king-padel-carcare.html">Car Care Studio</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Events <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-tournois.html">Tournois</a>
+        <a href="king-padel-evenements-prives.html">Événements Privés</a>
+        <a href="king-padel-corporate.html">Corporate / Team Building</a>
+      </div>
+    </div>
+    <div class="nm-group">
+      <div class="nm-label" onclick="toggleMobileGroup(this)">Partnerships <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" width="11" height="11">
+          <polyline points="6 9 12 15 18 9" />
+        </svg></div>
+      <div class="nm-sub">
+        <a href="king-padel-sponsoring.html">Sponsoring</a>
+        <a href="king-padel-collaborations.html">Collaborations</a>
+        <a href="king-padel-branding.html">Branding</a>
+      </div>
+    </div>
+    <a href="king-padel-contact.html">Contact</a>
+    <a href="http://localhost:8000/disponibilites" target="_blank" class="nm-cta">Réserver un terrain →</a>
+  </div>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-stripe"></div>
+    <div class="hero-texture"></div>
+    <div class="hero-content">
+      <div class="breadcrumb"><a href="index.html">Accueil</a><svg width="12" height="12" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" />
+        </svg><span>Car Care Studio</span></div>
+      <h1 class="hero-title">Votre voiture mérite<br>le même soin<br><em>que vous.</em></h1>
+      <p class="hero-sub">Pendant que vous jouez, entraînez-vous ou déjeunez, le Car Care Studio King Padel City
+        s'occupe de votre véhicule. Un service premium, discret et efficace — comme tout le reste.</p>
+      <div class="hero-ctas">
+        <a href="#how" class="btn-p">Comment ça marche ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+        <a href="#services" class="btn-g">Voir les services</a>
+      </div>
+    </div>
+    <div class="hero-nums">
+      <div class="hnum"><strong>6</strong><span>Services</span></div>
+      <div class="hnum"><strong>1H</strong><span>Délai moyen</span></div>
+      <div class="hnum"><strong>0</strong><span>Attente</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="svc-header reveal">
+      <div class="sl">Nos services</div>
+      <h2>Du lavage express<br>au <span>détailing complet.</span></h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24">
+            <path
+              d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66 4.24 4.24M2 12h6m8 0h6M4.93 19.07l4.24-4.24m5.66-5.66 4.24-4.24" />
+          </svg></div>
+        <div class="svc-name">Lavage Extérieur</div>
+        <div class="svc-desc">Nettoyage haute pression complet de la carrosserie, vitres extérieures et jantes. Finition
+          à la main pour un résultat impeccable.</div>
+        <span class="svc-tag">Dès 30 min</span>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-icon"><svg viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg></div>
+        <div class="svc-name">Lavage Intérieur</div>
+        <div class="svc-desc">Aspiration complète, nettoyage du tableau de bord, des portières et des vitres
+          intérieures. Votre habitacle retrouve son état d'origine.</div>
+        <span class="svc-tag">Dès 45 min</span>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-icon"><svg viewBox="0 0 24 24">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg></div>
+        <div class="svc-name">Lavage Intégral</div>
+        <div class="svc-desc">Extérieur + intérieur en une seule intervention, avec traitement des plastiques et
+          finition brillante. La formule la plus populaire.</div>
+        <span class="svc-tag">Best-seller</span>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-icon"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85" />
+          </svg></div>
+        <div class="svc-name">Détailing Complet</div>
+        <div class="svc-desc">Polissage carrosserie, traitement céramique nano-protection, protection longue durée
+          contre les rayures et les intempéries.</div>
+        <span class="svc-tag">Protection 12 mois</span>
+      </div>
+      <div class="svc-card reveal d4">
+        <div class="svc-icon"><svg viewBox="0 0 24 24">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg></div>
+        <div class="svc-name">Sièges &amp; Tapis</div>
+        <div class="svc-desc">Nettoyage à la vapeur ou shampouinage professionnel des sièges tissu ou alcantara, tapis
+          et moquettes. Résultat garanti.</div>
+        <span class="svc-tag">Vapeur ou shampooing</span>
+      </div>
+      <div class="svc-card reveal d5">
+        <div class="svc-icon"><svg viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg></div>
+        <div class="svc-name">Traitement Cuir</div>
+        <div class="svc-desc">Nettoyage en profondeur, nourrissage et protection du cuir. Pour que vos sièges conservent
+          leur souplesse et leur éclat dans la durée.</div>
+        <span class="svc-tag">Luxe & durabilité</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="how-inner">
+      <div class="reveal-l">
+        <div class="sl">Comment ça fonctionne ?</div>
+        <h2>Rien de plus<br><em>simple.</em></h2>
+        <p>À votre arrivée au complexe, confiez-nous les clés de votre véhicule. Notre équipe s'occupe de tout pendant
+          votre session. Au moment de repartir, votre voiture vous attend, impeccable.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-line"></div>
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-title">Arrivée au complexe</div>
+              <div class="step-desc">Garez votre véhicule à l'espace Car Care dédié à l'entrée du complexe.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"></div>
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-title">Confiez vos clés</div>
+              <div class="step-desc">Notre équipe prend en charge votre véhicule et vous confirme le créneau.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"></div>
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-title">Profitez du complexe</div>
+              <div class="step-desc">Jouez, mangez, entraînez-vous — pendant qu'on s'occupe de votre voiture.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <div class="step-title">Reprenez le volant</div>
+              <div class="step-desc">Votre voiture vous attend, propre, soignée et prête à partir.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="king-padel-contact.html" class="btn-p">Réserver mon créneau <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" width="15" height="15">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></a>
+          <a href="king-padel-contact.html" class="btn-g">Voir les forfaits</a>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="how-img-wrap">
+          <img src="assets/car1.png" alt="Car care premium" class="how-img" loading="lazy">
+          <div class="how-img-overlay"></div>
+          <div class="how-img-tag"><strong>Équipe certifiée</strong><span>Techniques professionnelles</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="forfaits">
+    <div class="forfaits-inner">
+      <div class="reveal">
+        <div class="sl" style="color:rgba(200,168,75,.85)">Réservation</div>
+        <h2>Votre voiture, <em>NOTRE PRIORITÉ.</em></h2>
+        <p>Réservez votre créneau en ligne ou à l'accueil du complexe. Service disponible 7 jours sur 7, pendant vos
+          sessions padel, bien-être ou restauration.</p>
+      </div>
+      <div class="forfaits-cta reveal">
+        <a href="king-padel-contact.html" class="btn-p" style="white-space:nowrap">Réserver mon créneau <svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg></a>
+        <a href="king-padel-contact.html" class="btn-g" style="white-space:nowrap;justify-content:center">Voir les
+          forfaits</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="fn">King Padel City</div>
+        <div class="fs">Sousse · Premium</div>
+        <p class="fp">Le complexe lifestyle premium de Sousse.</p>
+      </div>
+      <div class="fc">
+        <h4>Liens</h4>
+        <ul>
+          <li><a href="king-padel-tournois.html">Tournois</a></li>
+          <li><a href="king-padel-evenements-prives.html">Événements Privés</a></li>
+          <li><a href="king-padel-corporate.html">Corporate</a></li>
+
+          <li><a href="king-padel-sponsoring.html">Sponsoring</a></li>
+          <li><a href="king-padel-collaborations.html">Collaborations</a></li>
+          <li><a href="king-padel-branding.html">Branding</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Car Care</h4>
+        <ul>
+          <li><a href="#">Lavage extérieur</a></li>
+          <li><a href="#">Lavage intérieur</a></li>
+          <li><a href="#">Lavage intégral</a></li>
+          <li><a href="#">Détailing</a></li>
+          <li><a href="#">Réserver</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Contact</h4>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>Avenue Taïeb M'hiri, Sousse 4001</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18C1.6 2.08 2.44 1 3.54 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 15l.18 1.92z" />
+          </svg>+216 51 87 87 87</div>
+        <div class="fci"><svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>contact@kingpadelcity.com</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 King Padel City. Tous droits réservés.</p>
+      <div class="sl-f">
+        <a href="https://www.facebook.com/Kingpadelcity">f</a>
+        <a href="https://www.instagram.com/kingpadelcity/">ig</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const els = document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+    const obs = new IntersectionObserver(e => e.forEach(x => {if (x.isIntersecting) x.target.classList.add('on')}), {threshold: .09});
+    els.forEach(el => obs.observe(el));
+    // const nav=document.getElementById('nb');
+    // window.addEventListener('scroll',()=>{nav.style.background=window.scrollY>60?'rgba(10,10,12,0.98)':'rgba(10,10,12,0.93)';});
+    /* Paste just before </body> on every page */
+    function toggleMobileNav() {
+      const burger = document.getElementById('navBurger');
+      const menu = document.getElementById('navMobile');
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function toggleMobileGroup(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(13,13,13,0.98)'
+        : 'rgba(13,13,13,0.92)';
+    });
+  </script>
+</body>
+
+</html>
