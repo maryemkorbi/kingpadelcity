@@ -1,58 +1,125 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# King Padel City — booking and management platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Booking and management platform for **King Padel City**, a four-court padel
+complex in Sousse, Tunisia. Built during a professional internship at **GCS
+Holding** for the Bachelor's Degree in Big Data at **EPI Digital School**.
 
-## About Laravel
+The club's courts were sold through a rented white-label system that the club
+neither owned nor could query. This platform replaces it: availability,
+booking, coaching sessions, client records, payment at reception and the
+management reports the club never had. The club's existing public site at
+`kingpadelcity.com` keeps all its pages — only the destination of its
+thirty-nine booking links changed.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The interface is in French, because the club and its site are French-speaking.
+Route names and code are in English.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## The rule at the centre of the project
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+No two live bookings may ever overlap on the same court, under any number of
+simultaneous requests. That guarantee is placed in the database, not in
+application code:
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```sql
+ALTER TABLE bookings ADD CONSTRAINT bookings_no_overlap
+EXCLUDE USING gist (
+    court_id WITH =,
+    tstzrange(starts_at, ends_at) WITH &&
+)
+WHERE (state IN ('held','confirmed','completed'));
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+No part of the application checks availability before writing. The booking
+service inserts the row and lets PostgreSQL decide; a refusal arrives as
+SQLSTATE `23P01` and is translated into a message for the client. There is no
+window between a check and a write, because there is no check.
 
-## Contributing
+This is also why the project uses PostgreSQL and not MySQL, which has no
+declarative equivalent, and why the test suite runs against a real PostgreSQL
+database rather than SQLite in memory.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Stack
 
-## Code of Conduct
+| | |
+|---|---|
+| Language | PHP 8.5 |
+| Framework | Laravel 13 (Blade, Eloquent, migrations) |
+| Database | PostgreSQL 16 with `btree_gist` |
+| Interface | Bootstrap 5, Chart.js |
+| Receipts | laravel-dompdf |
+| Roles | spatie/laravel-permission |
+| Tests | Pest |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Modules
 
-## Security Vulnerabilities
+| | Module | Status |
+|---|---|---|
+| 01 | Accounts and access | Implemented |
+| 02 | Court booking | Implemented |
+| 03 | Coaching | Implemented |
+| 04 | Client records | Implemented |
+| 05 | Events and corporate enquiries | Not implemented |
+| 06 | Payments and receipts | Implemented |
+| 07 | Management reports | Implemented |
+| 08 | Administration | Implemented |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+E-mail is not despatched: `MAIL_MAILER=log`, so confirmations and password
+resets are written to the application log. The club's mail service was not
+connected during the internship.
 
-## License
+## Running it locally
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Requires PHP 8.5, Composer and PostgreSQL 16.
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+# set DB_CONNECTION=pgsql and the database credentials in .env
+php artisan migrate --seed
+php artisan serve
+```
+
+The scheduler releases expired ten-minute holds:
+
+```bash
+php artisan schedule:work
+```
+
+Tests run against a separate PostgreSQL database, because the exclusion
+constraint cannot be created on SQLite:
+
+```bash
+php artisan test
+```
+
+## Demonstration accounts
+
+Created by the seeders for local use only.
+
+| Role | E-mail |
+|---|---|
+| Manager | `gerant@kingpadelcity.test` |
+| Receptionist | `reception1@kingpadelcity.test` |
+| Coach | `coach1@kingpadelcity.test` |
+
+The shared development password is defined in
+`database/seeders/StaffSeeder.php`.
+
+## Repository layout
+
+```
+app/Services/          business rules (availability, booking)
+app/Http/Controllers/  routes' entry points, one per module
+database/migrations/   13 migrations, including the exclusion constraint
+tests/Feature/         23 Pest tests in four files
+site-vitrine/          the club's public site, with its links repointed
+docs/                  the internship report and its figures
+```
+
+The club's own images, downloadable files and mail handler are not tracked:
+they belong to the club's hosting and the mailer folder holds live credentials.
+
+---
+
+Maryem Korbi — 15 June to 15 August 2026
