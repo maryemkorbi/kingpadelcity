@@ -1,0 +1,2250 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{mathptmx}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.multipart,shapes.misc,arrows.meta,positioning,calc,fit,backgrounds}
+\tikzset{
+  uc/.style={ellipse, draw, minimum width=3.3cm, minimum height=1.0cm,
+             align=center, inner sep=2pt, font=\small},
+  actor/.style={font=\bfseries},
+  act/.style={rounded rectangle, draw, minimum height=0.85cm, align=center,
+              inner xsep=6pt, font=\small},
+  dec/.style={diamond, draw, aspect=2.1, align=center, inner sep=1pt, font=\small},
+  term/.style={circle, draw, fill=black, minimum size=4.5mm, inner sep=0pt},
+  fin/.style={circle, draw, minimum size=5.5mm, inner sep=0pt,
+              path picture={\fill (path picture bounding box.center) circle (1.6mm);}},
+  lifebox/.style={draw, minimum width=2.2cm, minimum height=0.8cm, align=center, font=\small},
+  msg/.style={-{Latex[length=2mm]}, font=\scriptsize},
+  rmsg/.style={-{Latex[length=2mm]}, dashed, font=\scriptsize},
+  cls/.style={rectangle split, rectangle split parts=2, draw, align=left,
+              font=\scriptsize, rectangle split part align=left, inner sep=3pt},
+  comp/.style={draw, minimum width=3.0cm, minimum height=0.9cm, align=center, font=\small},
+  pert/.style={draw, minimum width=2.9cm, minimum height=1.7cm, align=center, font=\scriptsize},
+}
+% ---- diagram styles: light grey fills and sans labels, the house UML look ----
+\definecolor{umlfill}{HTML}{F2F2F2}
+\definecolor{umlhead}{HTML}{E8E8E8}
+\tikzset{
+  ua/.style={rounded rectangle, draw=black, line width=.4pt, fill=umlfill,
+             minimum height=.7cm, align=center, inner xsep=5pt, inner ysep=3pt,
+             font=\sffamily\scriptsize},
+  ud/.style={diamond, draw=black, line width=.4pt, fill=umlfill, aspect=2.2,
+             align=center, inner sep=1pt, font=\sffamily\scriptsize},
+  ustart/.style={circle, fill=black, minimum size=3.2mm, inner sep=0pt},
+  uend/.style={circle, draw=black, line width=.4pt, minimum size=4.4mm, inner sep=0pt,
+               path picture={\fill (path picture bounding box.center) circle (1.3mm);}},
+  uarrow/.style={-{Latex[length=1.7mm,width=1.4mm]}, line width=.4pt},
+  ulabel/.style={font=\sffamily\tiny, inner sep=1.5pt},
+  ulife/.style={draw=black, line width=.4pt, fill=umlhead, minimum width=2.1cm,
+                minimum height=.62cm, align=center, font=\sffamily\scriptsize},
+  umsg/.style={-{Latex[length=1.7mm,width=1.4mm]}, line width=.4pt, font=\sffamily\tiny},
+  uret/.style={-{Latex[length=1.7mm,width=1.4mm]}, dashed, line width=.4pt, font=\sffamily\tiny},
+  ucls/.style={rectangle split, rectangle split parts=2, draw=black, line width=.4pt,
+               fill=umlfill, align=left, font=\sffamily\tiny,
+               rectangle split part align=left, inner sep=3pt,
+               rectangle split part fill={umlhead,umlfill}},
+  uellipse/.style={ellipse, draw=black, line width=.4pt, fill=umlfill,
+                   minimum width=3.1cm, minimum height=.95cm, align=center,
+                   inner sep=1pt, font=\sffamily\scriptsize},
+  ubox/.style={draw=black, line width=.4pt, fill=umlfill, minimum width=2.9cm,
+               minimum height=.85cm, align=center, font=\sffamily\scriptsize},
+}
+
+\usepackage[labelsep=colon]{caption}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\definecolor{epi}{HTML}{6B4FA8}
+\definecolor{epidark}{HTML}{4A3579}
+\definecolor{epilight}{HTML}{EFE9F7}
+\definecolor{hdrgrey}{gray}{0.92}
+\definecolor{phbg}{HTML}{F4F1FA}
+
+\hypersetup{
+  pdftitle={Professional Internship Report - King Padel City},
+  pdfauthor={Maryem Korbi},
+  pdfsubject={Design and development of a booking and management platform},
+  bookmarksnumbered=true}
+
+\captionsetup[table]{position=above,skip=4pt,font=small,labelfont=it,textfont=it}
+\captionsetup[figure]{position=below,skip=5pt,font=small,labelfont=it,textfont=it}
+
+% ---- headings ----
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{epi}}
+  {\fontsize{15}{18}\selectfont\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {6pt}{\fontsize{22}{26}\selectfont}
+\titlespacing*{\chapter}{0pt}{-18pt}{26pt}
+\titleformat{\section}{\normalfont\fontsize{14.5}{17}\bfseries\color{epidark}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12.5}{15}\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{14}\bfseries\itshape}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape King Padel City --- Professional Internship Report}
+\fancyhead[R]{\small\itshape EPI Digital School}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14.5pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\thead}[1]{\textbf{#1}}
+\newcommand{\rowhdr}{\rowcolor{hdrgrey}}
+
+% ---- placeholder box for images the author supplies ----
+\newcommand{\imgslot}[3]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[dashed,color=epi,line width=0.8pt,fill=phbg,rounded corners=3pt]
+      (0,0) rectangle (#1,#2);
+    \node[align=center,text width=#1 cm-10pt,font=\small\color{epidark}]
+      at (#1/2,#2/2) {#3};
+  \end{tikzpicture}
+  \end{center}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{document}
+\onehalfspacing
+
+% ============================== COVER ==============================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[epi] (current page.north west) -- ++(0,-5.2) -- ++(5.2,5.2) -- cycle;
+  \fill[epi] (current page.south east) -- ++(0,4.2) -- ++(-4.2,-4.2) -- cycle;
+  \fill[white] ([xshift=1.9cm,yshift=-1.9cm]current page.north west)
+      -- ++(0,-1.5) -- ++(1.5,1.5) -- cycle;
+\end{tikzpicture}
+
+\vspace*{0.3cm}
+\hfill\begin{minipage}{6cm}\raggedleft
+{\footnotesize\bfseries ACADEMIC YEAR}\\[1pt]
+{\footnotesize 2026/2027}
+\end{minipage}
+
+\vspace{0.4cm}
+\hspace{3.2cm}\begin{minipage}{9cm}
+{\footnotesize Ministry of Higher Education\\ and Scientific Research}
+\end{minipage}
+
+\vspace{1.0cm}
+\hspace{0.3cm}\begin{minipage}{9cm}
+{\LARGE\bfseries EPI\,\normalsize DIGITAL SCHOOL}\\[3pt]
+{\footnotesize Private International Higher\\ School of Polytechnic}
+\end{minipage}
+
+\vspace{3.0cm}
+
+\begin{center}
+{\fontsize{30}{34}\selectfont\bfseries\color{epi} Professional Internship}\\[6pt]
+{\fontsize{30}{34}\selectfont\bfseries\color{epi} Report}
+\end{center}
+
+\vspace{1.0cm}
+
+\hspace{1.2cm}{\large\bfseries Field of study:}\ \ {\large Big Data}
+
+\vspace{0.9cm}
+
+\begin{center}
+{\fontsize{24}{28}\selectfont\bfseries\color{epi} Entitled}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+\setlength{\fboxrule}{0.7pt}
+\fcolorbox{epi}{white}{\parbox[c][3.0cm][c]{0.84\textwidth}{\centering
+  {\large\bfseries Design and Development of a Booking and\\ Management Platform for a Padel Club}\\[6pt]
+  {\small\itshape King Padel City}}}
+\end{center}
+
+\vspace{1.4cm}
+
+\begin{center}
+\begin{tabular}{C{4.6cm} C{4.6cm} C{4.6cm}}
+{\large\bfseries Internship place} & {\large\bfseries Author} & {\large\bfseries Supervisor}\\[10pt]
+GCS Holding & Maryem Korbi & Ghaith Snoussi\\[4pt]
+{\footnotesize Sousse, Tunisia} & {\footnotesize Licence 3 --- Big Data} & {\footnotesize Company supervisor}\\
+\end{tabular}
+\end{center}
+
+\vfill
+\begin{center}{\small 15 June 2026 --- 15 August 2026}\end{center}
+\end{titlepage}
+
+% ============================== FRONT MATTER ==============================
+\pagenumbering{roman}
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This project was carried out as part of the professional internship of the
+Bachelor's Degree in Big Data at EPI Digital School, during the academic year
+2026/2027, within GCS Holding. It concerns the design and development of a
+booking and management platform for King Padel City, a padel complex in Sousse
+whose courts are currently sold through a rented white-label system that the
+club neither owns nor can query. The platform centralises court availability,
+booking, coaching sessions, client records, payment taken at reception and the
+management reports the club has never had. Its central technical problem is the
+prevention of double booking: the guarantee that no two live bookings may ever
+overlap on the same court, under any number of simultaneous requests. That
+guarantee is placed in the database itself, as a PostgreSQL exclusion
+constraint, rather than in application code where a race between the
+availability check and the write can defeat it. The platform was developed with
+Laravel 13 and Blade on PostgreSQL 16, with Bootstrap 5 for the interface, and
+is integrated with the club's existing public site by repointing its
+thirty-nine booking links. The report documents the requirements, the
+conceptual design, the implementation, the automated tests, and the defects
+identified and corrected during the work.
+
+\textbf{Keywords:} Court booking, Concurrency, Exclusion constraint, Database
+integrity, Laravel, PostgreSQL, Role-Based Access Control, Padel.
+
+\vspace{1.2cm}
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Ce projet a été réalisé dans le cadre du stage professionnel de la Licence en
+Big Data à EPI Digital School, durant l'année universitaire 2026/2027, au sein
+de GCS Holding. Il porte sur la conception et le développement d'une plateforme
+de réservation et de gestion pour King Padel City, un complexe de padel à
+Sousse dont les terrains sont actuellement commercialisés par un système en
+marque blanche loué, que le club ne possède pas et ne peut pas interroger. La
+plateforme centralise la disponibilité des terrains, la réservation, les
+séances de coaching, les fiches clients, l'encaissement à la réception et les
+rapports de gestion dont le club n'a jamais disposé. Son problème technique
+central est la prévention de la double réservation~: la garantie que deux
+réservations actives ne peuvent jamais se chevaucher sur le même terrain, quel
+que soit le nombre de requêtes simultanées. Cette garantie est placée dans la
+base de données elle-même, sous la forme d'une contrainte d'exclusion
+PostgreSQL, plutôt que dans le code applicatif où une concurrence entre la
+vérification de disponibilité et l'écriture peut la mettre en défaut. La
+plateforme a été développée avec Laravel 13 et Blade sur PostgreSQL 16, avec
+Bootstrap 5 pour l'interface, et elle est intégrée au site public existant du
+club par la redirection de ses trente-neuf liens de réservation. Le rapport
+documente les besoins, la conception, la réalisation, les tests automatisés,
+ainsi que les défauts identifiés et corrigés au cours du travail.
+
+\textbf{Mots-clés~:} Réservation de terrains, Concurrence, Contrainte
+d'exclusion, Intégrité des données, Laravel, PostgreSQL, Contrôle d'accès par
+rôles, Padel.
+
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+
+Above all, I thank God for giving me the strength and patience to complete this
+work.
+
+I would like to express my sincere gratitude to all the people who contributed
+to the success of this internship.
+
+\begin{center}\itshape To Mr. Ghaith Snoussi,\end{center}
+of GCS Holding, for welcoming me into the team, for defining the needs of the
+project, and for the technical advice and feedback provided throughout the
+internship.
+
+\begin{center}\itshape To the faculty and staff of EPI Digital School,\end{center}
+for the quality of the education and the knowledge that allowed me to carry out
+this project.
+
+\begin{center}\itshape To the members of the jury,\end{center}
+for the honour of evaluating this work and for the time dedicated to reading
+this report.
+
+\begin{flushright}\itshape Maryem Korbi\end{flushright}
+
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+\cleardoublepage
+
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+\begin{tabbing}
+\hspace{2.6cm}\=\kill
+\textbf{ACID}   \> Atomicity, Consistency, Isolation, Durability \\
+\textbf{API}    \> Application Programming Interface \\
+\textbf{BR}     \> Business Rule \\
+\textbf{CRUD}   \> Create, Read, Update, Delete \\
+\textbf{CSRF}   \> Cross-Site Request Forgery \\
+\textbf{CSS}    \> Cascading Style Sheets \\
+\textbf{DBMS}   \> Database Management System \\
+\textbf{FR}     \> Functional Requirement \\
+\textbf{GiST}   \> Generalized Search Tree \\
+\textbf{HTTP}   \> Hypertext Transfer Protocol \\
+\textbf{KPI}    \> Key Performance Indicator \\
+\textbf{MVC}    \> Model-View-Controller \\
+\textbf{NFR}    \> Non-Functional Requirement \\
+\textbf{ORM}    \> Object-Relational Mapping \\
+\textbf{PDF}    \> Portable Document Format \\
+\textbf{RBAC}   \> Role-Based Access Control \\
+\textbf{SaaS}   \> Software as a Service \\
+\textbf{SQL}    \> Structured Query Language \\
+\textbf{TND}    \> Tunisian Dinar \\
+\textbf{UI}     \> User Interface \\
+\textbf{UML}    \> Unified Modeling Language \\
+\textbf{UX}     \> User Experience \\
+\end{tabbing}
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+\chapter*{General Introduction}
+\addcontentsline{toc}{chapter}{General Introduction}
+
+Padel has grown faster in Tunisia over the past five years than any other
+racket sport. Clubs that opened with two courts now operate four or six, and
+the activity around them --- coaching, tournaments, corporate events --- has
+grown with them. What has not grown at the same pace is the way those clubs are
+run. A court is a perishable good: an hour that passes unsold cannot be sold
+later. Managing a padel club well is therefore a problem of allocating a scarce,
+time-bound resource without error and without idle capacity.
+
+Most clubs answer this by renting a booking platform. The arrangement is quick
+to start and requires no technical work, but it has a cost that is not visible
+on the invoice: the club's bookings, its clients and its trading history live in
+a system the club does not own and cannot query. A manager who wants to know
+which hours sell and which do not, or which clients have stopped coming, has no
+way to find out.
+
+King Padel City, a padel complex in Sousse, is in exactly this position. Its
+public site presents the club, its courts and its activities; every invitation
+to book on that site leads to a rented white-label platform. The club has no
+view of its own occupancy, no client history it can use, and no report it can
+act on.
+
+It is within this context that this professional internship was carried out at
+GCS Holding, as part of the Bachelor's Degree in Big Data at EPI Digital
+School. The work consists of designing and developing a booking and management
+platform that the club owns: a platform that shows availability across its
+courts, takes bookings and coaching sessions, records clients and payments, and
+produces the management reports the rented system never gave.
+
+At the centre of that work lies a problem that looks small and is not. A court
+may not be sold twice for the same hour. Stated in a specification this is one
+line; implemented naively it is a race between two requests that both read the
+slot as free before either writes. Where that rule is placed --- in the
+application, or in the database --- is the single most consequential decision in
+the project, and it is the decision this report defends.
+
+This report is organised into four chapters. The first chapter presents the
+general framework of the project: the host organisation, the problem statement,
+a study of existing booking solutions, the proposed solution, and the
+methodology and planning adopted. The second chapter is dedicated to the
+analysis and specification of requirements, through the identification of the
+stakeholders, the functional and non-functional requirements, and the main use
+cases with their textual descriptions. The third chapter presents the
+conceptual design using UML activity, sequence and class diagrams. The fourth
+chapter describes the implementation: the architecture, the tools and
+technologies, the database and its constraints, the integration with the club's
+public site, the security and quality measures with the automated tests and the
+defects corrected, and the main user interfaces. Finally, a general conclusion
+summarises the work accomplished, states what was and was not achieved, and
+presents the perspectives for future development.
+
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{0.32\textheight}
+\begin{center}
+{\LARGE Chapter 1}\\[18pt]
+{\LARGE General Framework of the Project}
+\end{center}
+\cleardoublepage
+\chapter{General Framework of the Project}
+
+\section*{Introduction}
+
+This chapter presents the general framework of the King Padel City project. It
+first introduces the host organisation, GCS Holding. It then sets out the
+problem that motivated the project and the objectives of the work. Next, it
+analyses existing booking solutions in order to identify their limitations and
+position the proposed solution. Finally, it describes the methodology adopted
+and the planning of the project.
+
+\section{Presentation of the Host Organization}
+
+This section presents the organisation within which the project was carried
+out: its identity, its main fields of activity, its mission and its working
+structure.
+
+\subsection{Overview}
+
+\textbf{GCS Holding} is a Tunisian company operating in digital services and in
+the management of sports and leisure facilities. Among its activities, it
+operates King Padel City, a padel complex located in Sousse that combines four
+courts with an academy, a wellness area, a studio and a restaurant.
+
+The project was carried out within this environment as a professional
+internship for the Bachelor's Degree in Big Data at EPI Digital School. It is
+directly aligned with the company's activity, since it concerns the operational
+management of a facility the company runs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.6cm]{figures/logo-gcs-holding.png}
+\caption{GCS Holding logo}
+\end{figure}
+
+\subsection{Information Sheet}
+
+The following table presents the main information related to the host
+organisation.
+
+\begin{table}[htbp]
+\centering
+\caption{GCS Holding information sheet}
+\begin{tabularx}{\textwidth}{|L{4cm}|X|}
+\hline
+\thead{Field} & \thead{Details} \\ \hline
+Company name  & GCS Holding \\ \hline
+Type          & Private company \\ \hline
+Headquarters  & Sousse, Tunisia \\ \hline
+Main activity & Digital services and management of sports and leisure facilities \\ \hline
+Website       & \texttt{gcsholding.com.tn} \\ \hline
+Facility concerned & King Padel City, Sousse \\ \hline
+Project       & Booking and management platform for King Padel City \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Mission}
+
+The mission of GCS Holding is to operate sports and leisure facilities that
+offer a consistent standard of service, supported by the digital tools their
+management requires.
+
+Within this mission, the King Padel City project contributes to the operational
+independence of the complex. It gives the club a single environment in which
+courts are allocated, clients are recorded, money is accounted for and
+performance is measured --- all of it on data the club itself holds.
+
+\subsection{Areas of Activity}
+
+The activities of King Padel City extend beyond court rental. The table below
+presents the main areas, each of which places demands on the platform.
+
+\begin{table}[htbp]
+\centering
+\caption{King Padel City areas of activity}
+\begin{tabularx}{\textwidth}{|L{4.4cm}|X|}
+\hline
+\thead{Area} & \thead{Description} \\ \hline
+Court rental       & Four padel courts, two covered and two outdoor, open daily from 08:00 to 23:00 \\ \hline
+Academy            & Coaching sessions, individual and group, given by the club's own coaches \\ \hline
+Tournaments        & Competitions organised by the club throughout the season \\ \hline
+Corporate events   & Private and company events hiring part or all of the complex \\ \hline
+Wellness and studio & Recovery and fitness activities offered alongside the courts \\ \hline
+Restaurant         & Catering on site for members and visitors \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Organizational Structure}
+
+King Padel City operates with a small team: a manager who oversees the
+facility and its commercial activity, receptionists who take bookings and
+payments at the desk, and coaches who deliver the academy's sessions. During
+the internship I worked under the supervision of Mr. Ghaith Snoussi, who defined
+the functional needs, validated the progress of the work and provided technical
+guidance.
+
+This structure has a direct consequence for the platform. Only three roles need
+to be modelled: a client who books, a receptionist who works at the desk, and a
+manager who consults the figures. A more detailed system of permissions would
+describe an organisation that does not correspond to the reality of the club.
+
+\section{Problem and Objectives of the Project}
+
+\subsection{Problem Statement}
+
+A padel court is a resource that cannot be stored. An hour that passes without
+being booked is lost for the club, since it cannot be sold afterwards. An hour
+sold twice creates a worse situation still, because two clients present
+themselves for the same court at the same time.
+
+At present, King Padel City sells its court hours through
+\texttt{padel.kingpadelcity.com}, a rented white-label platform. The club's own
+public site, \texttt{kingpadelcity.com}, presents the complex across fourteen
+pages and invites the visitor to book through thirty-nine links --- every one
+of which leads to that rented platform.
+
+This arrangement allows bookings to be taken, but it presents several
+limitations for the club.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{No ownership of the data.} Bookings, clients and trading
+        history live in a third party's system. The club cannot query them.
+  \item \textbf{No management reporting.} Occupancy per court, revenue by
+        activity, and which clients have stopped coming are all questions the
+        club cannot answer.
+  \item \textbf{No integration with the desk.} Walk-in clients, cash taken at
+        reception and courts closed for maintenance are handled outside the
+        system, on paper or not at all.
+  \item \textbf{No client record.} A client who has played for two years is,
+        to the club, indistinguishable from one who arrived yesterday.
+  \item \textbf{Scope limited to court rental.} Coaching sessions, which also
+        occupy a court, are managed separately --- which is precisely how a
+        coach and a client come to be sold the same court at the same hour.
+  \item \textbf{Dependence.} The club's commercial activity rests on a service
+        whose price, features and continuity it does not control.
+\end{itemize}
+
+The central question of this project can therefore be formulated as follows:
+
+\begin{quote}\itshape
+How can a padel club be given a booking and management platform that it owns,
+that integrates the desk and the public site, and that guarantees --- under
+simultaneous requests --- that no court is ever sold twice?
+\end{quote}
+
+\subsection{Objective of the Work}
+
+The objective is to design and develop a platform that replaces the rented
+system for King Padel City, with the following aims:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item give clients an availability view across the four courts and the
+        ability to book a slot online, with payment taken at reception;
+  \item give the reception a planning board for the day, with walk-in booking,
+        court blocking and the recording of attendance and payment;
+  \item hold court bookings and coaching sessions in one place, so that both
+        are protected by the same rule;
+  \item guarantee the prevention of double booking at the level of the
+        database, not of the application;
+  \item give management the occupancy, revenue and client-activity reports the
+        rented system never provided;
+  \item integrate with the club's existing public site without rebuilding it.
+\end{itemize}
+
+\section{Study of the Existing Solutions}
+
+Before proposing a solution, the platforms already used by padel clubs were
+examined. Four are presented here: three commercial products available to any
+club, and the white-label system the club rents today.
+
+\subsection{Playtomic}
+
+Playtomic is the dominant booking platform for padel in Europe. It combines a
+club-facing management system with a consumer application and a player
+community, including a ranking and a matchmaking feature that fills courts by
+pairing players of similar level.
+
+Its strength is that consumer community, which brings a club bookings it would
+not otherwise receive. Its weaknesses, from the point of view of a single
+independent club, are that the club's clients effectively become Playtomic's
+users, that commission is charged on bookings taken through the platform, and
+that the club's data remains inside the product.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/1-01-playtomic.jpg}
+\caption{The Playtomic platform}
+\end{figure}
+
+\subsection{Matchi}
+
+Matchi is a booking platform for racket sports, widely used for tennis and
+padel, offering court booking, membership management and a player network
+across affiliated clubs.
+
+It is mature and well supported. For a club of four courts, however, it is
+priced and configured for larger operations, and like Playtomic it places the
+client relationship and the data inside a third-party product.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/1-02-matchi.jpg}
+\caption{The Matchi platform}
+\end{figure}
+
+\subsection{Anybuddy}
+
+Anybuddy is a marketplace for booking sports facilities, including padel, which
+aggregates clubs within a consumer application and sells their unsold hours.
+
+Its model suits a club seeking to fill empty slots, but it is a sales channel
+rather than a management system: it does not give the club a planning board, a
+cash desk or a client record, and the hours it sells are sold on its terms.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/1-03-anybuddy.jpg}
+\caption{The Anybuddy platform}
+\end{figure}
+
+\subsection{The Rented White-Label System}
+
+The system currently in use at King Padel City is a white-label booking
+platform operated under the club's own subdomain,
+\texttt{padel.kingpadelcity.com}. To a visitor it appears to belong to the
+club; in substance it is rented, and the club's bookings and clients are held
+within it.
+
+This is the solution the project replaces, and examining it closely is what
+makes the case for the project. Its booking function is adequate. What it does
+not provide is everything that happens after a booking is taken: the desk, the
+money, the client record and the figures.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5cm]{figures/logo-king-padel-city.png}
+\caption{King Padel City, the facility concerned}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/1-04-padup.jpg}
+\caption{The rented white-label system currently in use}
+\end{figure}
+
+\section{Comparative Table}
+
+The table below compares the solutions examined against the needs of King Padel
+City.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparative study between existing solutions}
+\small
+\begin{tabularx}{\textwidth}{|L{3.1cm}|C{1.9cm}|C{1.7cm}|C{1.9cm}|C{2.1cm}|X|}
+\hline
+\thead{Criterion} & \thead{Playtomic} & \thead{Matchi} & \thead{Anybuddy} & \thead{Rented system} & \thead{Proposed platform} \\ \hline
+Online court booking      & Yes & Yes & Yes & Yes & Yes \\ \hline
+Club owns the data        & No  & No  & No  & No  & Yes \\ \hline
+Reception planning board  & Yes & Yes & No  & Partial & Yes \\ \hline
+Walk-in booking at desk   & Yes & Yes & No  & Partial & Yes \\ \hline
+Coaching in the same diary& Partial & Partial & No & No & Yes \\ \hline
+Payment recorded at desk  & Yes & Yes & No  & No  & Yes \\ \hline
+Management reports        & Yes & Yes & No  & No  & Yes \\ \hline
+Integration with club site& Partial & Partial & No & Yes & Yes \\ \hline
+Commission on bookings    & Yes & Partial & Yes & No & No \\ \hline
+Recurring cost            & High & High & Commission & Monthly & None \\ \hline
+\end{tabularx}
+\end{table}
+
+This comparison shows that the commercial platforms are designed for a
+different relationship, in which the platform keeps the client and the club
+rents access to it. It also shows that King Padel City already has a booking
+form. What the club lacks is the management that should surround it: the desk,
+the payments, the client records and the reports.
+
+\section{Proposed Solution}
+
+\subsection{Project Definition and Solution}
+
+The proposed solution is a web platform, owned and hosted by the club, which
+covers the booking of courts and coaching sessions, the work of the reception
+desk, the recording of clients and payments, and the management reporting
+drawn from that data.
+
+The platform is organised around a single booking entity. A court booking and a
+coaching session represent the same thing: the occupation of one court over one
+period of time, with a coach attached in the second case. We chose this
+organisation because a constraint of the database can only cover one table, and
+the rule that prevents double booking must cover both cases.
+
+The club's public site is not rebuilt. It keeps its pages, its styling and its
+photographs; the thirty-nine links that today lead to the rented system are
+repointed at the platform. The platform's own interface is built on the design
+tokens read from that site, so that a visitor moving between them does not
+experience two products.
+
+\subsection{Expected Objectives}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Correctness before features.} No court is ever double-booked,
+        and this holds regardless of how many clients book at the same instant.
+  \item \textbf{One diary.} Courts, coaching and maintenance closures appear in
+        the same view and obey the same rule.
+  \item \textbf{The desk included.} A walk-in client, cash taken at reception
+        and a no-show are first-class events, not exceptions handled on paper.
+  \item \textbf{Data the club can question.} Occupancy, revenue and client
+        activity are produced from the club's own database.
+  \item \textbf{Independence.} The club can change its prices, its hours and
+        its rules without asking anyone.
+\end{itemize}
+
+\section{Agile Kanban Methodology}
+
+The project was conducted using Kanban, a lightweight agile method in which
+work is represented on a board of columns --- to do, in progress, done --- and
+the amount of work in progress is deliberately limited.
+
+Kanban was chosen over Scrum for two reasons specific to this internship. The
+work was carried out by a single developer, so the ceremonies of Scrum ---
+sprint planning, review, retrospective --- would have had no participants.
+And the needs were refined continuously through conversation with the company
+supervisor rather than fixed at the start of fixed-length sprints.
+
+The practice followed was simple and was kept to. One requirement was worked at
+a time, identified by its code. Each completed requirement was committed to
+version control with that code in the message, which produced a history that
+can be read afterwards as a record of what was built and in what order.
+
+\section{Planning}
+
+The work was planned over the internship period and divided into phases, each
+producing something that could be shown. The phases, their durations and their
+dependencies are presented in the Gantt chart below.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{r_gantt.pdf}
+\caption{Gantt chart of the project}
+\end{figure}
+
+The critical path passes through the database and the booking module. No other
+part of the project can be built before the schema exists, and no screen can be
+built before the rule that protects it is in place. The modules that follow,
+namely payments, reports and administration, are independent of one another and
+could be carried out in a different order.
+
+\section*{Conclusion}
+
+This chapter presented the host organisation, the problem that motivated the
+project, a study of the solutions already available to padel clubs, and the
+solution proposed in response. It also described the method adopted and the
+planning followed. The next chapter analyses and specifies the requirements of
+the platform.
+
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{0.32\textheight}
+\begin{center}
+{\LARGE Chapter 2}\\[18pt]
+{\LARGE Analysis and Specification of Requirements}
+\end{center}
+\cleardoublepage
+\chapter{Analysis and Specification of Requirements}
+
+\section*{Introduction}
+
+This chapter presents the analysis of the needs expressed by the club. We first
+identify the actors who interact with the platform. We then list the functional
+requirements expected of it and the non-functional requirements it must
+respect. Finally, we model these needs using use case diagrams and textual
+descriptions.
+
+\section{Identification of Stakeholders}
+
+Before describing the functionalities, we identified the different actors who
+interact with the platform. An actor is a person or an external system that
+exchanges information with the application. Table 2.1 presents them.
+
+\begin{table}[H]
+\centering
+\caption{Table of stakeholders in the King Padel City platform}
+\begin{tabularx}{\textwidth}{|L{3.6cm}|X|}
+\hline
+\thead{Actor} & \thead{Role} \\ \hline
+Visitor & Consults the club's public site and the availability of the courts. He can create an account or sign in. \\ \hline
+Client & Consults availability, books a court or a coaching session, cancels a booking, and consults his own bookings and his membership. \\ \hline
+Receptionist & Carries out the work of the desk: booking a client who arrives in person, blocking a court, recording attendance and absences, and taking payment. \\ \hline
+Manager & Supervises the activity of the club and consults the management reports: occupancy of the courts, revenue, and client activity. \\ \hline
+Coach & Gives the coaching sessions booked through the platform. His sessions occupy a court in the same way as any other booking. \\ \hline
+Mail service & Secondary actor. Sends booking confirmations and password reset messages. \\ \hline
+Scheduler & Secondary actor. Releases the slots whose ten-minute hold has run out, without human intervention. \\ \hline
+\end{tabularx}
+\end{table}
+
+The three main roles are cumulative. A receptionist can do everything a client
+can do, and a manager can do everything a receptionist can do. We model them
+with a generalisation relationship, which allows us to protect each page of the
+platform with a single verification of the role.
+
+\section{Requirements Specifications}
+
+\subsection{Functional Requirements}
+
+The functional requirements describe the services that the platform must offer
+to each actor. We group them by actor.
+
+\textbf{Account and access}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Allow a visitor to create an account with a first name, a surname, a telephone number, an e-mail address and a password.
+  \item Allow a user to sign in, to sign out and to reset a forgotten password by e-mail.
+  \item Block an account for fifteen minutes after five consecutive failed sign-in attempts.
+  \item Link a new account to an existing client record when the telephone number or the e-mail address is already known to the club.
+  \item Manage access according to the role of the user: client, receptionist or manager.
+\end{itemize}
+
+\textbf{Client}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Consult the availability of the four courts for a chosen date, each half hour being shown as free, held, booked, unavailable or past.
+  \item Choose the duration of the booking from among sixty, ninety and one hundred and twenty minutes.
+  \item Reserve a free slot, which the system then holds for ten minutes.
+  \item Consult the summary of the booking and the amount payable on arrival before confirming it.
+  \item Confirm a booking and receive a confirmation by e-mail.
+  \item Book a coaching session with a coach, the court being allocated automatically by the system.
+  \item Cancel a booking, free of charge up to twenty-four hours before the start of the session.
+  \item Consult his own bookings, past and future, and the status of his membership.
+\end{itemize}
+
+\textbf{Receptionist}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Consult the planning of the day across the four courts.
+  \item Register a client who arrives in person, from a first name, a surname and a telephone number.
+  \item Reuse the existing client record when the telephone number is already known, in order to avoid creating a duplicate.
+  \item Block a court for maintenance or for a private event, by specifying a reason.
+  \item Mark a booking as completed, as an absence, or cancel it at the desk.
+  \item Record a payment in cash, by card or by bank transfer.
+  \item Issue a numbered receipt and print it in PDF format.
+  \item Consult the takings of the day, totalled by method of payment, and the list of amounts still due.
+\end{itemize}
+
+\textbf{Manager}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Consult the occupancy rate of each court over a chosen period.
+  \item Consult the revenue actually collected, week by week, distinguishing the part coming from coaching.
+  \item Consult the activity of the clients over the period: number of bookings and value generated.
+  \item Export a report in PDF format.
+\end{itemize}
+
+\subsection{Non-Functional Requirements}
+
+The non-functional requirements refer to the technical and quality constraints
+that must be respected in order to develop a reliable, secure and easy-to-use
+platform, capable of meeting the expectations of the clients and of the staff
+of King Padel City.
+
+\textbf{Reliability}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Guarantee that two active bookings can never overlap on the same court.
+  \item Have this rule refused by a constraint of the database, and not only by the code of the application, so that it continues to hold when several clients book at the same moment.
+  \item Preserve the consistency of the data during the operations of booking, cancellation and payment.
+  \item Release automatically the slots whose hold has expired.
+  \item Provide clear error messages when an operation is refused.
+\end{itemize}
+
+\textbf{Security}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Protect the passwords by storing them in the form of hashes, never in a readable form.
+  \item Implement role-based access control, so that each page is accessible only to the roles concerned.
+  \item Protect every form that modifies data against cross-site request forgery.
+  \item Block an account temporarily after repeated failed sign-in attempts.
+  \item Validate all the data received on the server side, the interface never being the only verification.
+\end{itemize}
+
+\textbf{Performance}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Display the availability grid of a day across the four courts in less than two seconds.
+  \item Optimise the operations on the database so that the reports are calculated by a single query instead of being assembled in the application.
+  \item Keep the pages light, the interface being generated on the server.
+\end{itemize}
+
+\textbf{Usability}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Offer an interface entirely in French, the language of the club and of its public site.
+  \item Reuse the colours and the typefaces of the club's site, so that the two read as one product.
+  \item Present the availability in a grid that can be read at a glance, each state having its own colour.
+  \item Ensure a responsive display on telephone, tablet and computer.
+  \item Display the amounts in Tunisian dinars with three decimal places.
+\end{itemize}
+
+\textbf{Maintainability}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Organise the code in layers, the business rules being placed in services rather than in the controllers.
+  \item Version the structure of the database through migrations, so that it can be rebuilt identically.
+  \item Cover the business rules with automated tests.
+  \item Keep a history of the development in a version control system.
+\end{itemize}
+
+\section{Use Case Diagram}
+
+After defining the different actors, we created a global use case diagram to
+represent their interactions with the King Padel City platform. The diagram
+allows the main functionalities offered by the platform to be visualised from
+the point of view of the actors who use them, without entering into the
+technical details of their implementation.
+
+\subsection{Global Use Case Diagram}
+
+The following figure presents the general use cases of the platform. Every use
+case that manipulates data includes authentication.
+
+\begin{figure}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\draw[draw=black, line width=.4pt] (0,-16.2) rectangle (12.2,0.8);
+\node[font=\sffamily\small] at (6.1,0.35) {Global Use Case Diagram};
+
+% ---- use cases, one column ------------------------------------------------
+\foreach \i/\lab in {
+  0/{Consult availability},
+  1/{Create an account},
+  2/{Book a court},
+  3/{Book a coaching session},
+  4/{Cancel a booking},
+  5/{Consult my bookings},
+  6/{Register a walk-in client},
+  7/{Block a court},
+  8/{Record attendance},
+  9/{Record a payment},
+  10/{Issue a receipt},
+  11/{Consult the reports}}
+{
+  \node[uellipse, minimum width=4.1cm] (u\i) at (3.6,-0.9-1.22*\i) {\lab};
+}
+
+\node[uellipse, minimum width=3.2cm] (auth) at (9.6,-7.6) {Authentication};
+
+% ---- include relations ----------------------------------------------------
+\foreach \i in {2,3,4,5,6,7,8,9,10,11} {
+  \draw[uarrow, dashed] (u\i.east) -- node[ulabel,above,pos=.3]{$\ll$includes$\gg$} (auth.west);
+}
+
+% ---- actors ---------------------------------------------------------------
+\foreach \n/\y/\lab in {vis/-0.9/Visitor, cli/-4.0/Client, rec/-9.0/Receptionist, man/-14.2/Manager} {
+  \begin{scope}[shift={(-2.2,\y)}]
+    \draw[line width=.4pt] (0,0) circle (3mm);
+    \draw[line width=.4pt] (0,-0.3) -- (0,-0.95);
+    \draw[line width=.4pt] (-0.36,-0.58) -- (0.36,-0.58);
+    \draw[line width=.4pt] (0,-0.95) -- (-0.3,-1.42);
+    \draw[line width=.4pt] (0,-0.95) -- (0.3,-1.42);
+    \node[font=\sffamily\scriptsize, below=1pt] at (0,-1.42) {\lab};
+  \end{scope}
+  \coordinate (\n) at (-2.2,\y-0.6);
+}
+
+% generalisation: client is a visitor, receptionist a client, manager a receptionist
+\draw[line width=.4pt, -{Triangle[open,length=2.2mm,width=2.2mm]}] (-2.2,-4.0) -- (-2.2,-2.45);
+\draw[line width=.4pt, -{Triangle[open,length=2.2mm,width=2.2mm]}] (-2.2,-9.0) -- (-2.2,-5.55);
+\draw[line width=.4pt, -{Triangle[open,length=2.2mm,width=2.2mm]}] (-2.2,-14.2) -- (-2.2,-10.55);
+
+% orthogonal routing so that no line crosses a label
+\draw[line width=.4pt] (vis) -- ++(0.30,0) |- (u0.west);
+\draw[line width=.4pt] (vis) -- ++(0.30,0) |- (u1.west);
+\foreach \i/\d in {2/0.50, 3/0.62, 4/0.74, 5/0.86} {
+  \draw[line width=.4pt] (cli) -- ++(\d,0) |- (u\i.west);
+}
+\foreach \i/\d in {6/0.50, 7/0.62, 8/0.74, 9/0.86, 10/0.98} {
+  \draw[line width=.4pt] (rec) -- ++(\d,0) |- (u\i.west);
+}
+\draw[line width=.4pt] (man) -- ++(0.50,0) |- (u11.west);
+
+% ---- secondary actors as rectangles --------------------------------------
+\node[draw, line width=.4pt, minimum width=2cm, minimum height=.6cm,
+      font=\sffamily\scriptsize] (mail) at (14.0,-3.4) {Mail service};
+\node[draw, line width=.4pt, minimum width=2cm, minimum height=.6cm,
+      font=\sffamily\scriptsize] (sched) at (14.0,-11.4) {Scheduler};
+
+\draw[line width=.4pt] (u2.east) -- ++(0.3,0) |- (mail.west);
+\draw[line width=.4pt] (u4.east) -- ++(0.3,0) |- (sched.west);
+
+\end{tikzpicture}}
+\caption{Global use case diagram of the King Padel City platform}
+\end{figure}
+\FloatBarrier
+
+This diagram shows the main actions carried out by the different actors in
+order to obtain a result that satisfies their needs. For example:
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Authentication:} allows users to identify themselves and to
+        access the functionalities corresponding to their role.
+  \item \textbf{Consult availability:} allows any visitor to see, for a chosen
+        date, which slots are free on each of the four courts.
+  \item \textbf{Book a court:} allows a client to reserve a free slot, which is
+        held for ten minutes while he completes his booking.
+  \item \textbf{Book a coaching session:} allows a client to reserve a session
+        with a coach, the system allocating a free court automatically.
+  \item \textbf{Cancel a booking:} allows a client or the desk to withdraw a
+        booking and to release the slot.
+  \item \textbf{Register a walk-in client:} allows the receptionist to book in
+        a client who presents himself at the desk without an account.
+  \item \textbf{Block a court:} allows the desk to close a court for
+        maintenance or for a private event.
+  \item \textbf{Record attendance:} allows the desk to mark a booking as
+        completed or as an absence.
+  \item \textbf{Record a payment:} allows the desk to register the money
+        received and to issue a numbered receipt.
+  \item \textbf{Consult the reports:} allows the manager to follow the
+        occupancy of the courts, the revenue collected and the activity of the
+        clients.
+\end{itemize}
+
+\subsection{Refinement and Specification of Use Cases}
+
+In order to understand better the interactions between the actors and the
+platform, we carried out a detailed description of the main scenarios. This
+step breaks down the general use cases presented above and identifies the use
+cases included in each main functionality.
+
+\subsubsection*{Client}
+
+\textbf{Refinement of the Book a Court Use Case}
+
+Figure 2.2 illustrates the refinement of the Book a Court use case. It allows
+the client, after authentication, to consult the availability of the courts,
+to choose a slot, to have it held, and to confirm his booking.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=black, line width=.4pt] (-0.3,-6.4) rectangle (14.6,1.5);
+\node[font=\sffamily\small] at (7.15,1.1) {Book a Court Use Case Diagram};
+
+\node[uellipse, minimum width=3cm] (main)  at (3.0,-3.0) {Book a court};
+\node[uellipse, minimum width=3cm] (auth)  at (3.0,0.1)  {Authentication};
+
+\node[uellipse, minimum width=3.4cm] (avail) at (9.4,-0.5) {Consult availability};
+\node[uellipse, minimum width=3.4cm] (slot)  at (12.2,-1.9) {Choose a duration};
+\node[uellipse, minimum width=3.4cm] (hold)  at (9.4,-3.0) {Hold the slot};
+\node[uellipse, minimum width=3.4cm] (conf)  at (12.2,-4.2) {Confirm the booking};
+\node[uellipse, minimum width=3.4cm] (mail)  at (9.4,-5.5) {Receive the confirmation};
+
+\draw[uarrow, dashed] (main) -- node[ulabel,left]{$\ll$includes$\gg$} (auth);
+\draw[uarrow, dashed] (avail) -- node[ulabel,above,pos=.45]{$\ll$extends$\gg$} (main);
+\draw[uarrow, dashed] (slot)  -- node[ulabel,above,pos=.55]{$\ll$extends$\gg$} (main);
+\draw[uarrow, dashed] (hold)  -- node[ulabel,above]{$\ll$extends$\gg$} (main);
+\draw[uarrow, dashed] (conf)  -- node[ulabel,below,pos=.55]{$\ll$extends$\gg$} (main);
+\draw[uarrow, dashed] (mail)  -- node[ulabel,below,pos=.45]{$\ll$extends$\gg$} (main);
+
+\begin{scope}[shift={(-2.1,-2.4)}]
+  \draw[line width=.4pt] (0,0) circle (3mm);
+  \draw[line width=.4pt] (0,-0.3) -- (0,-0.95);
+  \draw[line width=.4pt] (-0.36,-0.58) -- (0.36,-0.58);
+  \draw[line width=.4pt] (0,-0.95) -- (-0.3,-1.42);
+  \draw[line width=.4pt] (0,-0.95) -- (0.3,-1.42);
+  \node[font=\sffamily\scriptsize, below=1pt] at (0,-1.42) {Client};
+\end{scope}
+\draw[line width=.4pt] (-2.1,-3.0) -- (main.west);
+\end{tikzpicture}}
+\caption{Book a Court Use Case}
+\end{figure}
+
+\textbf{Specification of the Book a Court Use Case}
+
+Table 2.2 presents a textual description of the Book a Court use case.
+
+\begin{table}[H]
+\centering
+\caption{Textual description of the Book a Court use case}
+\begin{tabularx}{\textwidth}{|L{3.5cm}|X|}
+\hline
+\multicolumn{2}{@{}c@{}}{\textbf{Title: Book a court}} \\ \hline
+\multicolumn{2}{@{}X@{}}{\textbf{Summary:} allows a client to reserve a free slot on one of the four courts of the club, the payment being made at reception.} \\ \hline
+\multicolumn{2}{@{}c@{}}{\textbf{Actor:} Client} \\ \hline
+\textbf{Pre-condition} & The client has an account on the platform and is signed in. \\ \hline
+\textbf{Post-condition} & The booking is recorded and the slot is no longer offered to the other clients. \\ \hline
+\textbf{Main scenario} &
+1- The client opens the availability grid for a chosen date.\newline
+2- The system displays the free slots across the four courts.\newline
+3- The client chooses a duration and selects a free slot.\newline
+4- The system holds the slot for ten minutes and displays the summary of the booking with the amount payable at reception.\newline
+5- The client confirms the booking.\newline
+6- The system records the booking and sends a confirmation e-mail. \\ \hline
+\textbf{Alternative Scenarios} &
+$\bullet$ If the slot has been taken in the meantime $\rightarrow$ the system refuses the booking and returns the client to the grid.\newline
+$\bullet$ If the ten minutes elapse before confirmation $\rightarrow$ the hold expires and the slot is released.\newline
+$\bullet$ If the client is not signed in $\rightarrow$ he is redirected to the sign-in page. \\ \hline
+\end{tabularx}
+\end{table}
+
+\textbf{Specification of the Cancel a Booking Use Case}
+
+Table 2.3 presents a textual description of the Cancel a Booking use case.
+
+\begin{table}[H]
+\centering
+\caption{Textual description of the Cancel a Booking use case}
+\begin{tabularx}{\textwidth}{|L{3.5cm}|X|}
+\hline
+\multicolumn{2}{@{}c@{}}{\textbf{Title: Cancel a booking}} \\ \hline
+\multicolumn{2}{@{}X@{}}{\textbf{Summary:} allows a client, or the reception, to withdraw a booking before the session begins.} \\ \hline
+\multicolumn{2}{@{}c@{}}{\textbf{Actor:} Client, Receptionist} \\ \hline
+\textbf{Pre-condition} & The booking exists and the session has not yet begun. \\ \hline
+\textbf{Post-condition} & The booking is cancelled and the slot becomes available again. \\ \hline
+\textbf{Main scenario} &
+1- The actor opens the booking concerned.\newline
+2- The actor requests its cancellation.\newline
+3- The system compares the current time with the start of the session.\newline
+4- If there remain twenty-four hours or more, no amount is due.\newline
+5- The system releases the slot, which becomes bookable again. \\ \hline
+\textbf{Alternative Scenarios} &
+$\bullet$ If there remain less than twenty-four hours $\rightarrow$ the amount remains due and is recorded against the client, the court no longer being resellable.\newline
+$\bullet$ If the session has already begun $\rightarrow$ the system refuses the cancellation. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Receptionist}
+
+\textbf{Refinement of the Manage the Desk Use Case}
+
+Figure 2.3 illustrates the refinement of the work carried out at the desk. It
+allows the receptionist, after authentication, to register a client who
+presents himself, to block a court, to record attendance, and to take payment.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=black, line width=.4pt] (-0.3,-6.8) rectangle (14.6,1.5);
+\node[font=\sffamily\small] at (7.15,1.1) {Manage the Desk Use Case Diagram};
+
+\node[uellipse, minimum width=3.2cm] (main) at (3.0,-3.2) {Manage the desk};
+\node[uellipse, minimum width=3cm]   (auth) at (3.0,0.1)  {Authentication};
+
+\node[uellipse, minimum width=3.6cm] (walk)  at (9.4,-0.4) {Register a walk-in client};
+\node[uellipse, minimum width=3.6cm] (reuse) at (12.4,-1.7) {Reuse the client record};
+\node[uellipse, minimum width=3.6cm] (block) at (9.4,-2.8) {Block a court};
+\node[uellipse, minimum width=3.6cm] (att)   at (12.4,-4.0) {Record attendance};
+\node[uellipse, minimum width=3.6cm] (pay)   at (9.4,-5.1) {Record a payment};
+\node[uellipse, minimum width=3.6cm] (rec)   at (12.4,-6.1) {Issue a receipt};
+
+\draw[uarrow, dashed] (main) -- node[ulabel,left]{$\ll$includes$\gg$} (auth);
+\draw[uarrow, dashed] (walk)  -- node[ulabel,above,pos=.45]{$\ll$extends$\gg$} (main);
+\draw[uarrow, dashed] (block) -- node[ulabel,above]{$\ll$extends$\gg$} (main);
+\draw[uarrow, dashed] (pay)   -- node[ulabel,below,pos=.45]{$\ll$extends$\gg$} (main);
+\draw[uarrow, dashed] (reuse) -- node[ulabel,above,pos=.6]{$\ll$extends$\gg$} (walk);
+\draw[uarrow, dashed] (att)   -- node[ulabel,above,pos=.6]{$\ll$extends$\gg$} (main);
+\draw[uarrow, dashed] (rec)   -- node[ulabel,below,pos=.6]{$\ll$extends$\gg$} (pay);
+
+\begin{scope}[shift={(-2.1,-2.6)}]
+  \draw[line width=.4pt] (0,0) circle (3mm);
+  \draw[line width=.4pt] (0,-0.3) -- (0,-0.95);
+  \draw[line width=.4pt] (-0.36,-0.58) -- (0.36,-0.58);
+  \draw[line width=.4pt] (0,-0.95) -- (-0.3,-1.42);
+  \draw[line width=.4pt] (0,-0.95) -- (0.3,-1.42);
+  \node[font=\sffamily\scriptsize, below=1pt] at (0,-1.42) {Receptionist};
+\end{scope}
+\draw[line width=.4pt] (-2.1,-3.2) -- (main.west);
+\end{tikzpicture}}
+\caption{Manage the Desk Use Case}
+\end{figure}
+
+\textbf{Specification of the Register a Walk-in Client Use Case}
+
+Table 2.4 presents a textual description of this use case.
+
+\begin{table}[H]
+\centering
+\caption{Textual description of the Register a Walk-in Client use case}
+\begin{tabularx}{\textwidth}{|L{3.5cm}|X|}
+\hline
+\multicolumn{2}{@{}c@{}}{\textbf{Title: Register a walk-in client}} \\ \hline
+\multicolumn{2}{@{}X@{}}{\textbf{Summary:} allows the reception to book in a client who presents himself at the club without having an account.} \\ \hline
+\multicolumn{2}{@{}c@{}}{\textbf{Actor:} Receptionist} \\ \hline
+\textbf{Pre-condition} & The receptionist is signed in and a slot is free. \\ \hline
+\textbf{Post-condition} & The booking is recorded and attached to a client record. \\ \hline
+\textbf{Main scenario} &
+1- The receptionist selects a free slot on the planning of the day.\newline
+2- He enters the first name, the surname and the telephone number of the client.\newline
+3- The system searches for an existing client with this telephone number.\newline
+4- If no record exists, the system creates one.\newline
+5- The system records the booking and confirms it immediately, the client being present. \\ \hline
+\textbf{Alternative Scenarios} &
+$\bullet$ If the telephone number is already known $\rightarrow$ the system reuses the existing record so that the history of this client remains in one place.\newline
+$\bullet$ If the slot has been taken while the form was open $\rightarrow$ the system refuses and informs the receptionist. \\ \hline
+\end{tabularx}
+\end{table}
+
+\textbf{Specification of the Record a Payment Use Case}
+
+Table 2.5 presents a textual description of this use case.
+
+\begin{table}[H]
+\centering
+\caption{Textual description of the Record a Payment use case}
+\begin{tabularx}{\textwidth}{|L{3.5cm}|X|}
+\hline
+\multicolumn{2}{@{}c@{}}{\textbf{Title: Record a payment}} \\ \hline
+\multicolumn{2}{@{}X@{}}{\textbf{Summary:} allows the reception to register the money received and to issue a numbered receipt. The payment is made at reception; the platform offers no online payment.} \\ \hline
+\multicolumn{2}{@{}c@{}}{\textbf{Actor:} Receptionist, Manager} \\ \hline
+\textbf{Pre-condition} & A booking exists which is not yet settled. \\ \hline
+\textbf{Post-condition} & The payment is recorded and a receipt number is attributed to it. \\ \hline
+\textbf{Main scenario} &
+1- The actor opens the cash desk or the planning of the day.\newline
+2- He chooses the method of payment: cash, card or bank transfer.\newline
+3- The system records the payment for the amount carried by the booking.\newline
+4- The system attributes a receipt number taken from a sequence of the database.\newline
+5- The receipt can be printed in PDF format. \\ \hline
+\textbf{Alternative Scenarios} &
+$\bullet$ If the booking has already been settled $\rightarrow$ the system refuses and informs the actor.\newline
+$\bullet$ If the session has taken place without being marked $\rightarrow$ the registration of the payment marks it as completed. \\ \hline
+\end{tabularx}
+\end{table}
+
+\textbf{Specification of the Block a Court Use Case}
+
+Table 2.6 presents a textual description of this use case.
+
+\begin{table}[H]
+\centering
+\caption{Textual description of the Block a Court use case}
+\begin{tabularx}{\textwidth}{|L{3.5cm}|X|}
+\hline
+\multicolumn{2}{@{}c@{}}{\textbf{Title: Block a court}} \\ \hline
+\multicolumn{2}{@{}X@{}}{\textbf{Summary:} allows the reception to close a court for maintenance or for a private event, so that it can no longer be booked.} \\ \hline
+\multicolumn{2}{@{}c@{}}{\textbf{Actor:} Receptionist, Manager} \\ \hline
+\textbf{Pre-condition} & The actor is signed in with a staff role. \\ \hline
+\textbf{Post-condition} & The court is unavailable over the period, and this period is excluded from the calculation of the occupancy rate. \\ \hline
+\textbf{Main scenario} &
+1- The actor opens the planning and chooses to block a court.\newline
+2- He selects the court, the start, the end and a reason.\newline
+3- The system verifies that no active booking exists over this period.\newline
+4- The system records the blocking and the slots appear as unavailable. \\ \hline
+\textbf{Alternative Scenarios} &
+$\bullet$ If bookings exist over the period $\rightarrow$ the system refuses and asks that they be cancelled first, rather than cancelling them without warning.\newline
+$\bullet$ If the end precedes the start $\rightarrow$ the system refuses. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Manager}
+
+\textbf{Specification of the Consult the Reports Use Case}
+
+Table 2.7 presents a textual description of this use case.
+
+\begin{table}[H]
+\centering
+\caption{Textual description of the Consult the Reports use case}
+\begin{tabularx}{\textwidth}{|L{3.5cm}|X|}
+\hline
+\multicolumn{2}{@{}c@{}}{\textbf{Title: Consult the reports}} \\ \hline
+\multicolumn{2}{@{}X@{}}{\textbf{Summary:} gives the management the figures for occupancy, revenue and client activity which the rented system did not provide.} \\ \hline
+\multicolumn{2}{@{}c@{}}{\textbf{Actor:} Manager} \\ \hline
+\textbf{Pre-condition} & The actor is signed in with the manager role. \\ \hline
+\textbf{Post-condition} & The reports are displayed for the chosen period. No data is modified. \\ \hline
+\textbf{Main scenario} &
+1- The manager opens the reports and selects a period.\newline
+2- The system calculates the occupancy rate of each court, deducting the blocked hours from the hours available.\newline
+3- The system calculates the revenue collected week by week, distinguishing coaching.\newline
+4- The system lists the clients according to their number of bookings and the value generated. \\ \hline
+\textbf{Alternative Scenarios} &
+$\bullet$ If a client or a receptionist requests this page $\rightarrow$ access is refused with the code 403.\newline
+$\bullet$ If no activity exists over the period $\rightarrow$ the weeks appear at zero instead of disappearing from the chart. \\ \hline
+\end{tabularx}
+\end{table}
+
+\section*{Conclusion}
+
+This chapter identified the actors of the platform, listed the functional and
+non-functional requirements, and described the main use cases through diagrams
+and textual descriptions. The following chapter transforms these needs into
+conceptual models.
+
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{0.32\textheight}
+\begin{center}
+{\LARGE Chapter 3}\\[18pt]
+{\LARGE Conceptual Analysis}
+\end{center}
+\cleardoublepage
+\chapter{Conceptual Analysis}
+
+\section*{Introduction}
+
+After specifying the requirements, the next step is to design the structure and
+the behaviour of the system. This chapter first introduces the key concepts on
+which the platform is based. It then presents the UML modelling of the
+application through activity diagrams, sequence diagrams and the class diagram.
+
+\section{Key Concepts}
+
+\subsection{Court Booking}
+
+A booking is the allocation of one court over one continuous period of time to
+one client. Three properties follow from this and shape everything else: the
+resource is indivisible, so a court cannot be half-booked; the resource is
+perishable, so an unsold hour is lost; and two bookings of the same court must
+not overlap in time.
+
+\subsection{Booking Lifecycle}
+
+A booking passes through a small number of states. Only some of them occupy the
+court.
+
+\begin{table}[htbp]
+\centering
+\caption{States of a booking}
+\begin{tabularx}{\textwidth}{|L{2.6cm}|X|C{2.4cm}|}
+\hline
+\thead{State} & \thead{Meaning} & \thead{Occupies the court} \\ \hline
+Held      & Reserved while the booking form is completed, ten-minute limit & Yes \\ \hline
+Confirmed & Booked online or at the desk; payment due on arrival & Yes \\ \hline
+Completed & The session took place & Yes \\ \hline
+Cancelled & Withdrawn before the start time & No \\ \hline
+No-show   & The client did not attend & Yes \\ \hline
+Expired   & The hold lapsed without confirmation & No \\ \hline
+\end{tabularx}
+\end{table}
+
+The third column corresponds exactly to the list of states that appears in the
+rule enforced by the database. A cancelled or expired booking releases its slot
+because it does not belong to this list.
+
+\subsection{Concurrency and the Double-Booking Problem}
+
+This is the central concept of the project. When two clients consult the same
+free slot, the system shows it as free to both of them. If each request then
+verifies the availability in the code of the application before writing, the
+two verifications can succeed before either write takes place, and the court is
+sold twice.
+
+The interval between the verification and the write lasts a few milliseconds.
+This interval is most likely to cause a problem during the evening peak, when
+several clients book the same popular hour.
+
+Two families of solution exist. The first consists of serialising the accesses
+by means of a lock: a request takes an exclusive lock on the court before
+verifying, so that the second request waits. The second consists of expressing
+the rule as a constraint of the database, so that the database itself refuses
+any row that would violate it. We chose the second solution, for the reasons
+presented in section 4.4.
+
+\subsection{Temporal Correctness of Prices}
+
+A price belongs to a sale rather than to a court. When the club raises its
+prices in March, a booking taken in February must continue to show the price of
+February. If the system read the price from the current price list each time it
+needed it, every past booking would change price at the same moment, and the
+revenue report with it. We therefore copy onto the booking the price in force
+at the moment of the sale.
+
+\subsection{Role-Based Access Control}
+
+Role-Based Access Control grants permissions to roles rather than to individual
+users. The platform defines three roles --- client, receptionist and manager
+--- and each route is protected by the role it requires. Because the roles are
+cumulative, a single check per route is sufficient.
+
+\subsection{Model-View-Controller}
+
+The platform follows the Model-View-Controller pattern: models carry the data
+and the rules attached to it, controllers receive requests and decide what to
+do, and views render the result. The business rules of booking are placed in
+services called by the controllers rather than in the controllers themselves,
+so that they can be tested without a browser.
+
+\section{UML Modeling Language}
+
+The Unified Modeling Language is a standard graphical language used to
+specify, visualise and document software systems. It provides structural
+diagrams, such as the class diagram, and behavioural diagrams, such as activity
+and sequence diagrams. UML was used in this project to model the platform
+before its implementation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{figures/uml-logo.png}
+\caption{Logo of the Unified Modeling Language}
+\end{figure}
+
+\section{Activity Diagrams}
+
+An activity diagram represents the flow of actions of a process, including
+decisions and alternative paths.
+
+\subsection{Activity Diagram of Authentication}
+
+The following diagram describes the authentication process, from the entry of
+the credentials to the redirection to the dashboard, including the lockout that
+follows repeated failures.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.62\textwidth}{!}{%
+\begin{tikzpicture}[node distance=9mm and 14mm]
+\node[ustart] (s) {};
+\node[ua, below=of s] (open) {User opens the sign-in page};
+\node[ua, below=of open] (enter) {Enter e-mail and password};
+\node[ud, below=of enter] (locked) {Account\\locked?};
+\node[ua, right=28mm of locked] (wait) {Display the remaining\\lockout time};
+\node[ud, below=14mm of locked] (ok) {Credentials\\correct?};
+\node[ua, right=28mm of ok] (fail) {Increment the failure\\counter};
+\node[ud, right=22mm of fail] (five) {Fifth\\failure?};
+\node[ua, above=10mm of five] (lock) {Lock the account\\for 15 minutes};
+\node[ua, below=14mm of ok] (reset) {Reset the failure counter};
+\node[ua, below=of reset] (sess) {Open the session};
+\node[ua, below=of sess] (dash) {Redirect to the dashboard};
+\node[uend, below=of dash] (e) {};
+
+\draw[uarrow] (s) -- (open);
+\draw[uarrow] (open) -- (enter);
+\draw[uarrow] (enter) -- (locked);
+\draw[uarrow] (locked) -- node[ulabel,above]{yes} (wait);
+\draw[uarrow] (locked) -- node[ulabel,left]{no} (ok);
+\draw[uarrow] (ok) -- node[ulabel,above]{no} (fail);
+\draw[uarrow] (ok) -- node[ulabel,left]{yes} (reset);
+\draw[uarrow] (fail) -- (five);
+\draw[uarrow] (five) -- node[ulabel,right]{yes} (lock);
+\draw[uarrow] (reset) -- (sess);
+\draw[uarrow] (sess) -- (dash);
+\draw[uarrow] (dash) -- (e);
+\draw[uarrow] (wait.north) |- ([yshift=5mm]enter.north) -- (enter.north);
+\draw[uarrow] (five.south) |- ([yshift=-6mm]fail.south) -| ([xshift=6mm]enter.east) -- (enter.east);
+\draw[uarrow] (lock.north) |- ([yshift=10mm]lock.north) -| ([xshift=10mm]wait.east) |- (wait.east);
+\end{tikzpicture}}
+\caption{Activity diagram of authentication}
+\end{figure}
+
+\subsection{Activity Diagram of Court Booking}
+
+This diagram describes the booking of a court, from the consultation of
+availability to the confirmation e-mail. Two points deserve attention. The
+check for overlap is performed by the database, not before it. And the
+ten-minute hold has its own exit, so that an abandoned booking releases its
+slot rather than holding it indefinitely.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.66\textwidth}{!}{%
+\begin{tikzpicture}[node distance=8mm and 16mm]
+\node[ustart] (s) {};
+\node[ua, below=of s] (grid) {Consult availability};
+\node[ua, below=of grid] (pick) {Select a slot and a duration};
+\node[ud, below=of pick] (hours) {Within opening hours\\and horizon?};
+\node[ua, right=26mm of hours] (refuse) {Refuse and state\\the reason};
+\node[ua, below=12mm of hours] (hold) {Place a ten-minute hold};
+\node[ud, below=of hold] (form) {Form submitted\\in time?};
+\node[ua, right=26mm of form] (expire) {Release the slot\\(expired)};
+\node[ua, below=12mm of form] (rate) {Record the rate in force};
+\node[ud, below=of rate] (ovl) {Accepted by the\\database constraint?};
+\node[ua, below=12mm of ovl] (conf) {Confirm the booking};
+\node[ua, below=of conf] (mail) {Send the confirmation e-mail};
+\node[uend, below=of mail] (e) {};
+
+\draw[uarrow] (s) -- (grid);
+\draw[uarrow] (grid) -- (pick);
+\draw[uarrow] (pick) -- (hours);
+\draw[uarrow] (hours) -- node[ulabel,above]{no} (refuse);
+\draw[uarrow] (hours) -- node[ulabel,left]{yes} (hold);
+\draw[uarrow] (hold) -- (form);
+\draw[uarrow] (form) -- node[ulabel,above]{no} (expire);
+\draw[uarrow] (form) -- node[ulabel,left]{yes} (rate);
+\draw[uarrow] (rate) -- (ovl);
+\draw[uarrow] (ovl) -- node[ulabel,left]{yes} (conf);
+\draw[uarrow] (ovl) -| node[ulabel,above,pos=.25]{no} ([xshift=12mm]refuse.south) -- (refuse.south);
+\draw[uarrow] (conf) -- (mail);
+\draw[uarrow] (mail) -- (e);
+\draw[uarrow] (expire.north) |- ([yshift=5mm]grid.north) -- (grid.north);
+\end{tikzpicture}}
+\caption{Activity diagram of the court booking process}
+\end{figure}
+
+\section{Sequence Diagrams}
+
+A sequence diagram shows the messages exchanged between the components of the
+system over time, for a given scenario.
+
+\subsection{Sequence Diagram of Authentication}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\x/\lab in {0/0/Client, 1/3.4/Browser, 2/7.0/{Laravel\\controller}, 3/10.6/{Auth\\service}, 4/14.0/PostgreSQL} {
+  \node[ulife] (h\i) at (\x,0) {\lab};
+  \draw[dashed, line width=.3pt] (\x,-0.35) -- (\x,-7.4);
+  \node[ulife] at (\x,-7.75) {\lab};
+}
+\draw[umsg] (0,-1.0)  -- node[above]{Enter e-mail and password} (3.4,-1.0);
+\draw[umsg] (3.4,-1.7) -- node[above]{POST /connexion} (7.0,-1.7);
+\draw[umsg] (7.0,-2.4) -- node[above]{Validate the input} (10.6,-2.4);
+\draw[umsg] (10.6,-3.1) -- node[above]{Find the account by e-mail} (14.0,-3.1);
+\draw[uret] (14.0,-3.8) -- node[above]{Account record} (10.6,-3.8);
+\draw[umsg] (10.6,-4.5) -- node[above]{Compare the password hash} (10.6,-4.5);
+\node[font=\sffamily\tiny, right] at (10.75,-4.5) {Compare the password hash};
+\draw[uret] (10.6,-5.2) -- node[above]{Authenticated} (7.0,-5.2);
+\draw[umsg] (7.0,-5.9) -- node[above]{Regenerate the session} (7.0,-5.9);
+\draw[uret] (7.0,-6.6) -- node[above]{302 to the dashboard} (3.4,-6.6);
+\draw[uret] (3.4,-7.1) -- node[above]{Display the dashboard} (0,-7.1);
+\end{tikzpicture}}
+\caption{Sequence diagram of authentication}
+\end{figure}
+
+\subsection{Sequence Diagram of Two Simultaneous Bookings}
+
+This is the scenario that the platform exists to handle correctly. Two clients
+are shown the same free slot and both confirm it. The diagram shows that
+neither request checks availability before writing: both write, and the
+database accepts the first and rejects the second.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\x/\lab in {0/0/{Client A}, 1/3.6/{Client B}, 2/7.4/{Booking\\service}, 3/11.6/PostgreSQL} {
+  \node[ulife] (h\i) at (\x,0) {\lab};
+  \draw[dashed, line width=.3pt] (\x,-0.35) -- (\x,-8.0);
+  \node[ulife] at (\x,-8.35) {\lab};
+}
+\draw[umsg] (0,-1.0)   -- node[above]{Read the grid: 16:00 is free} (7.4,-1.0);
+\draw[umsg] (3.6,-1.6) -- node[above]{Read the grid: 16:00 is free} (7.4,-1.6);
+\draw[umsg] (0,-2.4)   -- node[above]{Confirm 16:00} (7.4,-2.4);
+\draw[umsg] (7.4,-3.0) -- node[above]{INSERT booking (no prior check)} (11.6,-3.0);
+\draw[uret] (11.6,-3.6)-- node[above]{Accepted} (7.4,-3.6);
+\draw[uret] (7.4,-4.2) -- node[above]{Booking confirmed} (0,-4.2);
+\draw[umsg] (3.6,-5.0) -- node[above]{Confirm 16:00} (7.4,-5.0);
+\draw[umsg] (7.4,-5.6) -- node[above]{INSERT booking (no prior check)} (11.6,-5.6);
+\draw[uret] (11.6,-6.2)-- node[above]{SQLSTATE 23P01 --- exclusion violation} (7.4,-6.2);
+\draw[uret] (7.4,-6.8) -- node[above]{``That slot has just been taken''} (3.6,-6.8);
+\draw[umsg] (3.6,-7.5) -- node[above]{Choose another time} (7.4,-7.5);
+\end{tikzpicture}}
+\caption{Sequence diagram of two simultaneous bookings on the same slot}
+\end{figure}
+
+The important message of this diagram is the one that carries the code
+\texttt{SQLSTATE 23P01}. This code is the one returned by PostgreSQL when an
+exclusion constraint is violated. The application did not decide to refuse
+Client~B: it is the database that refused the row, and the application only
+translated this refusal into a message intended for the client.
+
+\section{Class Diagram}
+
+The class diagram presents the static structure of the system: its main
+classes, their attributes, and the associations between them. It also serves as
+the basis for the database schema.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\node[ucls] (user) at (0,3) {\textbf{User}\nodepart{two}
+  +id\\+name\\+email\\+password\_hash\\+locked\_until};
+\node[ucls] (staff) at (5.6,3) {\textbf{StaffMember}\nodepart{two}
+  +id\\+surname\\+forename\\+role\\+active};
+\node[ucls] (coach) at (10.6,3) {\textbf{Coach}\nodepart{two}
+  +id\\+speciality\\+session\_fee\\+active};
+\node[ucls] (client) at (0,-0.4) {\textbf{Client}\nodepart{two}
+  +id\\+surname\\+forename\\+email\\+telephone\\+is\_member\\+member\_until};
+\node[ucls] (booking) at (5.6,-0.9) {\textbf{Booking}\nodepart{two}
+  +id\\+starts\_at\\+ends\_at\\+state\\+rate\_applied\\+held\_until};
+\node[ucls] (court) at (10.6,-0.4) {\textbf{Court}\nodepart{two}
+  +id\\+name\\+surface\\+is\_covered\\+is\_active};
+\node[ucls] (rate) at (2.6,-4.6) {\textbf{Rate}\nodepart{two}
+  +id\\+label\\+applies\_from\\+applies\_to\\+standard\_amount\\+member\_amount\\+valid\_from};
+\node[ucls] (pay) at (8.4,-4.6) {\textbf{Payment}\nodepart{two}
+  +id\\+amount\\+method\\+paid\_at\\+receipt\_number};
+\node[ucls] (block) at (13.6,-2.6) {\textbf{CourtBlock}\nodepart{two}
+  +id\\+starts\_at\\+ends\_at\\+reason};
+\node[ucls] (hours) at (13.6,1.2) {\textbf{OpeningHour}\nodepart{two}
+  +id\\+day\_of\_week\\+opens\_at\\+closes\_at};
+
+\draw[line width=.4pt] (user) -- node[ulabel,above]{0..1} node[ulabel,below]{1} (staff);
+\draw[line width=.4pt] (staff) -- node[ulabel,above]{1} node[ulabel,below]{0..1} (coach);
+\draw[line width=.4pt] (user.south) -- node[ulabel,right]{0..1} (client.north);
+\draw[line width=.4pt] (client.east) -- node[ulabel,above]{1} node[ulabel,below,pos=.85]{*} (booking.west);
+\draw[line width=.4pt] (court.west) -- node[ulabel,above]{1} node[ulabel,below,pos=.85]{*} (booking.east);
+\draw[line width=.4pt] (coach.south) -- node[ulabel,right]{0..1} (booking.north);
+\draw[line width=.4pt] (rate.north) -- node[ulabel,left]{1} (booking.south west);
+\draw[line width=.4pt] (booking.south east) -- node[ulabel,right]{0..1} (pay.north);
+\draw[line width=.4pt] (court.south east) -- node[ulabel,right]{*} (block.north);
+
+\end{tikzpicture}}
+\caption{Class diagram of the platform}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Description of the main classes}
+\begin{tabularx}{\textwidth}{|L{3cm}|X|}
+\hline
+\thead{Class} & \thead{Description} \\ \hline
+User & A sign-in account, belonging to exactly one person: either a client or a member of staff, never both. \\ \hline
+Client & A person who books. Created online at registration or at the desk from a telephone number alone. \\ \hline
+StaffMember & A person employed by the club, with a role: manager, receptionist or coach. \\ \hline
+Coach & A staff member who gives coaching sessions, with a speciality and a session fee. \\ \hline
+Court & One of the four padel courts, with its surface and whether it is covered. \\ \hline
+Booking & One occupation of one court over one period. A coaching session is a booking that carries a coach. \\ \hline
+Rate & A price band in force between two dates, with a standard and a member amount. Never edited in place. \\ \hline
+Payment & Money received at reception against a booking, with a receipt number from a database sequence. \\ \hline
+CourtBlock & A period during which a court is unavailable: maintenance or a private event. \\ \hline
+OpeningHour & The hours the club opens on a given day of the week. \\ \hline
+\end{tabularx}
+\end{table}
+
+The association between \textbf{Booking} and \textbf{Coach} is optional. A
+booking without a coach corresponds to a court rental, and the same booking
+with a coach corresponds to a coaching session. We did not create a second
+class for the coaching sessions, for the reasons explained above.
+
+\section*{Conclusion}
+
+This chapter introduced the key concepts behind the platform and presented its
+conceptual design through UML activity, sequence and class diagrams. These
+models guided the implementation of the application, which is presented in the
+next chapter.
+
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{0.32\textheight}
+\begin{center}
+{\LARGE Chapter 4}\\[18pt]
+{\LARGE Implementation}
+\end{center}
+\cleardoublepage
+\chapter{Implementation}
+
+\section*{Introduction}
+
+This chapter describes how the platform was built. It begins with the
+architecture that holds the whole application together, then presents the tools,
+the technologies and the storage components that were used, and the reasons for
+choosing them. It then describes the implementation of the database and of the
+constraint at its centre, the integration with the club's public site, the
+security and quality measures, and finally the main screens of the finished
+application.
+
+\section{System Architecture: MVC Pattern}
+
+Before presenting the technologies that were chosen, it is useful to look at the
+architecture on which the whole application rests.
+
+The Model--View--Controller pattern is one of the oldest and most widely used
+ways of organising an application that has a user interface. Its principle is a
+separation of responsibilities: the data, the presentation of that data and the
+logic that connects the two are kept apart instead of being mixed in the same
+files. Most web frameworks today are built around this pattern, and Laravel is
+one of them.
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Model:} represents the data of the application and the rules
+        attached to it. In our platform each model corresponds to a table of the
+        database: a court, a booking, a client, a payment.
+  \item \textbf{View:} the part the user actually sees. Here the views are Blade
+        templates that produce the pages of the client area and of the reception
+        screens.
+  \item \textbf{Controller:} receives the request, decides what has to be done,
+        asks the model for what it needs and returns the view. It is the link
+        between the two other parts.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/mvc-pattern.png}
+\caption{Interaction between the three parts of the MVC pattern}
+\end{figure}
+
+In our case a fourth element was added between the controllers and the models: a
+small layer of services. The rules of the club --- how a price is chosen, when a
+cancellation is still free, how long a slot is held --- are written there rather
+than inside the controllers, so that the same rule serves the client area and
+the reception desk without being written twice. The figure below shows how the
+layers are arranged in the finished platform.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.86\textwidth}{!}{%
+\begin{tikzpicture}[node distance=10mm and 12mm]
+\node[ubox] (vit) {Club public site\\(14 static pages)};
+\node[ubox, right=22mm of vit] (cli) {Client area\\(Blade + Bootstrap 5)};
+\node[ubox, right=12mm of cli] (sta) {Reception and management\\(Blade + Bootstrap 5)};
+
+\node[ubox, below=14mm of cli, minimum width=10cm] (rt) {Laravel 13 --- routes, controllers, role middleware};
+\node[ubox, below=10mm of rt, minimum width=10cm] (sv) {Services: availability, booking, payment, reports};
+\node[ubox, below=10mm of sv, minimum width=10cm] (orm) {Eloquent ORM --- models and migrations};
+\node[ubox, below=10mm of orm, minimum width=10cm, fill=umlhead] (db) {PostgreSQL 16 --- schema, constraints, sequences};
+
+\node[ubox, right=16mm of sv, minimum width=2.6cm] (sched) {Scheduler\\(expire holds)};
+\node[ubox, right=16mm of orm, minimum width=2.6cm] (pdf) {PDF generator\\(receipts)};
+
+\draw[uarrow] (vit.east) -- node[ulabel,above]{39 links} (cli.west);
+\draw[uarrow] (cli) -- (rt);
+\draw[uarrow] (sta) -- (rt);
+\draw[uarrow] (rt) -- (sv);
+\draw[uarrow] (sv) -- (orm);
+\draw[uarrow] (orm) -- (db);
+\draw[uarrow] (sched) -- (sv);
+\draw[uarrow] (pdf) -- (orm);
+\end{tikzpicture}}
+\caption{Layered architecture of the platform}
+\end{figure}
+
+The arrow coming from the public site represents the whole of the integration,
+namely the thirty-nine links that were redirected. Everything situated to the
+right of that arrow is the work carried out during this internship.
+
+\section{Software and Development Tools}
+
+The development of the King Padel City platform relied on a small number of
+tools for writing the code, running it locally, and keeping a history of the
+work. They are listed below.
+
+\begin{table}[H]
+\centering
+\caption{Software and development tools}
+\begin{tabularx}{\textwidth}{|L{3.1cm}|C{2.1cm}|X|}
+\hline
+\thead{Environment} & \thead{Logo} & \thead{Description} \\ \hline
+Visual Studio Code & \includegraphics[height=11mm]{figures/logos/vscode.png} &
+Visual Studio Code is a free and extensible code editor developed by Microsoft
+for Windows, Linux and macOS. It offers syntax highlighting, intelligent
+completion, debugging and integrated version control, and it was used to write
+every file of the project. \\ \hline
+Laravel Herd & \includegraphics[height=11mm]{figures/logos/laravel.png} &
+Laravel Herd is a local development environment for PHP applications. It
+provides the PHP runtime, a web server and Composer in a single installation,
+and it served every page of the platform during development at
+\texttt{localhost:8000}. \\ \hline
+Composer & \includegraphics[height=11mm]{figures/logos/composer.png} &
+Composer is the dependency manager of the PHP ecosystem. It installs the
+framework and the libraries a project declares, and it keeps their versions
+recorded so that the same project can be reinstalled identically elsewhere. \\ \hline
+Git & \includegraphics[height=11mm]{figures/logos/git.png} &
+Git is a distributed version control system that records the history of a
+project. Each completed requirement was committed separately, which makes the
+progress of the work readable after the fact. \\ \hline
+GitHub & \includegraphics[height=11mm]{figures/logos/github.png} &
+GitHub is a hosting platform built around Git. It was used to keep a remote copy
+of the repository, so that the work was never held on a single machine. \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Technologies and Frameworks}
+
+The technologies below were selected according to the functional and
+non-functional requirements established in chapter~2, and were used to build the
+server side of the application and its interface.
+
+\begin{table}[H]
+\centering
+\caption{Technologies and frameworks used}
+\begin{tabularx}{\textwidth}{|L{3.1cm}|C{2.1cm}|X|}
+\hline
+\thead{Environment} & \thead{Logo} & \thead{Description} \\ \hline
+PHP 8.5 & \includegraphics[height=11mm]{figures/logos/php.png} &
+PHP is a general-purpose scripting language especially suited to web
+development, in which the code is executed on the server and the result is sent
+to the browser. It is the language in which the whole platform is written. \\ \hline
+Laravel 13 & \includegraphics[height=11mm]{figures/logos/laravel.png} &
+Laravel is an open-source PHP framework that follows the MVC pattern. It brings
+together routing, an object-relational mapper, database migrations, server-side
+validation and protection against cross-site request forgery, which covers
+several of our non-functional requirements without adding further components. \\ \hline
+Blade & \includegraphics[height=11mm]{figures/logos/blade.png} &
+Blade is the templating engine included with Laravel. It allows a page to be
+written as ordinary HTML with a few directives for loops, conditions and
+layouts, and the page is assembled on the server before being sent. \\ \hline
+Bootstrap 5 & \includegraphics[height=11mm]{figures/logos/bootstrap.png} &
+Bootstrap is an open-source CSS framework providing a responsive grid and a set
+of ready-made components. It was used for the layout of every screen, with the
+club's own colours and typefaces applied on top of it. \\ \hline
+Chart.js & \includegraphics[height=11mm]{figures/logos/chartjs.png} &
+Chart.js is an open-source JavaScript library for drawing charts in the browser.
+It produces the occupancy and revenue charts of the management reports from the
+figures computed by the database. \\ \hline
+\end{tabularx}
+\end{table}
+
+\textbf{Why Laravel.} The framework was chosen because it supplies, in one
+open-source package, the components the specification asked for: routing,
+migrations, server-side validation and CSRF protection. Server-rendered Blade
+templates were preferred to a separate front-end application, since the platform
+has only one client and a single codebase was the right scope for the time
+available.
+
+Authentication was written directly on Laravel's own authentication layer rather
+than generated by a starter kit. The available scaffolding ships with a
+different styling system from the one the club's site uses, so its templates
+would have been rewritten in full; writing the four controllers directly gave
+the same result with less to undo, and left the lockout rule easy to add.
+
+\section{Database and Storage Technologies}
+
+The platform has to store bookings that may not collide, payments that must be
+traceable, and receipts that must remain available after the payment. The
+following technologies were used for that purpose.
+
+\begin{table}[H]
+\centering
+\caption{Database and storage technologies}
+\begin{tabularx}{\textwidth}{|L{3.1cm}|C{2.1cm}|X|}
+\hline
+\thead{Environment} & \thead{Logo} & \thead{Description} \\ \hline
+PostgreSQL 16 & \includegraphics[height=11mm]{figures/logos/postgresql.png} &
+PostgreSQL is a powerful open-source object-relational database system, known
+for its reliability and for the range of constraints it can enforce itself. It
+was chosen for one decisive feature, the exclusion constraint described in the
+next section. \\ \hline
+Eloquent ORM & \includegraphics[height=11mm]{figures/logos/laravel.png} &
+Eloquent is the object-relational mapper included with Laravel. Each table is
+represented by a model class, and every query it builds is parameterised, which
+removes the risk of SQL injection that string concatenation would introduce. \\ \hline
+laravel-dompdf & \includegraphics[height=11mm]{figures/logos/pdf.png} &
+The dompdf library, integrated into Laravel by the \texttt{barryvdh} package,
+renders an HTML template as a PDF document. It produces the receipts issued at
+the cash desk, whose numbers come from a database sequence. \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Database Implementation}
+
+The relational schema of chapter~3 was implemented as thirteen versioned
+Laravel migrations. Amounts are stored as \texttt{decimal(10,3)} because the
+Tunisian dinar has three decimal places, and all timestamps that describe a
+booking are stored with their time zone.
+
+\subsection{The Constraint at the Centre of the Project}
+
+The rule that no two live bookings may overlap on the same court is enforced by
+PostgreSQL, as an exclusion constraint:
+
+\begin{quote}\small\ttfamily
+ALTER TABLE bookings ADD CONSTRAINT bookings\_no\_overlap\\
+EXCLUDE USING gist (\\
+\hspace*{1em}court\_id WITH =,\\
+\hspace*{1em}tstzrange(starts\_at, ends\_at) WITH \&\&\\
+)\\
+WHERE (state IN ('held','confirmed','completed'));
+\end{quote}
+
+Read in words: for any two rows on the same court whose state occupies the
+court, their time ranges may not overlap. The \texttt{btree\_gist} extension is
+required, because \texttt{court\_id} is compared with equality --- a B-tree
+operator --- inside an index that also holds a range.
+
+This constraint brings three consequences.
+
+\textbf{The concurrency problem disappears.} No part of the application
+verifies the availability before writing. The booking service inserts the row
+and leaves the database to decide. Two simultaneous requests therefore produce
+one accepted row and one refusal carrying the code \texttt{23P01}, which the
+application translates into a message for the client. There is no longer any
+interval between a verification and a write, since there is no longer any
+verification.
+
+\textbf{Cancelled bookings release their slot automatically.} The
+\texttt{WHERE} clause lists the states that occupy a court. A cancelled or
+expired booking falls outside the constraint, and no additional processing is
+necessary.
+
+\textbf{Coaching sessions obey the same rule.} A coaching session being a row
+of the same table, the same constraint covers it, and a coach cannot receive a
+court that a client already occupies.
+
+This is also the reason why we could not use MySQL, which offers no declarative
+equivalent. With MySQL, the rule would have to be applied by taking an
+exclusive lock on the row of the court inside every booking transaction. This
+solution works, but it places the guarantee back into the code of the
+application, where a single omission is enough to break it.
+
+\subsection{Other Rules Placed in the Database}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item unique indexes on client email and telephone, implementing FR-04-05;
+  \item a check constraint requiring that a booking ends after it starts;
+  \item a check constraint restricting the state column to its six values;
+  \item a sequence supplying receipt numbers, implementing FR-06-04: counting
+        existing rows would repeat a number as soon as two receipts were issued
+        in the same instant;
+  \item foreign keys that restrict the deletion of a court or a client that
+        still has bookings.
+\end{itemize}
+
+\section{Integration with the Club's Public Site}
+
+The club operates a public site of fourteen pages at
+\texttt{kingpadelcity.com}, written in HTML, CSS and JavaScript. Across those
+pages, thirty-nine links invited the visitor to book, and every one of them
+pointed at the rented system.
+
+The integration consists of changing where those links lead. The site keeps its
+pages, its styling and its photographs; only the destination changes.
+
+\begin{table}[H]
+\centering
+\caption{The integration with the public site, stated completely}
+\begin{tabularx}{\textwidth}{|L{5cm}|X|}
+\hline
+\thead{Item} & \thead{Value} \\ \hline
+Pages affected          & 14 \\ \hline
+Links repointed         & 39 \\ \hline
+Previous destination    & \texttt{https://padel.kingpadelcity.com/} \\ \hline
+New destination         & the platform's availability grid \\ \hline
+Changes to page content & none \\ \hline
+\end{tabularx}
+\end{table}
+
+The platform's interface was built on the design tokens read from the site's own
+stylesheets --- the same colours and the same three typefaces --- so that a
+visitor moving from the site to the booking screens does not experience them as
+two different products.
+
+The simplicity of this operation illustrates the argument presented in
+chapter 1. The dependence of the club on the rented system did not rest on a
+technical integration, but only on the destination of thirty-nine links.
+
+\section{Security, Quality and Validation}
+
+\subsection{Security Measures}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item passwords stored as bcrypt hashes, never in recoverable form;
+  \item cross-site request forgery protection on every form that changes data;
+  \item role checks on every route behind the desk, so that a client requesting
+        the planning board, the cash desk or the reports receives status 403;
+  \item an account locked for fifteen minutes after five consecutive failed
+        sign-ins, refused before the password is even compared;
+  \item all database access parameterised through the object-relational mapper,
+        so that no query is assembled by string concatenation.
+\end{itemize}
+
+\subsection{Automated Tests}
+
+The business rules are covered by twenty-three automated tests written with
+Pest, organised in four files.
+
+\begin{table}[H]
+\centering
+\caption{Distribution of the automated tests}
+\begin{tabularx}{\textwidth}{|L{4.2cm}|C{1.4cm}|X|}
+\hline
+\thead{File} & \thead{Tests} & \thead{What it proves} \\ \hline
+BookingRuleTest      & 8 & Overlaps refused, adjacent bookings accepted, cancelled and expired slots released, a hold genuinely holding, a coaching session unable to take an occupied court \\ \hline
+BookingServiceTest   & 7 & Member pricing, the stability of a sold price after a rate change, expired holds, cancellation on both sides of the 24-hour threshold \\ \hline
+ClientAndPaymentTest & 3 & Duplicate prevention on e-mail and telephone, receipt numbers never repeating \\ \hline
+AccessControlTest    & 5 & A client refused the planning board, the cash desk and the reports; a receptionist admitted; a visitor redirected \\ \hline
+\textbf{Total} & \textbf{23} & \\ \hline
+\end{tabularx}
+\end{table}
+
+Two choices concerning the execution of the tests deserve to be mentioned.
+First, the tests are run on a separate PostgreSQL database rather than on an
+SQLite database in memory, which is the usual default. The rule under test is
+an exclusion constraint, and SQLite does not offer one: on SQLite the migration
+would fail and the most important test of the suite could not be written.
+Second, eight of the twenty-three tests write directly into the bookings table,
+without passing through the services or the controllers, because what is tested
+at that point is the constraint itself.
+
+\subsection{Defects Identified and Corrected}
+
+Several defects were found during development and during a review of the code
+once the booking module was complete. They are recorded here because a report
+that states what went wrong is more useful than one that implies nothing did.
+
+\begin{table}[H]
+\centering
+\caption{Defects identified and corrected}
+\small
+\begin{tabularx}{\textwidth}{|C{0.8cm}|L{3.6cm}|X|L{3.4cm}|}
+\hline
+\thead{No.} & \thead{Defect} & \thead{Consequence} & \thead{Correction} \\ \hline
+1 & The booking endpoint validated only the court and the duration & A request sent outside the interface could book a court at four in the morning, or on a past date, because the grid was the only thing preventing it & Opening hours, the past, the booking horizon and the half-hour boundary are re-checked on the server before any write \\ \hline
+2 & Confirmation raised its exception from inside its own transaction & When a hold had expired, the expiry was written and then rolled back by the exception, so the client was told the slot was released while the database still held it & The outcome is returned from the transaction and the exception raised outside it \\ \hline
+3 & A missing price band priced a booking at zero & The court was sold for nothing, and the fault would have surfaced only in the revenue report & The booking is refused and the configuration fault reported \\ \hline
+4 & The dashboard was not scoped by role & A client could see other clients' names and the club's daily takings & The role decides which query runs, so data a client may not see is never loaded \\ \hline
+5 & Past slots were drawn in the same colour as free slots & A user could not tell which slots were genuinely bookable & Past slots are given their own greyed style \\ \hline
+6 & The default test database was SQLite in memory & The migration carrying the exclusion constraint cannot run there, so the central rule would have been untested & The suite runs against a separate PostgreSQL database \\ \hline
+\end{tabularx}
+\end{table}
+
+Defects 1 and 2 are the most instructive. The first shows that an interface
+which prevents an error does not replace a system which refuses it. The second
+shows that a transaction cancels everything it contains, including the part
+that was meant to be kept.
+
+\section{User Interfaces}
+
+This section presents the main screens of the platform. All interface wording
+is in French, because the club and its public site are French-speaking.
+
+\subsection{The Public Site Linked to the Platform}
+
+The club's public site is the entry point. Every \textit{Réserver} button on its
+fourteen pages now opens the availability grid of the platform.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-01-site-vitrine.jpg}
+\caption{Home page of the club's public site, whose booking buttons now lead to
+the platform}
+\end{figure}
+
+\subsection{Sign-in Page}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/4-02-connexion.jpg}
+\caption{Sign-in page, shared by clients and by the staff}
+\end{figure}
+
+\subsection{Registration Page}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/4-03-inscription.jpg}
+\caption{Registration page: the e-mail address and the telephone number are both
+checked for duplicates}
+\end{figure}
+
+\subsection{Client Dashboard}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-04-tableau-bord-client.jpg}
+\caption{Client dashboard: sessions played, cancellations used, membership state
+and the list of personal bookings}
+\end{figure}
+
+\subsection{Availability Grid}
+
+The availability grid is the central screen of the platform. The four courts are
+the columns, the half-hours run down the side, and each slot is drawn in the
+style of its state: free, held, booked, blocked or past.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-05-disponibilites.jpg}
+\caption{Court availability grid for a chosen date and duration}
+\end{figure}
+
+\subsection{Booking Summary and Ten-Minute Hold}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-06-confirmation-attente.jpg}
+\caption{Booking summary with the countdown of the ten-minute hold}
+\end{figure}
+
+\subsection{Confirmed Booking}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-07-reservation-confirmee.jpg}
+\caption{Confirmed booking, with the amount payable at reception and the
+cancellation rule}
+\end{figure}
+
+\subsection{Refusal of a Slot Already Taken}
+
+This screen is the visible result of the constraint described in
+section~4.5. Two sessions were opened on the same free slot; the first booking
+was accepted, and the second received the message below, produced by the
+database refusal carrying SQLSTATE \texttt{23P01}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-08-creneau-deja-pris.jpg}
+\caption{A slot refused because the database rejected the overlap}
+\end{figure}
+
+\subsection{Reception Dashboard}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-09-tableau-bord-reception.jpg}
+\caption{Reception dashboard: the day's bookings, the clients and the takings}
+\end{figure}
+
+\subsection{Reception Planning Board}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-10-planning-reception.jpg}
+\caption{Reception planning board: the current day across all four courts}
+\end{figure}
+
+\subsection{Walk-in Booking at the Desk}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-11-client-au-comptoir.jpg}
+\caption{Walk-in booking opened from a free slot: a name and a telephone number
+are enough, and a known number reuses the existing client}
+\end{figure}
+
+\subsection{Cash Desk}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-12-caisse-du-jour.jpg}
+\caption{Cash desk: the day's takings totalled by payment method, with receipt
+numbers drawn from a database sequence}
+\end{figure}
+
+\subsection{Management Reports}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-13-rapports-gestion.jpg}
+\caption{Management reports: occupancy per court and weekly revenue, each
+produced by a single SQL statement executed by PostgreSQL}
+\end{figure}
+
+\section*{Conclusion}
+
+This chapter described the architecture of the platform and the MVC pattern on
+which it rests, the tools, technologies and storage components selected and the
+reasons for selecting them, the implementation of the database and the
+constraint at its centre, the integration with the club's public site, the
+security and quality measures together with the automated tests and the defects
+corrected, and the main screens of the finished application.
+
+\cleardoublepage
+% ============================== CONCLUSION ==============================
+\chapter*{General Conclusion and Perspectives}
+\addcontentsline{toc}{chapter}{General Conclusion and Perspectives}
+
+This internship concerned the design and development of a booking and
+management platform for King Padel City, a padel complex whose courts were sold
+through a rented system that the club neither owned nor could question.
+
+The work delivered a platform that the club owns. It shows availability across
+the four courts, takes bookings and coaching sessions, holds a slot while a
+client completes a form, records walk-in clients and payments at the desk,
+blocks courts for maintenance, and produces the occupancy, revenue and
+client-activity reports the club had never had. It is linked to the club's
+existing public site by repointing the thirty-nine booking links that formerly
+led elsewhere.
+
+The principal decision of the project concerned the place where the rule
+preventing double booking should be applied. Placed in the code of the
+application, this rule holds until two clients book the same slot at the same
+moment, which is the situation in which it is most needed. Placed in the
+database in the form of an exclusion constraint, it holds in every case, and
+the application has only to explain the refusal to the client. This decision
+determined the choice of PostgreSQL, the structure of the bookings table, the
+decision to store the coaching sessions in the same table as the court
+bookings, and the manner in which the tests were written.
+
+\section*{What Was Achieved}
+\addcontentsline{toc}{section}{What Was Achieved}
+
+Four of the eight specified modules were implemented within the period
+available, and two others are partially covered by the data model. The table
+below states the position plainly, because a report that names its own
+boundaries is more credible than one that implies there are none.
+
+\begin{table}[htbp]
+\centering
+\caption{Implementation status by module}
+\begin{tabularx}{\textwidth}{|C{1.3cm}|L{4cm}|X|}
+\hline
+\thead{Module} & \thead{Name} & \thead{Status} \\ \hline
+01 & Accounts and access & Implemented: registration, sign-in, password reset, three roles, lockout after repeated failures \\ \hline
+02 & Court booking & Implemented: availability grid, ten-minute hold, confirmation, cancellation, reception planning board, walk-in booking, court blocking, attendance marking \\ \hline
+06 & Payments & Implemented: payment at reception, sequential receipt numbers, printable receipt, daily takings, outstanding amounts \\ \hline
+07 & Reports & Implemented: occupancy, revenue by week, client activity \\ \hline
+03 & Coaching & Partial: coaching sessions are modelled, priced, scheduled and displayed throughout; the dedicated coach screens were not built \\ \hline
+04 & Clients & Partial: client records, membership and duplicate prevention are enforced by the database; the administrative client screens were not built \\ \hline
+05 & Events and corporate & Not implemented: the tables exist and the four enquiry forms on the public site remain connected to the club's existing mail handler \\ \hline
+08 & Administration & Not implemented: courts, rates and opening hours are managed through seeders and the database \\ \hline
+\end{tabularx}
+\end{table}
+
+Three further limits should be stated. The platform was not deployed to a
+public server: it runs on a development machine and was demonstrated there,
+deployment having been judged a poorer use of the remaining time than the
+correctness of the booking rule. The data used throughout is demonstration
+data: the four courts, the opening hours and the price bands reflect the club,
+but the clients and bookings were generated, and no figure in chapter~4
+describes real trading. And concurrency was proved rather than load-tested: the
+exclusion constraint is demonstrated by automated tests and by two browser
+sessions competing for the same slot, but the platform has not been subjected
+to the fifty simultaneous users named in the capacity requirement.
+
+\section*{Lessons Drawn}
+\addcontentsline{toc}{section}{Lessons Drawn}
+
+This internship allowed me to measure the distance between a subject as it is
+taught and the same subject as it is applied. Normalisation, transactional
+isolation and UML modelling were all covered during the programme. What I
+discovered is that the most interesting decisions appear where the theoretical
+answer and the practical answer differ. The duplication of the price on the
+booking is the clearest example, and the absence of any verification of
+availability before the write is the most surprising.
+
+The defects provided a second lesson. Two of the six corresponded to cases
+where the system appeared to work correctly but did not: an endpoint that
+trusted the interface, and a transaction that cancelled the very record it was
+meant to keep. Neither of the two would have been discovered by using the
+application. I found them by rereading the code and by writing tests on the
+rules rather than on the screens.
+
+\section*{Perspectives}
+\addcontentsline{toc}{section}{Perspectives}
+
+Several extensions follow naturally from the foundation established here:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item completion of the remaining modules --- coaching screens, client
+        administration, the events pipeline, and the administration of courts,
+        hours and rates;
+  \item connection of the four enquiry forms on the public site to the
+        \texttt{enquiries} table, which already exists;
+  \item deployment to a public server, with the booking links repointed from
+        the development address to the platform's own domain;
+  \item online payment, should the club wish to accept it, with the booking
+        lifecycle adapted accordingly;
+  \item a study of demand by time band, of use in setting prices;
+  \item segmentation of clients by frequency and value, and identification of
+        those at risk of lapsing, using the classification and clustering
+        methods covered in the programme;
+  \item extension of the booking model to the complex's other activities ---
+        wellness, studio and kids club --- which the architecture allows, since
+        a booking is an occupation of a resource and nothing in it is specific
+        to a court;
+  \item a client mobile application consuming the same business logic through
+        an interface contract, without duplication of the rules.
+\end{itemize}
+
+\cleardoublepage
+
+% ============================== WEBOGRAPHY ==============================
+\chapter*{Webography}
+\addcontentsline{toc}{chapter}{Webography}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt,label={[\arabic*]}]
+\item Laravel Documentation. \url{https://laravel.com/docs} --- accessed \rule{2.4cm}{0.4pt}
+\item Laravel Authentication. \url{https://laravel.com/docs/authentication} --- accessed \rule{2.4cm}{0.4pt}
+\item Laravel Eloquent ORM. \url{https://laravel.com/docs/eloquent} --- accessed \rule{2.4cm}{0.4pt}
+\item Laravel Migrations. \url{https://laravel.com/docs/migrations} --- accessed \rule{2.4cm}{0.4pt}
+\item PostgreSQL Documentation. \url{https://www.postgresql.org/docs/} --- accessed \rule{2.4cm}{0.4pt}
+\item PostgreSQL, Constraints. \url{https://www.postgresql.org/docs/current/ddl-constraints.html} --- accessed \rule{2.4cm}{0.4pt}
+\item PostgreSQL, Range Types. \url{https://www.postgresql.org/docs/current/rangetypes.html} --- accessed \rule{2.4cm}{0.4pt}
+\item PostgreSQL, btree\_gist. \url{https://www.postgresql.org/docs/current/btree-gist.html} --- accessed \rule{2.4cm}{0.4pt}
+\item PostgreSQL, Transaction Isolation. \url{https://www.postgresql.org/docs/current/transaction-iso.html} --- accessed \rule{2.4cm}{0.4pt}
+\item PostgreSQL, Error Codes. \url{https://www.postgresql.org/docs/current/errcodes-appendix.html} --- accessed \rule{2.4cm}{0.4pt}
+\item Bootstrap Documentation. \url{https://getbootstrap.com/docs/} --- accessed \rule{2.4cm}{0.4pt}
+\item spatie/laravel-permission. \url{https://spatie.be/docs/laravel-permission} --- accessed \rule{2.4cm}{0.4pt}
+\item laravel-dompdf. \url{https://github.com/barryvdh/laravel-dompdf} --- accessed \rule{2.4cm}{0.4pt}
+\item Chart.js Documentation. \url{https://www.chartjs.org/docs/} --- accessed \rule{2.4cm}{0.4pt}
+\item Pest Testing Framework. \url{https://pestphp.com/docs} --- accessed \rule{2.4cm}{0.4pt}
+\item Laravel Herd. \url{https://herd.laravel.com} --- accessed \rule{2.4cm}{0.4pt}
+\item pgAdmin. \url{https://www.pgadmin.org/docs/} --- accessed \rule{2.4cm}{0.4pt}
+\item UML Specification, Object Management Group. \url{https://www.omg.org/spec/UML/} --- accessed \rule{2.4cm}{0.4pt}
+\item Kanban Method. \url{https://kanbanize.com/kanban-resources} --- accessed \rule{2.4cm}{0.4pt}
+\item Playtomic. \url{https://playtomic.io} --- accessed \rule{2.4cm}{0.4pt}
+\item Matchi. \url{https://www.matchi.se} --- accessed \rule{2.4cm}{0.4pt}
+\item Anybuddy. \url{https://www.anybuddyapp.com} --- accessed \rule{2.4cm}{0.4pt}
+\item King Padel City. \url{https://kingpadelcity.com} --- accessed \rule{2.4cm}{0.4pt}
+\item GCS Holding. \url{https://gcsholding.com.tn} --- accessed \rule{2.4cm}{0.4pt}
+\end{enumerate}
+
+\end{document}
