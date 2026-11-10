@@ -25,6 +25,17 @@
                 @endforeach
             </select>
         </div>
+        <div>
+            <label for="coach_id" class="form-label small mb-1">Coach</label>
+            <select id="coach_id" name="coach_id" class="form-select" style="min-width:200px">
+                <option value="">Sans coach — location simple</option>
+                @foreach ($coaches as $coach)
+                    <option value="{{ $coach->id }}" @selected($coachId === $coach->id)>
+                        {{ $coach->full_name }}@if ($coach->speciality) — {{ $coach->speciality }}@endif
+                    </option>
+                @endforeach
+            </select>
+        </div>
         <button class="btn btn-kpc-outline">Afficher</button>
     </form>
 </div>
@@ -69,6 +80,9 @@
                                         <input type="hidden" name="court_id" value="{{ $row['court']->id }}">
                                         <input type="hidden" name="starts_at" value="{{ $time->toDateTimeString() }}">
                                         <input type="hidden" name="duration" value="{{ $duration }}">
+                                        @if ($coachId)
+                                            <input type="hidden" name="coach_id" value="{{ $coachId }}">
+                                        @endif
                                         <button type="submit"
                                                 class="slot slot-free border-0 w-100"
                                                 title="Réserver {{ $row['court']->name }} à {{ $key }}">

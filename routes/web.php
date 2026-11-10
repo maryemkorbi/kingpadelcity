@@ -4,8 +4,10 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ClientController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PlanningController;
@@ -79,6 +81,27 @@ Route::middleware(['auth', 'role:receptionniste|gerant'])->group(function () {
     Route::post('/caisse/reservation/{booking}', [PaymentController::class, 'store'])->name('payments.store');
     Route::get('/caisse/recu/{payment}', [PaymentController::class, 'receipt'])->name('payments.receipt');
 
+    /* ---- Module 04 : fiches clients ------------------------------------ */
+    Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
+    Route::get('/clients/{client}', [ClientController::class, 'show'])->name('clients.show');
+    Route::patch('/clients/{client}/adhesion', [ClientController::class, 'updateMembership'])->name('clients.membership');
+
     /* ---- Module 07 : rapports ------------------------------------------ */
     Route::get('/rapports', ReportController::class)->name('reports');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Administration — manager only
+|--------------------------------------------------------------------------
+| Reference data belongs to the manager: a receptionist may use the courts
+| and the prices, but may not change them.
+*/
+
+Route::middleware(['auth', 'role:gerant'])->group(function () {
+    Route::get('/administration', [AdminController::class, 'index'])->name('admin');
+    Route::patch('/administration/terrains/{court}', [AdminController::class, 'updateCourt'])->name('admin.courts.update');
+    Route::post('/administration/tarifs', [AdminController::class, 'storeRate'])->name('admin.rates.store');
+    Route::patch('/administration/horaires', [AdminController::class, 'updateHours'])->name('admin.hours.update');
+    Route::patch('/administration/personnel/{staff}', [AdminController::class, 'toggleStaff'])->name('admin.staff.toggle');
 });
