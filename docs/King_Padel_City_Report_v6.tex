@@ -2110,6 +2110,77 @@ numbers drawn from a database sequence}
 produced by a single SQL statement executed by PostgreSQL}
 \end{figure}
 
+\subsection{Booking a Coaching Session}
+
+A coaching session is booked through the same grid. The client chooses a coach
+before choosing a slot, and the chosen coach travels with the booking. Nothing
+else in the booking path changes, which is the practical benefit of keeping one
+bookings table: the session is protected by the same constraint as any court
+rental.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-20-coaching-disponibilites.jpg}
+\caption{Choosing a coach before selecting a slot on the availability grid}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-21-coaching-confirmee.jpg}
+\caption{A confirmed coaching session: the session fee is added to the price of
+the court}
+\end{figure}
+
+\subsection{Client Records}
+
+The desk finds a client by name, telephone or e-mail, and reads their history
+before answering a question at the counter.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-18-clients-liste.jpg}
+\caption{Client records, searchable by name, telephone or e-mail}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-19-client-fiche.jpg}
+\caption{A client record: contact details, membership, forthcoming bookings and
+past sessions with their receipt numbers}
+\end{figure}
+
+\subsection{Administration}
+
+The reference data of the club belongs to the manager. A receptionist uses the
+courts and the prices but may not change them, which is why these four screens
+sit behind the manager role alone.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-14-administration-terrains.jpg}
+\caption{Administration: the courts, their surface and whether they are covered}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-15-administration-tarifs.jpg}
+\caption{Administration: the price bands. A change creates a new band from a
+chosen date, so that bookings already sold keep the price applied to them}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-16-administration-horaires.jpg}
+\caption{Administration: the opening hours, read both by the availability grid
+and by the server-side check}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/4-17-administration-personnel.jpg}
+\caption{Administration: the staff, their roles and the coaches' session fees}
+\end{figure}
+
 \section*{Conclusion}
 
 This chapter described the architecture of the platform and the MVC pattern on
@@ -2149,10 +2220,10 @@ bookings, and the manner in which the tests were written.
 \section*{What Was Achieved}
 \addcontentsline{toc}{section}{What Was Achieved}
 
-Four of the eight specified modules were implemented within the period
-available, and two others are partially covered by the data model. The table
-below states the position plainly, because a report that names its own
-boundaries is more credible than one that implies there are none.
+Seven of the eight specified modules were implemented within the period
+available. The table below states the position plainly, because a report that
+names its own boundaries is more credible than one that implies there are
+none.
 
 \begin{table}[htbp]
 \centering
@@ -2164,12 +2235,17 @@ boundaries is more credible than one that implies there are none.
 02 & Court booking & Implemented: availability grid, ten-minute hold, confirmation, cancellation, reception planning board, walk-in booking, court blocking, attendance marking \\ \hline
 06 & Payments & Implemented: payment at reception, sequential receipt numbers, printable receipt, daily takings, outstanding amounts \\ \hline
 07 & Reports & Implemented: occupancy, revenue by week, client activity \\ \hline
-03 & Coaching & Partial: coaching sessions are modelled, priced, scheduled and displayed throughout; the dedicated coach screens were not built \\ \hline
-04 & Clients & Partial: client records, membership and duplicate prevention are enforced by the database; the administrative client screens were not built \\ \hline
+03 & Coaching & Implemented: a coach is chosen on the availability grid, the session fee is added to the court price, and the session occupies the court under the same constraint as any other booking \\ \hline
+04 & Clients & Implemented: searchable client records, booking history, receipts and membership, with duplicate prevention enforced by unique indexes in the database \\ \hline
+08 & Administration & Implemented: courts, price bands, opening hours and staff, reserved to the manager; a price change creates a new band rather than editing the old one \\ \hline
 05 & Events and corporate & Not implemented: the tables exist and the four enquiry forms on the public site remain connected to the club's existing mail handler \\ \hline
-08 & Administration & Not implemented: courts, rates and opening hours are managed through seeders and the database \\ \hline
 \end{tabularx}
 \end{table}
+
+One module therefore remains outside the delivered platform, together with the
+sending of e-mail: confirmation and password-reset messages are written to the
+application log rather than despatched, the club's mail service not having been
+connected during the internship.
 
 Three further limits should be stated. The platform was not deployed to a
 public server: it runs on a development machine and was demonstrated there,
