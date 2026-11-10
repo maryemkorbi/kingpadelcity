@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\Roles;
 use App\Models\Coach;
 use App\Models\StaffMember;
 use App\Models\User;
@@ -19,11 +20,11 @@ class StaffSeeder extends Seeder
     public function run(): void
     {
         $people = [
-            ['Snoussi', 'Ghaith',  'gerant',         'gerant@kingpadelcity.test',        RoleSeeder::MANAGER],
-            ['Ben Ali', 'Sarra',   'receptionniste', 'reception1@kingpadelcity.test',    RoleSeeder::RECEPTIONIST],
-            ['Trabelsi','Oussama', 'receptionniste', 'reception2@kingpadelcity.test',    RoleSeeder::RECEPTIONIST],
-            ['Jebali',  'Mehdi',   'coach',          'coach1@kingpadelcity.test',        RoleSeeder::RECEPTIONIST],
-            ['Gharbi',  'Nour',    'coach',          'coach2@kingpadelcity.test',        RoleSeeder::RECEPTIONIST],
+            ['Snoussi', 'Ghaith',  'gerant',         'gerant@kingpadelcity.test',        Roles::MANAGER],
+            ['Ben Ali', 'Sarra',   'receptionniste', 'reception1@kingpadelcity.test',    Roles::RECEPTIONIST],
+            ['Trabelsi','Oussama', 'receptionniste', 'reception2@kingpadelcity.test',    Roles::RECEPTIONIST],
+            ['Jebali',  'Mehdi',   'coach',          'coach1@kingpadelcity.test',        Roles::RECEPTIONIST],
+            ['Gharbi',  'Nour',    'coach',          'coach2@kingpadelcity.test',        Roles::RECEPTIONIST],
         ];
 
         foreach ($people as [$surname, $forename, $role, $email, $appRole]) {

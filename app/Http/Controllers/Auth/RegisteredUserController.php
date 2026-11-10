@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\User;
-use Database\Seeders\RoleSeeder;
+use App\Support\Roles;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -64,7 +64,7 @@ class RegisteredUserController extends Controller
                 'client_id' => $client->id,
             ]);
 
-            $user->assignRole(RoleSeeder::CLIENT);
+            $user->assignRole(Roles::CLIENT);
 
             return $user;
         });

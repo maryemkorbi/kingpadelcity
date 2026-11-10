@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\Roles;
 use App\Models\Client;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -57,7 +58,7 @@ class ClientSeeder extends Seeder
                         'client_id' => $client->id,
                     ]
                 );
-                $user->syncRoles([RoleSeeder::CLIENT]);
+                $user->syncRoles([Roles::CLIENT]);
             }
         }
     }

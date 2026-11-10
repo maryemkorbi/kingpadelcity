@@ -1,8 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// A hold lasts ten minutes. Checking every minute keeps the grid honest
+// without putting any real load on the database.
+Schedule::command('bookings:expire-holds')->everyMinute();

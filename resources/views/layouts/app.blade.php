@@ -18,6 +18,18 @@
                         {{ __('kpc.nav.dashboard') }}
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link @yield('nav-booking')" href="{{ route('availability') }}">
+                        {{ __('kpc.nav.booking') }}
+                    </a>
+                </li>
+                @if (auth()->user()->client_id)
+                    <li class="nav-item">
+                        <a class="nav-link @yield('nav-mine')" href="{{ route('bookings.index') }}">
+                            Mes réservations
+                        </a>
+                    </li>
+                @endif
             </ul>
 
             <ul class="navbar-nav">

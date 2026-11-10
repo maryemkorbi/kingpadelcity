@@ -4,6 +4,8 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\AvailabilityController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -41,4 +43,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/deconnexion', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
     Route::get('/tableau-de-bord', DashboardController::class)->name('dashboard');
+
+    /* ---- Module 02 : reservation de terrain ---------------------------- */
+
+    Route::get('/disponibilites', AvailabilityController::class)->name('availability');
+
+    Route::get('/mes-reservations', [BookingController::class, 'index'])->name('bookings.index');
+    Route::post('/reservations/attente', [BookingController::class, 'hold'])->name('bookings.hold');
+    Route::get('/reservations/{booking}/confirmer', [BookingController::class, 'confirmForm'])->name('bookings.confirm');
+    Route::post('/reservations/{booking}/confirmer', [BookingController::class, 'confirm'])->name('bookings.confirm.store');
+    Route::get('/reservations/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+    Route::delete('/reservations/{booking}', [BookingController::class, 'cancel'])->name('bookings.cancel');
 });

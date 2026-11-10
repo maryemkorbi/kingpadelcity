@@ -1,0 +1,181 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Booking;
+use App\Models\Court;
+use App\Models\CourtBlock;
+use App\Models\OpeningHour;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+
+/**
+ * Works out what is free, held, booked, blocked or closed on a given day.
+ *
+ * The grid is a view of the data, never the authority on it. A slot shown as
+ * free here may be taken a second later; the exclusion constraint on
+ * `bookings` is what finally decides. This class exists so that a client is
+ * rarely shown a slot they cannot have, not so that the rule is enforced here.
+ */
+class AvailabilityService
+{
+    /** The grid is drawn in half-hour rows. */
+    public const SLOT_MINUTES = 30;
+
+    /** Durations a client may book. */
+    public const DURATIONS = [60, 90, 120];
+
+    public const STATE_FREE    = 'free';
+    public const STATE_HELD    = 'held';
+    public const STATE_BOOKED  = 'booked';
+    public const STATE_BLOCKED = 'blocked';
+    public const STATE_CLOSED  = 'closed';
+    public const STATE_PAST    = 'past';
+
+    public function grid(Carbon $date, int $durationMinutes = 90): array
+    {
+        $hours = OpeningHour::where('day_of_week', $date->dayOfWeek)->first();
+
+        if (! $hours || $hours->is_closed) {
+            return ['times' => [], 'courts' => [], 'closed' => true];
+        }
+
+        $times  = $this->slotTimes($date, $hours->opens_at, $hours->closes_at);
+        $courts = Court::active()->get();
+
+        $bookings = Booking::live()
+            ->whereDate('starts_at', $date->toDateString())
+            ->with(['client', 'coach.staffMember'])
+            ->get()
+            ->groupBy('court_id');
+
+        $blocks = CourtBlock::whereDate('starts_at', $date->toDateString())
+            ->get()
+            ->groupBy('court_id');
+
+        $closesAt = $date->copy()->setTimeFromTimeString($hours->closes_at);
+
+        $rows = [];
+
+        foreach ($courts as $court) {
+            $cells = [];
+
+            foreach ($times as $slotStart) {
+                $slotEnd = $slotStart->copy()->addMinutes(self::SLOT_MINUTES);
+
+                $cells[$slotStart->format('H:i')] = $this->cellFor(
+                    $slotStart,
+                    $slotEnd,
+                    $closesAt,
+                    $durationMinutes,
+                    $bookings->get($court->id, collect()),
+                    $blocks->get($court->id, collect()),
+                );
+            }
+
+            $rows[] = ['court' => $court, 'cells' => $cells];
+        }
+
+        return ['times' => $times, 'courts' => $rows, 'closed' => false];
+    }
+
+    /**
+     * Is a booking of this length, starting here, entirely free? Used before a
+     * hold is attempted, and for deciding whether a cell can be clicked.
+     */
+    public function isBookable(int $courtId, Carbon $startsAt, int $durationMinutes): bool
+    {
+        $endsAt = $startsAt->copy()->addMinutes($durationMinutes);
+
+        $hours = OpeningHour::where('day_of_week', $startsAt->dayOfWeek)->first();
+
+        if (! $hours || $hours->is_closed) {
+            return false;
+        }
+
+        $opensAt  = $startsAt->copy()->setTimeFromTimeString($hours->opens_at);
+        $closesAt = $startsAt->copy()->setTimeFromTimeString($hours->closes_at);
+
+        if ($startsAt->lt($opensAt) || $endsAt->gt($closesAt) || $startsAt->isPast()) {
+            return false;
+        }
+
+        $overlapping = Booking::live()
+            ->where('court_id', $courtId)
+            ->where('starts_at', '<', $endsAt)
+            ->where('ends_at', '>', $startsAt)
+            ->exists();
+
+        $blocked = CourtBlock::where('court_id', $courtId)
+            ->where('starts_at', '<', $endsAt)
+            ->where('ends_at', '>', $startsAt)
+            ->exists();
+
+        return ! $overlapping && ! $blocked;
+    }
+
+    /** @return Carbon[] */
+    private function slotTimes(Carbon $date, string $opensAt, string $closesAt): array
+    {
+        $cursor = $date->copy()->setTimeFromTimeString($opensAt);
+        $end    = $date->copy()->setTimeFromTimeString($closesAt);
+        $times  = [];
+
+        while ($cursor->lt($end)) {
+            $times[] = $cursor->copy();
+            $cursor->addMinutes(self::SLOT_MINUTES);
+        }
+
+        return $times;
+    }
+
+    private function cellFor(
+        Carbon $slotStart,
+        Carbon $slotEnd,
+        Carbon $closesAt,
+        int $durationMinutes,
+        Collection $bookings,
+        Collection $blocks,
+    ): array {
+        $booking = $bookings->first(
+            fn (Booking $b) => $b->starts_at->lt($slotEnd) && $b->ends_at->gt($slotStart)
+        );
+
+        if ($booking) {
+            return [
+                'state'    => $booking->state === Booking::STATE_HELD ? self::STATE_HELD : self::STATE_BOOKED,
+                'bookable' => false,
+                'label'    => $booking->state === Booking::STATE_HELD
+                    ? __('kpc.states.held')
+                    : $booking->client?->full_name,
+                'booking'  => $booking,
+            ];
+        }
+
+        $block = $blocks->first(
+            fn (CourtBlock $b) => $b->starts_at->lt($slotEnd) && $b->ends_at->gt($slotStart)
+        );
+
+        if ($block) {
+            return ['state' => self::STATE_BLOCKED, 'bookable' => false, 'label' => $block->reason];
+        }
+
+        if ($slotStart->isPast()) {
+            return ['state' => self::STATE_PAST, 'bookable' => false, 'label' => null];
+        }
+
+        // Free, but a booking of the chosen length may not fit before closing
+        // or may run into a booking further down the column.
+        $wouldEnd = $slotStart->copy()->addMinutes($durationMinutes);
+
+        $fits = $wouldEnd->lte($closesAt)
+            && ! $bookings->contains(fn (Booking $b) => $b->starts_at->lt($wouldEnd) && $b->ends_at->gt($slotStart))
+            && ! $blocks->contains(fn (CourtBlock $b) => $b->starts_at->lt($wouldEnd) && $b->ends_at->gt($slotStart));
+
+        return [
+            'state'    => self::STATE_FREE,
+            'bookable' => $fits,
+            'label'    => null,
+        ];
+    }
+}
