@@ -1,0 +1,115 @@
+/* King Padel City — design tokens taken from the club's public site,
+   so the platform and the site read as one brand. */
+:root {
+  --kpc-ink:        #0d0d0d;
+  --kpc-cream:      #f4f0e8;
+  --kpc-gold:       #c8a84b;
+  --kpc-gold-light: #e2c878;
+  --kpc-forest:     #1e3a2f;
+  --kpc-forest-mid: #2d5240;
+  --kpc-forest-lt:  #3d6e52;
+  --kpc-muted:      #888;
+  --kpc-border:     rgba(200, 168, 75, 0.25);
+}
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--kpc-cream);
+  color: var(--kpc-ink);
+}
+
+h1, h2, h3, .kpc-display {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: .04em;
+}
+
+.kpc-serif { font-family: 'DM Serif Display', Georgia, serif; }
+
+/* ---- navigation -------------------------------------------------------- */
+.kpc-navbar {
+  background: var(--kpc-forest);
+  border-bottom: 2px solid var(--kpc-gold);
+}
+.kpc-navbar .navbar-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: .08em;
+  color: var(--kpc-gold-light);
+}
+.kpc-navbar .nav-link { color: var(--kpc-cream); font-weight: 500; }
+.kpc-navbar .nav-link:hover,
+.kpc-navbar .nav-link.active { color: var(--kpc-gold-light); }
+
+/* ---- buttons ----------------------------------------------------------- */
+.btn-kpc {
+  background: var(--kpc-gold);
+  border: none;
+  color: var(--kpc-ink);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.btn-kpc:hover { background: var(--kpc-gold-light); color: var(--kpc-ink); }
+
+.btn-kpc-outline {
+  border: 1px solid var(--kpc-forest);
+  color: var(--kpc-forest);
+  font-weight: 500;
+  background: transparent;
+}
+.btn-kpc-outline:hover { background: var(--kpc-forest); color: var(--kpc-cream); }
+
+/* ---- cards ------------------------------------------------------------- */
+.kpc-card {
+  background: #fff;
+  border: 1px solid var(--kpc-border);
+  border-radius: .5rem;
+  box-shadow: 0 1px 3px rgba(13, 13, 13, .06);
+}
+.kpc-card-header {
+  background: var(--kpc-forest);
+  color: var(--kpc-cream);
+  border-radius: .5rem .5rem 0 0;
+  padding: .75rem 1.25rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: .05em;
+}
+
+/* ---- authentication pages ---------------------------------------------- */
+.kpc-auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, var(--kpc-forest) 0%, var(--kpc-forest-lt) 100%);
+  padding: 2rem 1rem;
+}
+.kpc-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--kpc-cream);
+  border-radius: .75rem;
+  border-top: 4px solid var(--kpc-gold);
+  padding: 2.25rem;
+}
+.kpc-auth-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: .06em;
+  color: var(--kpc-forest);
+  margin-bottom: .25rem;
+}
+
+/* ---- availability grid states ------------------------------------------ */
+.slot            { border: 1px solid var(--kpc-border); height: 38px; cursor: pointer; }
+.slot-free       { background: #ffffff; }
+.slot-free:hover { background: var(--kpc-gold-light); }
+.slot-held       { background: #f3e2b5; cursor: not-allowed; }
+.slot-booked     { background: var(--kpc-forest-mid); color: var(--kpc-cream); cursor: not-allowed; }
+.slot-blocked    { background: #d8d4cc; color: var(--kpc-muted); cursor: not-allowed; }
+.slot-closed     { background: #ece8e0; cursor: not-allowed; }
+
+.table thead th { background: var(--kpc-forest); color: var(--kpc-cream); font-weight: 500; }
+
+.badge-kpc-gold   { background: var(--kpc-gold);   color: var(--kpc-ink); }
+.badge-kpc-forest { background: var(--kpc-forest); color: var(--kpc-cream); }
