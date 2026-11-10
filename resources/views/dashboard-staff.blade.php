@@ -36,6 +36,12 @@
     </div>
 </div>
 
+@if ($unpaid > 0)
+    <div class="alert alert-warning">
+        <strong>{{ $unpaid }}</strong> séance(s) terminée(s) sans paiement enregistré.
+    </div>
+@endif
+
 <div class="kpc-card">
     <div class="kpc-card-header">Prochaines réservations</div>
     <div class="table-responsive">
