@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
@@ -31,16 +32,40 @@ class RegisteredUserController extends Controller
             'password'  => ['required', 'confirmed', Password::min(8)],
         ]);
 
+        $data['telephone'] = Client::normalizeTelephone($data['telephone']);
+
         $user = DB::transaction(function () use ($data) {
             /*
              * FR-04-04 — a client booked at the desk by telephone alone must
              * become the same record when that person later registers online,
-             * not a second one. So we look for an existing client on either
-             * identifier before creating anything.
+             * not a second one. So we look for an existing client on each
+             * identifier before creating anything. The rows are locked, so two
+             * registrations sent at the same moment cannot both claim them.
              */
-            $client = Client::where('telephone', $data['telephone'])
-                ->orWhere('email', $data['email'])
-                ->first();
+            $byPhone = Client::where('telephone', $data['telephone'])->lockForUpdate()->first();
+            $byEmail = Client::where('email', $data['email'])->lockForUpdate()->first();
+
+            // The telephone and the e-mail are two different people at the
+            // club. Merging them is the desk's decision, not the form's.
+            if ($byPhone && $byEmail && ! $byPhone->is($byEmail)) {
+                throw ValidationException::withMessages([
+                    'telephone' => 'Ce numéro et cette adresse e-mail correspondent à deux fiches clients différentes. '
+                        .'Adressez-vous à la réception pour les réunir.',
+                ]);
+            }
+
+            $client = $byPhone ?? $byEmail;
+
+            // One record, one account: the record already has its own login,
+            // and a second one would let two people sign in as the same client.
+            if ($client && User::where('client_id', $client->id)->exists()) {
+                $field = $byPhone ? 'telephone' : 'email';
+
+                throw ValidationException::withMessages([
+                    $field => ($byPhone ? 'Ce numéro de téléphone' : 'Cette adresse e-mail')
+                        .' est déjà associé à un compte. Connectez-vous, ou utilisez « Mot de passe oublié ».',
+                ]);
+            }
 
             if ($client) {
                 $client->fill([

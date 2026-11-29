@@ -80,7 +80,7 @@ class PlanningController extends Controller
         try {
             $booking = DB::transaction(function () use ($data, $startsAt) {
                 $client = Client::firstOrCreate(
-                    ['telephone' => $data['telephone']],
+                    ['telephone' => Client::normalizeTelephone($data['telephone'])],
                     ['forename' => $data['forename'], 'surname' => $data['surname']]
                 );
 
