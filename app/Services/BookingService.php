@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Exceptions\SlotTakenException;
+use App\Mail\BookingConfirmed;
 use App\Models\Booking;
 use App\Models\Client;
 use App\Models\Coach;
@@ -10,6 +11,8 @@ use App\Models\Rate;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class BookingService
 {
@@ -124,11 +127,42 @@ class BookingService
             if (isset($outcome['refused'])) {
                 throw new SlotTakenException($outcome['refused']);
             }
-
-            return $outcome['booking'];
         } catch (QueryException $e) {
             throw $this->translate($e);
         }
+
+        $this->sendConfirmation($outcome['booking']);
+
+        return $outcome['booking'];
+    }
+
+    /**
+     * Step 6 of "Book a court": the confirmation e-mail.
+     *
+     * It leaves only once the booking is committed. At the desk, confirm() runs
+     * inside the walk-in transaction, and a message sent before that
+     * transaction commits could announce a booking that was then rolled back.
+     *
+     * A client booked at the desk from a name and a telephone may have no
+     * e-mail address; nothing is sent then. And a mail service that fails must
+     * not undo a booking the database has already accepted, so the failure is
+     * logged and the booking stands.
+     */
+    private function sendConfirmation(Booking $booking): void
+    {
+        DB::afterCommit(function () use ($booking) {
+            $email = $booking->client()->value('email');
+
+            if (! $email) {
+                return;
+            }
+
+            try {
+                Mail::to($email)->send(new BookingConfirmed($booking));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        });
     }
 
     /**
