@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\RuleRefusedException;
 use App\Exceptions\SlotTakenException;
 use App\Mail\BookingConfirmed;
 use App\Models\Booking;
@@ -174,6 +175,18 @@ class BookingService
      */
     public function cancel(Booking $booking, ?string $reason = null): Booking
     {
+        if (! in_array($booking->state, [Booking::STATE_HELD, Booking::STATE_CONFIRMED], true)) {
+            throw new RuleRefusedException('Seule une réservation en attente ou confirmée peut être annulée.');
+        }
+
+        // Use case "Cancel a booking": a session that has already begun can no
+        // longer be cancelled; it is recorded as completed or as an absence.
+        if (! $booking->starts_at->isFuture()) {
+            throw new RuleRefusedException(
+                'La séance a déjà commencé : elle ne peut plus être annulée. Marquez-la terminée ou en absence.'
+            );
+        }
+
         $late = now()->diffInHours($booking->starts_at, false) < self::FREE_CANCELLATION_HOURS;
 
         $booking->update([

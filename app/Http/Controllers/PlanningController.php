@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\RuleRefusedException;
 use App\Exceptions\SlotTakenException;
 use App\Models\Booking;
 use App\Models\Client;
@@ -112,26 +113,14 @@ class PlanningController extends Controller
         ]);
 
         $startsAt = Carbon::parse($data['starts_at']);
-        $endsAt   = Carbon::parse($data['ends_at']);
 
-        $clash = Booking::live()
-            ->where('court_id', $data['court_id'])
-            ->where('starts_at', '<', $endsAt)
-            ->where('ends_at', '>', $startsAt)
-            ->exists();
-
-        if ($clash) {
-            return back()->with('error',
-                'Des réservations existent sur cette période. Annulez-les avant de bloquer le terrain.');
+        try {
+            $this->availability->blockCourt(
+                $data['court_id'], $startsAt, Carbon::parse($data['ends_at']), $data['reason'], auth()->id()
+            );
+        } catch (RuleRefusedException $e) {
+            return back()->with('error', $e->getMessage());
         }
-
-        CourtBlock::create([
-            'court_id'   => $data['court_id'],
-            'starts_at'  => $startsAt,
-            'ends_at'    => $endsAt,
-            'reason'     => $data['reason'],
-            'created_by' => auth()->id(),
-        ]);
 
         return redirect()
             ->route('planning', ['date' => $startsAt->toDateString()])
@@ -158,10 +147,18 @@ class PlanningController extends Controller
         ]);
 
         if ($data['state'] === Booking::STATE_CANCELLED) {
-            $this->bookings->cancel($booking, 'Annulée à la réception');
-        } else {
-            $booking->update(['state' => $data['state']]);
+            try {
+                $this->bookings->cancel($booking, 'Annulée à la réception');
+            } catch (RuleRefusedException $e) {
+                return back()->with('error', $e->getMessage());
+            }
+
+            return back()->with('status', $booking->charge_stands
+                ? 'Réservation annulée. Annulation tardive : le montant reste dû.'
+                : 'Réservation annulée. Aucun montant n\'est dû.');
         }
+
+        $booking->update(['state' => $data['state']]);
 
         return back()->with('status', 'Réservation mise à jour.');
     }

@@ -105,7 +105,7 @@
                     <td>
                         @if ($booking->payment)
                             <span class="badge badge-kpc-gold">{{ $booking->payment->receipt_reference }}</span>
-                        @elseif (in_array($booking->state, ['confirmed','completed','no_show']))
+                        @elseif ($booking->isPayable())
                             <form method="POST" action="{{ route('payments.store', $booking) }}" class="d-flex gap-1">
                                 @csrf
                                 <select name="method" class="form-select form-select-sm" style="width:auto">
@@ -131,11 +131,13 @@
                                 <input type="hidden" name="state" value="no_show">
                                 <button class="btn btn-sm btn-outline-secondary">Absence</button>
                             </form>
-                            <form method="POST" action="{{ route('planning.state', $booking) }}" class="d-inline">
-                                @csrf
-                                <input type="hidden" name="state" value="cancelled">
-                                <button class="btn btn-sm btn-outline-danger">Annuler</button>
-                            </form>
+                            @if ($booking->starts_at->isFuture())
+                                <form method="POST" action="{{ route('planning.state', $booking) }}" class="d-inline">
+                                    @csrf
+                                    <input type="hidden" name="state" value="cancelled">
+                                    <button class="btn btn-sm btn-outline-danger">Annuler</button>
+                                </form>
+                            @endif
                         @endif
                     </td>
                 </tr>

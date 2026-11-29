@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\RuleRefusedException;
 use App\Exceptions\SlotTakenException;
 use App\Models\Booking;
 use App\Models\Coach;
@@ -136,12 +137,11 @@ class BookingController extends Controller
     {
         $this->authoriseOwner($booking);
 
-        abort_unless(
-            in_array($booking->state, [Booking::STATE_HELD, Booking::STATE_CONFIRMED], true),
-            403
-        );
-
-        $this->bookings->cancel($booking, $request->string('reason')->toString() ?: null);
+        try {
+            $this->bookings->cancel($booking, $request->string('reason')->toString() ?: null);
+        } catch (RuleRefusedException $e) {
+            return redirect()->route('bookings.show', $booking)->with('error', $e->getMessage());
+        }
 
         return redirect()->route('bookings.index')->with(
             'status',

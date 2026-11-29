@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Exceptions\RuleRefusedException;
 use App\Models\Booking;
 use App\Models\Court;
 use App\Models\CourtBlock;
@@ -130,6 +131,42 @@ class AvailabilityService
             ->exists();
 
         return ! $blocked;
+    }
+
+    /**
+     * Use case "Block a court": closes a court for maintenance or a private
+     * event. A period that still holds live bookings is refused, and the desk
+     * is asked to cancel them first, rather than the platform cancelling them
+     * without warning (Table 2.6).
+     *
+     * Blocks live in their own table, so this check is made here and not by
+     * the exclusion constraint, which only compares bookings with bookings.
+     */
+    public function blockCourt(int $courtId, Carbon $startsAt, Carbon $endsAt, string $reason, ?int $createdBy = null): CourtBlock
+    {
+        if ($endsAt->lte($startsAt)) {
+            throw new RuleRefusedException('La fin du blocage doit être postérieure à son début.');
+        }
+
+        $clash = Booking::live()
+            ->where('court_id', $courtId)
+            ->where('starts_at', '<', $endsAt)
+            ->where('ends_at', '>', $startsAt)
+            ->exists();
+
+        if ($clash) {
+            throw new RuleRefusedException(
+                'Des réservations existent sur cette période. Annulez-les avant de bloquer le terrain.'
+            );
+        }
+
+        return CourtBlock::create([
+            'court_id'   => $courtId,
+            'starts_at'  => $startsAt,
+            'ends_at'    => $endsAt,
+            'reason'     => $reason,
+            'created_by' => $createdBy,
+        ]);
     }
 
     /** @return Carbon[] */
