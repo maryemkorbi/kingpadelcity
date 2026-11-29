@@ -53,8 +53,14 @@ class BookingService
             $amount += (float) $coach->session_fee;
         }
 
+        /*
+         * No availability check comes before this write: the row is inserted
+         * and PostgreSQL decides. The insert runs in its own transaction so
+         * that a refusal (SQLSTATE 23P01) leaves any enclosing transaction —
+         * the desk's walk-in booking, for instance — still usable.
+         */
         try {
-            return Booking::create([
+            return DB::transaction(fn () => Booking::create([
                 'court_id' => $courtId,
                 'client_id' => $client->id,
                 'coach_id' => $coach?->id,
@@ -67,7 +73,7 @@ class BookingService
                 'rate_applied' => $amount,
                 'held_until' => now()->addMinutes(Booking::HOLD_MINUTES),
                 'created_by' => auth()->id(),
-            ]);
+            ]));
         } catch (QueryException $e) {
             throw $this->translate($e);
         }

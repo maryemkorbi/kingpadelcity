@@ -83,8 +83,19 @@ class AvailabilityService
     }
 
     /**
-     * Is a booking of this length, starting here, entirely free? Used before a
-     * hold is attempted, and for deciding whether a cell can be clicked.
+     * May a booking of this length be ATTEMPTED here? Checked on the server
+     * before a hold is written, because the request can be sent by anything,
+     * not only by the grid.
+     *
+     * It answers only the questions the database cannot: is the club open, is
+     * the slot in the future and inside the horizon, does it start on the half
+     * hour, and is the court blocked (court blocks live in their own table,
+     * which the exclusion constraint does not see).
+     *
+     * It deliberately does NOT ask whether another booking overlaps. That
+     * question has one judge, the bookings_no_overlap constraint: a check here
+     * would be stale by the time the row is written, so the hold is attempted
+     * and PostgreSQL accepts it or refuses it with SQLSTATE 23P01.
      */
     public function isBookable(int $courtId, Carbon $startsAt, int $durationMinutes): bool
     {
@@ -113,18 +124,12 @@ class AvailabilityService
             return false;
         }
 
-        $overlapping = Booking::live()
-            ->where('court_id', $courtId)
-            ->where('starts_at', '<', $endsAt)
-            ->where('ends_at', '>', $startsAt)
-            ->exists();
-
         $blocked = CourtBlock::where('court_id', $courtId)
             ->where('starts_at', '<', $endsAt)
             ->where('ends_at', '>', $startsAt)
             ->exists();
 
-        return ! $overlapping && ! $blocked;
+        return ! $blocked;
     }
 
     /** @return Carbon[] */
