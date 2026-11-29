@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'court_id', 'client_id', 'coach_id', 'rate_id',
     'starts_at', 'ends_at', 'state', 'rate_applied',
     'held_until', 'notes', 'created_by',
+    'cancelled_at', 'cancellation_reason', 'charge_stands',
 ])]
 class Booking extends Model
 {
@@ -36,12 +37,16 @@ class Booking extends Model
     /**
      * The states that occupy a court. These are exactly the states listed in
      * the WHERE clause of the bookings_no_overlap exclusion constraint: a
-     * booking in any other state has released its slot.
+     * booking in any other state (cancelled, expired) has released its slot.
+     *
+     * A no-show keeps the court. The client did not come, but the slot was
+     * sold and is still owed, so it cannot be sold a second time.
      */
     public const LIVE_STATES = [
         self::STATE_HELD,
         self::STATE_CONFIRMED,
         self::STATE_COMPLETED,
+        self::STATE_NO_SHOW,
     ];
 
     /** How long a slot is reserved while the booking form is filled in. */

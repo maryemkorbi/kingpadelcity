@@ -83,16 +83,24 @@ return new class extends Migration
          * `btree_gist` is required because court_id is compared with = (a btree
          * operator) inside a GiST index that also holds a range.
          *
-         * The WHERE clause is why a cancelled or expired booking stops holding
-         * its slot: those states are simply not covered by the constraint.
+         * The WHERE clause lists the four states that occupy a court: held,
+         * confirmed, completed and no_show. A no-show keeps the court because
+         * the slot was sold and is still owed. A cancelled or expired booking
+         * stops holding its slot simply because those states are not listed.
+         * Booking::LIVE_STATES must name exactly the same four states.
+         *
+         * The extension is created here, not by hand, so that a fresh database
+         * built from these migrations alone carries the rule.
          */
+        DB::statement('CREATE EXTENSION IF NOT EXISTS btree_gist');
+
         DB::statement("
             ALTER TABLE bookings ADD CONSTRAINT bookings_no_overlap
             EXCLUDE USING gist (
                 court_id WITH =,
                 tstzrange(starts_at, ends_at) WITH &&
             )
-            WHERE (state IN ('held','confirmed','completed'))
+            WHERE (state IN ('held','confirmed','completed','no_show'))
         ");
     }
 

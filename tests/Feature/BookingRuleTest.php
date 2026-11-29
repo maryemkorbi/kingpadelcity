@@ -15,6 +15,7 @@ use App\Models\Client;
 use App\Models\Coach;
 use App\Models\Court;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
 
 function bookingOn(Court $court, string $start, string $end, string $state = Booking::STATE_CONFIRMED): Booking
 {
@@ -76,6 +77,28 @@ it('frees the slot once a hold has expired', function () {
 
     expect(bookingOn($court, '2026-12-01 10:00', '2026-12-01 11:30')->exists)->toBeTrue();
 });
+
+it('keeps a no-show on the court', function () {
+    $court = Court::factory()->create();
+
+    bookingOn($court, '2026-12-01 10:00', '2026-12-01 11:30', Booking::STATE_NO_SHOW);
+
+    expect(fn () => bookingOn($court, '2026-12-01 10:30', '2026-12-01 12:00'))
+        ->toThrow(QueryException::class, '23P01');
+});
+// Table 3.1: the client did not come, but the slot was sold and is still owed.
+
+it('covers in the constraint exactly the states the application calls live', function () {
+    $definition = DB::selectOne(
+        "SELECT pg_get_constraintdef(oid) AS def FROM pg_constraint WHERE conname = 'bookings_no_overlap'"
+    )->def;
+
+    preg_match_all("/'([a-z_]+)'/", $definition, $states);
+
+    expect($states[1])->toEqualCanonicalizing(Booking::LIVE_STATES);
+});
+// If the two lists ever drift apart, the grid would show a slot as free that
+// the database refuses, or the reverse. This test fails before that can ship.
 
 it('lets a held booking block a confirmed one', function () {
     $court = Court::factory()->create();
