@@ -47,14 +47,14 @@
                             {{ __('kpc.nav.clients') }}
                         </a>
                     </li>
+                @endrole
+
+                @role('gerant')
                     <li class="nav-item">
                         <a class="nav-link @yield('nav-reports')" href="{{ route('reports') }}">
                             {{ __('kpc.nav.reports') }}
                         </a>
                     </li>
-                @endrole
-
-                @role('gerant')
                     <li class="nav-item">
                         <a class="nav-link @yield('nav-admin')" href="{{ route('admin') }}">
                             {{ __('kpc.nav.admin') }}

@@ -16,6 +16,10 @@
             <input type="date" name="to" class="form-control" value="{{ $to->toDateString() }}">
         </div>
         <button class="btn btn-kpc-outline">Afficher</button>
+        <a class="btn btn-kpc"
+           href="{{ route('reports.pdf', ['from' => $from->toDateString(), 'to' => $to->toDateString()]) }}">
+            Exporter en PDF
+        </a>
     </form>
 </div>
 

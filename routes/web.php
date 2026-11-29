@@ -85,20 +85,23 @@ Route::middleware(['auth', 'role:receptionniste|gerant'])->group(function () {
     Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
     Route::get('/clients/{client}', [ClientController::class, 'show'])->name('clients.show');
     Route::patch('/clients/{client}/adhesion', [ClientController::class, 'updateMembership'])->name('clients.membership');
-
-    /* ---- Module 07 : rapports ------------------------------------------ */
-    Route::get('/rapports', ReportController::class)->name('reports');
 });
 
 /*
 |--------------------------------------------------------------------------
-| Administration — manager only
+| Reports and administration — manager only
 |--------------------------------------------------------------------------
-| Reference data belongs to the manager: a receptionist may use the courts
-| and the prices, but may not change them.
+| The reports are the manager's (use case "Consult the reports": a client or a
+| receptionist receives a 403). Reference data belongs to the manager too: a
+| receptionist may use the courts and the prices, but may not change them.
 */
 
 Route::middleware(['auth', 'role:gerant'])->group(function () {
+    /* ---- Module 07 : rapports ------------------------------------------ */
+    Route::get('/rapports', [ReportController::class, 'index'])->name('reports');
+    Route::get('/rapports/pdf', [ReportController::class, 'pdf'])->name('reports.pdf');
+
+    /* ---- Administration ------------------------------------------------ */
     Route::get('/administration', [AdminController::class, 'index'])->name('admin');
     Route::patch('/administration/terrains/{court}', [AdminController::class, 'updateCourt'])->name('admin.courts.update');
     Route::post('/administration/tarifs', [AdminController::class, 'storeRate'])->name('admin.rates.store');
