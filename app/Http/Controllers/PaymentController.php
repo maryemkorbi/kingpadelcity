@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\RuleRefusedException;
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Services\PaymentService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,6 +18,10 @@ use Illuminate\View\View;
  */
 class PaymentController extends Controller
 {
+    public function __construct(private readonly PaymentService $payments)
+    {
+    }
+
     /** The day's takings, totalled by method, plus what is still owed. */
     public function index(Request $request): View
     {
@@ -34,9 +40,8 @@ class PaymentController extends Controller
             'byMethod'   => $payments->groupBy('method')->map->sum('amount'),
             'total'      => $payments->sum('amount'),
             'outstanding' => Booking::with(['client', 'court'])
-                ->whereIn('state', [Booking::STATE_COMPLETED, Booking::STATE_NO_SHOW])
-                ->whereDoesntHave('payment')
-                ->whereDate('starts_at', '<=', $date->toDateString())
+                ->owed()
+                ->whereDate('starts_at', '<=', $date->copy()->addDay()->toDateString())
                 ->orderByDesc('starts_at')
                 ->limit(50)
                 ->get(),
@@ -49,24 +54,10 @@ class PaymentController extends Controller
             'method' => ['required', 'in:'.implode(',', Payment::METHODS)],
         ]);
 
-        if ($booking->payment) {
-            return back()->with('error', 'Cette réservation est déjà réglée.');
-        }
-
-        $payment = Payment::create([
-            'booking_id'  => $booking->id,
-            'amount'      => $booking->rate_applied,
-            'method'      => $data['method'],
-            'paid_at'     => now(),
-            'received_by' => auth()->id(),
-        ]);
-
-        // The receipt number is assigned by a database sequence, so it has to
-        // be read back rather than guessed.
-        $payment->refresh();
-
-        if ($booking->state === Booking::STATE_CONFIRMED && $booking->starts_at->isPast()) {
-            $booking->update(['state' => Booking::STATE_COMPLETED]);
+        try {
+            $payment = $this->payments->record($booking, $data['method'], auth()->id());
+        } catch (RuleRefusedException $e) {
+            return back()->with('error', $e->getMessage());
         }
 
         return back()->with('status', 'Paiement enregistré — reçu '.$payment->receipt_reference.'.');

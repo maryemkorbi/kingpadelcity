@@ -38,7 +38,9 @@
 
 @if ($unpaid > 0)
     <div class="alert alert-warning">
-        <strong>{{ $unpaid }}</strong> séance(s) terminée(s) sans paiement enregistré.
+        <strong>{{ $unpaid }}</strong> réservation(s) dont le montant reste à encaisser
+        (séances terminées, absences et annulations tardives).
+        <a href="{{ route('payments.index') }}" class="alert-link">Ouvrir la caisse</a>
     </div>
 @endif
 

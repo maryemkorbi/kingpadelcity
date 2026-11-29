@@ -78,7 +78,11 @@
                     <td>{{ $booking->starts_at->translatedFormat('D d M') }}</td>
                     <td>{{ $booking->client->full_name }}</td>
                     <td>{{ $booking->court->name }}</td>
-                    <td><span class="badge badge-kpc-forest">{{ __('kpc.states.'.$booking->state) }}</span></td>
+                    <td>
+                        <span class="badge badge-kpc-forest">
+                            {{ $booking->state === \App\Models\Booking::STATE_CANCELLED ? 'Annulation tardive' : __('kpc.states.'.$booking->state) }}
+                        </span>
+                    </td>
                     <td class="text-end">{{ number_format((float) $booking->rate_applied, 3, ',', ' ') }} {{ __('kpc.currency') }}</td>
                     <td>
                         <form method="POST" action="{{ route('payments.store', $booking) }}" class="d-flex gap-1">

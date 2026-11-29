@@ -95,6 +95,34 @@ class Booking extends Model
         return $query->whereIn('state', self::LIVE_STATES);
     }
 
+    /**
+     * Unpaid bookings whose amount is owed: a session that took place, a
+     * session the client missed, and a cancellation made less than 24 hours
+     * ahead, whose amount "remains due and is recorded against the client"
+     * (use case "Cancel a booking").
+     */
+    public function scopeOwed(Builder $query): Builder
+    {
+        return $query
+            ->whereDoesntHave('payment')
+            ->where(fn (Builder $q) => $q
+                ->whereIn('state', [self::STATE_COMPLETED, self::STATE_NO_SHOW])
+                ->orWhere(fn (Builder $late) => $late
+                    ->where('state', self::STATE_CANCELLED)
+                    ->where('charge_stands', true)));
+    }
+
+    /**
+     * Can the desk take money for this booking? A confirmed booking may be paid
+     * on arrival; a held one is not yet a booking, and a cancellation made in
+     * time, or an expired hold, owes nothing.
+     */
+    public function isPayable(): bool
+    {
+        return in_array($this->state, [self::STATE_CONFIRMED, self::STATE_COMPLETED, self::STATE_NO_SHOW], true)
+            || ($this->state === self::STATE_CANCELLED && $this->charge_stands);
+    }
+
     public function scopeForDay(Builder $query, string $date): Builder
     {
         return $query->whereDate('starts_at', $date);

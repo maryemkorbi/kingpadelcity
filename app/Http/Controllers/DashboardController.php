@@ -34,10 +34,7 @@ class DashboardController extends Controller
                 ->count(),
             'clients'      => Client::active()->count(),
             'takingsToday' => Payment::whereDate('paid_at', today())->sum('amount'),
-            'unpaid'       => Booking::query()
-                ->whereIn('state', [Booking::STATE_COMPLETED, Booking::STATE_NO_SHOW])
-                ->whereDoesntHave('payment')
-                ->count(),
+            'unpaid'       => Booking::owed()->count(),
             'nextBookings' => Booking::with(['court', 'client', 'coach.staffMember'])
                 ->live()
                 ->where('starts_at', '>=', now())
@@ -66,10 +63,7 @@ class DashboardController extends Controller
                 ->where('state', Booking::STATE_COMPLETED)
                 ->whereYear('starts_at', now()->year)
                 ->count(),
-            'outstanding' => (clone $mine)
-                ->whereIn('state', [Booking::STATE_COMPLETED, Booking::STATE_NO_SHOW])
-                ->whereDoesntHave('payment')
-                ->sum('rate_applied'),
+            'outstanding' => (clone $mine)->owed()->sum('rate_applied'),
         ]);
     }
 }
