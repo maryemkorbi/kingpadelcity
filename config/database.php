@@ -97,6 +97,11 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Laravel writes a timestamp without its offset, and PostgreSQL reads
+            // it in the session's time zone. The session must therefore run on
+            // the same zone as the application, or every booking would be stored
+            // an hour away from the time the client chose.
+            'timezone' => env('DB_TIMEZONE', env('APP_TIMEZONE', 'Africa/Tunis')),
         ],
 
         'sqlsrv' => [

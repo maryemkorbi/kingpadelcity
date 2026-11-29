@@ -65,7 +65,9 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    // The club is in Sousse. "Now", the past slots on the grid, the 24-hour
+    // cancellation rule and the ten-minute hold are all read on Tunis time.
+    'timezone' => env('APP_TIMEZONE', 'Africa/Tunis'),
 
     /*
     |--------------------------------------------------------------------------
@@ -78,11 +80,12 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    // The whole interface is in French, like the club and its public site.
+    'locale' => env('APP_LOCALE', 'fr'),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'fr'),
 
-    'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'faker_locale' => env('APP_FAKER_LOCALE', 'fr_FR'),
 
     /*
     |--------------------------------------------------------------------------
