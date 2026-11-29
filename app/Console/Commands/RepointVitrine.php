@@ -70,10 +70,10 @@ class RepointVitrine extends Command
                 file_put_contents($page, $html);
             }
 
-            $rows[] = [basename($page), $count, $this->option('check') ? $differs : 0];
+            $rows[] = [basename($page), $count, $differs];
         }
 
-        $this->table(['Page', 'Liens de réservation', 'À corriger'], $rows);
+        $this->table(['Page', 'Liens de réservation', $this->option('check') ? 'À corriger' : 'Réécrits'], $rows);
         $this->line(count($pages).' pages, '.$links.' liens de réservation, destination : '.$target);
 
         if ($this->option('check')) {
